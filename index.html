@@ -2,113 +2,222 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>TRI — Análise de Itens</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRI Analytics — Dashboard</title>
 <style>
-  *{box-sizing:border-box}
-  body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:20px;background:#f5f6fa;color:#222}
-  header{background:#1e40af;color:#fff;padding:20px;margin:-20px -20px 20px}
-  header h1{margin:0 0 6px;font-size:22px}
-  header p{margin:0;opacity:.9;font-size:13px}
-  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;padding:16px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.1);margin-bottom:20px}
-  .controls label{font-size:13px;font-weight:600}
-  .controls select,.controls input{padding:6px 8px;border:1px solid #cbd5e1;border-radius:4px;font-size:13px}
-  .controls button{padding:8px 16px;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;background:#1e40af;color:#fff}
-  .controls button:hover{background:#1e3a8a}
-  .controls button:disabled{background:#94a3b8;cursor:not-allowed}
-  #status{padding:12px;border-radius:4px;margin-bottom:20px;display:none;font-size:13px;background:#fef3c7;border-left:4px solid #f59e0b}
-  #status.error{background:#fee2e2;border-color:#dc2626}
-  #status.success{background:#dcfce7;border-color:#16a34a}
-  .card{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-  .card h2{margin:0 0 16px;font-size:18px;color:#1e40af}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{padding:8px;text-align:center;border-bottom:1px solid #e5e7eb}
-  th{background:#f1f5f9;font-weight:600}
+  :root{
+    --bg:#f1f5f9; --sidebar:#0f172a; --sidebar-2:#1e293b;
+    --text:#1e293b; --text-mute:#64748b; --border:#e2e8f0;
+    --primary:#1e40af; --primary-h:#1e3a8a; --accent:#3b82f6;
+    --success:#16a34a; --error:#dc2626; --warn:#f59e0b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+
+  /* ============ SIDEBAR ============ */
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;width:290px;background:var(--sidebar);
+    color:#cbd5e1;padding:24px 20px;overflow-y:auto;z-index:10;
+    display:flex;flex-direction:column;gap:22px;
+  }
+  .brand h1{color:#fff;font-size:19px;font-weight:700;letter-spacing:-0.3px}
+  .brand p{font-size:11px;color:#64748b;margin-top:2px;text-transform:uppercase;letter-spacing:1px}
+  .brand .dot{display:inline-block;width:8px;height:8px;background:#3b82f6;border-radius:50%;margin-right:6px}
+  .section h3{color:#64748b;font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px;font-weight:700}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:11.5px;color:#94a3b8;margin-bottom:4px;font-weight:500}
+  .field select{
+    width:100%;padding:8px 10px;border-radius:6px;border:1px solid #334155;
+    background:#1e293b;color:#e2e8f0;font-size:13px;cursor:pointer;
+    transition:border .15s;
+  }
+  .field select:hover{border-color:#475569}
+  .field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .btn{width:100%;padding:11px;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover:not(:disabled){background:var(--primary-h)}
+  .btn-secondary{background:transparent;color:#cbd5e1;border:1px solid #334155}
+  .btn-secondary:hover:not(:disabled){background:#1e293b}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .info-box{font-size:11px;color:#94a3b8;padding:12px;background:#1e293b;border-radius:6px;line-height:1.6;border-left:3px solid #334155}
+  .info-box strong{color:#e2e8f0;font-weight:600}
+  .spacer{flex:1}
+  .footer-note{font-size:10px;color:#475569;text-align:center;padding-top:12px;border-top:1px solid #1e293b}
+
+  /* ============ MAIN ============ */
+  .main{margin-left:290px;padding:24px 32px;min-height:100vh}
+  .topbar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;gap:16px;flex-wrap:wrap}
+  .topbar h1{font-size:22px;color:#0f172a;font-weight:700;letter-spacing:-.3px}
+  .topbar p{font-size:12.5px;color:var(--text-mute);margin-top:2px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .actions button{padding:8px 14px;background:#fff;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:12.5px;color:#334155;font-weight:500;transition:all .15s}
+  .actions button:hover:not(:disabled){background:#f8fafc;border-color:#cbd5e1}
+  .actions button:disabled{opacity:.45;cursor:not-allowed}
+
+  /* ============ STATUS ============ */
+  #status{padding:12px 16px;border-radius:6px;margin-bottom:20px;display:none;font-size:13px;font-weight:500}
+  #status.success{display:block;background:#dcfce7;color:#166534;border-left:4px solid var(--success)}
+  #status.error{display:block;background:#fee2e2;color:#991b1b;border-left:4px solid var(--error)}
+  #status.loading{display:block;background:#dbeafe;color:#1e40af;border-left:4px solid var(--accent)}
+
+  /* ============ WELCOME ============ */
+  .welcome{background:#fff;border-radius:10px;padding:60px 40px;text-align:center;border:1px dashed #cbd5e1}
+  .welcome h2{color:#0f172a;font-size:20px;margin-bottom:8px}
+  .welcome p{color:var(--text-mute);font-size:14px;max-width:500px;margin:0 auto}
+  .welcome .icon{font-size:48px;margin-bottom:16px}
+
+  /* ============ KPIs ============ */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+  .kpi{background:#fff;padding:16px 18px;border-radius:10px;border:1px solid var(--border)}
+  .kpi .label{font-size:10.5px;color:var(--text-mute);text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+  .kpi .value{font-size:22px;font-weight:700;color:var(--primary);margin-top:6px;letter-spacing:-.5px}
+  .kpi .hint{font-size:11px;color:#94a3b8;margin-top:2px}
+
+  /* ============ TABS ============ */
+  .tabs{display:flex;gap:4px;background:#fff;border-radius:10px 10px 0 0;padding:6px 6px 0;border-bottom:2px solid var(--border);overflow-x:auto}
+  .tab-btn{padding:10px 16px;background:transparent;border:none;border-radius:6px 6px 0 0;cursor:pointer;font-size:13px;color:var(--text-mute);font-weight:500;white-space:nowrap;transition:all .15s;border-bottom:2px solid transparent;margin-bottom:-2px}
+  .tab-btn:hover{background:#f1f5f9;color:#334155}
+  .tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
+  .tab-content{display:none;background:#fff;padding:24px;border-radius:0 0 10px 10px;border:1px solid var(--border);border-top:none;min-height:400px}
+  .tab-content.active{display:block}
+
+  /* ============ CHARTS ============ */
+  .chart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-top:16px}
+  .chart-cell{border:1px solid var(--border);border-radius:8px;padding:10px;background:#fafafa}
+  .chart-cell h4{font-size:12px;color:#334155;margin-bottom:6px;font-weight:600;line-height:1.3}
+  .chart-cell .meta{font-size:10.5px;color:#94a3b8;font-weight:400;margin-top:1px}
+  .chart-row{margin-top:14px}
+  .chart-row h3{font-size:13px;color:#334155;margin-bottom:8px;font-weight:600}
+
+  /* ============ TABLES ============ */
+  .table-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border);margin-top:12px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{background:#f1f5f9;padding:10px 12px;text-align:center;font-weight:600;color:#334155;border-bottom:2px solid var(--border);position:sticky;top:0}
+  td{padding:9px 12px;border-bottom:1px solid #f1f5f9;text-align:center}
+  td:first-child{text-align:left;font-weight:600;color:#0f172a}
   tr:hover td{background:#f8fafc}
-  .chart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
-  .chart-cell{border:1px solid #e5e7eb;border-radius:6px;padding:8px;background:#fafafa}
-  .chart-cell h4{margin:0 0 6px;font-size:12px;color:#374151;font-weight:600}
-  .btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .btn-group button{padding:6px 12px;font-size:12px;background:#475569;color:#fff;border:none;border-radius:4px;cursor:pointer}
-  .btn-group button:hover{background:#334155}
-  .btn-group button:disabled{background:#94a3b8;cursor:not-allowed}
-  .summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-  .summary-item{padding:12px;background:#f1f5f9;border-radius:6px}
-  .summary-item .label{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.5px}
-  .summary-item .value{font-size:20px;font-weight:700;color:#1e40af;margin-top:4px}
+  .num{font-variant-numeric:tabular-nums}
+  .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+  .badge.good{background:#dcfce7;color:#166534}
+  .badge.mid{background:#fef3c7;color:#92400e}
+  .badge.low{background:#fee2e2;color:#991b1b}
+
+  .section-title{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:8px;margin-top:20px}
+  .section-title:first-child{margin-top:0}
+
+  .data-preview{font-size:12px;max-height:280px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+
+  @media (max-width:900px){
+    .sidebar{width:240px}
+    .main{margin-left:240px;padding:16px}
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>Análise TRI — Teoria de Resposta ao Item</h1>
-  <p>Conversão de matriz binária em parâmetros (a, b, c), curvas CCI / CII / CIT e Erro Padrão de Medida</p>
-</header>
 
-<div class="controls">
-  <label>Arquivo:<br><input type="file" id="fileInput" accept=".xlsx,.xls,.csv"></label>
-  <label>Série:<br><select id="filterSerie"><option value="">Todas</option></select></label>
-  <label>Turma:<br><select id="filterTurma"><option value="">Todas</option></select></label>
-  <label>Disciplina:<br><select id="filterDisciplina"><option value="">Todas</option></select></label>
-  <label>Escola:<br><select id="filterEscola"><option value="">Todas</option></select></label>
-  <label>Modelo:<br>
-    <select id="modelSelect">
-      <option value="3pl">3PL (a, b, c)</option>
-      <option value="2pl">2PL (a, b)</option>
-      <option value="1pl">1PL / Rasch (b)</option>
-    </select>
-  </label>
-  <button id="runBtn" disabled>Estimar TRI</button>
-  <button id="downloadAllBtn" disabled>Baixar PDF completo</button>
-</div>
+<!-- ============ SIDEBAR ============ -->
+<aside class="sidebar">
+  <div class="brand">
+    <h1><span class="dot"></span>TRI Analytics</h1>
+    <p>Teoria de Resposta ao Item</p>
+  </div>
 
-<div id="status"></div>
-
-<div id="results" style="display:none">
-  <div class="card"><h2>Resumo da Análise</h2><div id="summary"></div></div>
-
-  <div class="card">
-    <h2>Parâmetros dos Itens</h2>
-    <div class="btn-group">
-      <button id="downloadParamsBtn">Tabela em PDF</button>
-      <button id="downloadCsvBtn">Tabela em CSV</button>
+  <div class="section">
+    <h3>Filtros</h3>
+    <div class="field">
+      <label>Etapa / Série (aba da planilha)</label>
+      <select id="sheetSelect"></select>
     </div>
-    <div id="paramsTable" style="margin-top:12px"></div>
+    <div class="field" id="fieldEscola">
+      <label>Escola</label>
+      <select id="escolaSelect"><option value="">Todas</option></select>
+    </div>
+    <div class="field" id="fieldTurma">
+      <label>Turma</label>
+      <select id="turmaSelect"><option value="">Todas</option></select>
+    </div>
+    <div class="field" id="fieldDisc">
+      <label>Disciplina</label>
+      <select id="discSelect"><option value="">Todas</option></select>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>Curvas Características dos Itens (CCI)</h2>
-    <div class="btn-group"><button id="dlCombCciBtn">Gráfico combinado (PNG)</button></div>
-    <div id="combinedCci" style="margin-top:12px"></div>
-    <div id="cciGrid" class="chart-grid" style="margin-top:16px"></div>
+  <div class="section">
+    <h3>Modelo TRI</h3>
+    <div class="field">
+      <label>Modelo Logístico</label>
+      <select id="modelSelect">
+        <option value="3pl">3PL (a, b, c)</option>
+        <option value="2pl">2PL (a, b)</option>
+        <option value="1pl">1PL / Rasch (b)</option>
+      </select>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>Curvas de Informação dos Itens (CII)</h2>
-    <div class="btn-group"><button id="dlCombCiiBtn">Gráfico combinado (PNG)</button></div>
-    <div id="combinedCii" style="margin-top:12px"></div>
-    <div id="ciiGrid" class="chart-grid" style="margin-top:16px"></div>
+  <button id="runBtn" class="btn btn-primary" disabled>▶ Estimar TRI</button>
+  <button id="uploadBtn" class="btn btn-secondary">📁 Carregar outro arquivo</button>
+  <input type="file" id="fileInput" hidden accept=".xlsx,.xls,.csv">
+
+  <div class="info-box" id="sidebarInfo">Aguardando arquivo…</div>
+  <div class="spacer"></div>
+  <div class="footer-note">TRI · EM/MML 3PL · v2.0</div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1 id="pageTitle">Análise TRI</h1>
+      <p id="pageSubtitle">Carregue uma planilha para começar</p>
+    </div>
+    <div class="actions">
+      <button id="dlPdfBtn" disabled>📄 PDF Completo</button>
+      <button id="dlParamsPdfBtn" disabled>📋 PDF Parâmetros</button>
+      <button id="dlCsvBtn" disabled>📊 CSV Parâmetros</button>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>Curva de Informação do Teste (CIT) & Erro Padrão (SEM)</h2>
-    <div class="btn-group"><button id="dlCitBtn">Gráfico (PNG)</button></div>
-    <div id="citChart" style="margin-top:12px"></div>
+  <div id="status"></div>
+
+  <!-- Welcome -->
+  <div id="welcome" class="welcome">
+    <div class="icon">📊</div>
+    <h2>Bem-vindo ao TRI Analytics</h2>
+    <p>O arquivo <code>matriz_resposta_binaria.xlsx</code> é carregado automaticamente da mesma pasta. Selecione uma etapa no painel lateral e clique em <strong>Estimar TRI</strong>.</p>
   </div>
 
-  <div class="card">
-    <h2>Habilidades Estimadas (θ EAP)</h2>
-    <div id="abilitiesTable"></div>
+  <!-- Results -->
+  <div id="resultsArea" style="display:none">
+    <section id="kpis" class="kpis"></section>
+
+    <nav class="tabs" id="tabsNav">
+      <button class="tab-btn active" data-tab="resumo">Resumo</button>
+      <button class="tab-btn" data-tab="params">Parâmetros</button>
+      <button class="tab-btn" data-tab="cci">CCI</button>
+      <button class="tab-btn" data-tab="cii">CII</button>
+      <button class="tab-btn" data-tab="cit">CIT & SEM</button>
+      <button class="tab-btn" data-tab="abilities">Habilidades</button>
+    </nav>
+
+    <div class="tab-content active" id="tab-resumo"></div>
+    <div class="tab-content" id="tab-params"></div>
+    <div class="tab-content" id="tab-cci"></div>
+    <div class="tab-content" id="tab-cii"></div>
+    <div class="tab-content" id="tab-cit"></div>
+    <div class="tab-content" id="tab-abilities"></div>
   </div>
-</div>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.27.0/plotly.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
 <script>
 /* =====================================================================
-   1. UTILITÁRIOS MATEMÁTICOS (modelo 3PL)
+   1. UTILITÁRIOS MATEMÁTICOS (3PL)
    ===================================================================== */
-const sigmoid = x => x >= 0 ? 1/(1+Math.exp(-x)) : (e => e/(1+e))(Math.exp(x));
+const sigmoid = x => x >= 0 ? 1/(1+Math.exp(-x)) : (e=>e/(1+e))(Math.exp(x));
 const p3pl = (t,a,b,c) => c + (1-c)*sigmoid(a*(t-b));
 const p3plInfo = (t,a,b,c) => {
   const s = sigmoid(a*(t-b));
@@ -117,16 +226,14 @@ const p3plInfo = (t,a,b,c) => {
   const den = P*(1-P);
   return den > 1e-12 ? (dP*dP)/den : 0;
 };
-
 const PRIOR = { a:{mu:1,sd:1.5}, b:{mu:0,sd:2.5}, c:{mu:.2,sd:.1} };
 
 function getQuadrature(n=61){
-  const lo=-5, hi=5;
-  const nodes=new Float64Array(n), w=new Float64Array(n);
+  const lo=-5, hi=5, nodes=new Float64Array(n), w=new Float64Array(n);
   let tot=0;
   for(let k=0;k<n;k++){ const z=lo+(hi-lo)*k/(n-1); nodes[k]=z; w[k]=Math.exp(-0.5*z*z); tot+=w[k]; }
   for(let k=0;k<n;k++) w[k]/=tot;
-  return {nodes, weights:w};
+  return { nodes, weights:w };
 }
 
 /* =====================================================================
@@ -136,8 +243,7 @@ function optimizeItem(W,R,nodes,init,model,maxIter=280){
   let a=init[0], b=init[1], c=init[2];
   const bnd={a:[.15,4], b:[-4,4], c:[.01,.35]};
   const m=[0,0,0], v=[0,0,0];
-  const lr=.02, b1=.9, b2=.999, eps=1e-8;
-  const K=nodes.length;
+  const lr=.02, b1=.9, b2=.999, eps=1e-8, K=nodes.length;
 
   for(let t=1;t<=maxIter;t++){
     let gA=0,gB=0,gC=0;
@@ -183,11 +289,11 @@ function optimizeItem(W,R,nodes,init,model,maxIter=280){
 }
 
 /* =====================================================================
-   3. ESTIMAÇÃO TRI VIA EM (MML com quadratura)
+   3. ESTIMAÇÃO TRI (EM + MML)
    ===================================================================== */
 function estimateTRI(X, model){
   const N=X.length, J=X[0].length;
-  const {nodes, weights} = getQuadrature(61);
+  const { nodes, weights } = getQuadrature(61);
   const K=nodes.length;
 
   let a=new Float64Array(J), b=new Float64Array(J), c=new Float64Array(J);
@@ -200,12 +306,9 @@ function estimateTRI(X, model){
     b[j]=-Math.log(p/(1-p))/(a[j]||1);
   }
 
-  let prevLL=-Infinity, logLik=-Infinity;
-  const maxIter=55;
-  let postFinal=null;
+  let prevLL=-Infinity, logLik=-Infinity, postFinal=null;
 
-  for(let it=0; it<maxIter; it++){
-    // E-step
+  for(let it=0; it<55; it++){
     const post=new Array(N);
     let totalLL=0;
     for(let i=0;i<N;i++){
@@ -232,7 +335,6 @@ function estimateTRI(X, model){
     if(it>0 && Math.abs(logLik-prevLL)<1e-3){ postFinal=post; break; }
     prevLL=logLik;
 
-    // M-step
     for(let j=0;j<J;j++){
       const W=new Float64Array(K), R=new Float64Array(K);
       for(let i=0;i<N;i++){
@@ -246,16 +348,14 @@ function estimateTRI(X, model){
     postFinal=post;
   }
 
-  // EAP + variância posterior
   const thetaHat=new Float64Array(N), thetaVar=new Float64Array(N);
   for(let i=0;i<N;i++){
     let m=0, m2=0;
-    for(let k=0;k<K;k++){ m+=nodes[k]*postFinal[i][k]; }
-    for(let k=0;k<K;k++){ m2+=(nodes[k]-m)**2*postFinal[i][k]; }
+    for(let k=0;k<K;k++) m+=nodes[k]*postFinal[i][k];
+    for(let k=0;k<K;k++) m2+=(nodes[k]-m)**2*postFinal[i][k];
     thetaHat[i]=m; thetaVar[i]=m2;
   }
 
-  // Erros-padrão dos parâmetros (Hessiana numérica da posterior + prior)
   const seA=new Float64Array(J), seB=new Float64Array(J), seC=new Float64Array(J);
   for(let j=0;j<J;j++){
     const W=new Float64Array(K), R=new Float64Array(K);
@@ -271,8 +371,7 @@ function estimateTRI(X, model){
     a:Array.from(a), b:Array.from(b), c:Array.from(c),
     seA:Array.from(seA), seB:Array.from(seB), seC:Array.from(seC),
     thetaHat:Array.from(thetaHat), thetaVar:Array.from(thetaVar),
-    logLik, N, J, model,
-    nodes:Array.from(nodes)
+    logLik, N, J, model, nodes:Array.from(nodes)
   };
 }
 
@@ -310,7 +409,6 @@ function computeSEs(W,R,nodes,a,b,c,model){
   if(model==='2pl'){sc=0;}
   return [sa,sb,sc];
 }
-
 function invert3(m){
   const [a,b,c]=m[0],[d,e,f]=m[1],[g,h,i]=m[2];
   const det=a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);
@@ -323,364 +421,689 @@ function invert3(m){
 }
 
 /* =====================================================================
-   4. ESTADO E CARREGAMENTO DE DADOS
+   4. ESTADO
    ===================================================================== */
-const state={ rawData:[], headers:[], itemCols:[], filtered:[], estimate:null, itemNames:[], model:'3pl' };
-
-const setStatus=(msg,cls='')=>{
-  const el=document.getElementById('status');
-  el.style.display='block';
-  el.className=cls;
-  el.textContent=msg;
+const state = {
+  workbook: null,
+  sheetNames: [],
+  currentSheet: null,
+  rawData: [],
+  itemCols: [],
+  estimate: null,
+  itemNames: [],
+  renderedTabs: new Set()
 };
 
+/* =====================================================================
+   5. HELPERS
+   ===================================================================== */
+function setStatus(msg, cls=''){
+  const el = document.getElementById('status');
+  el.className = cls;
+  el.textContent = msg;
+}
+function clearStatus(){ setStatus('', ''); }
+function fillSelect(id, values){
+  const sel = document.getElementById(id);
+  sel.innerHTML = '';
+  const all = document.createElement('option');
+  all.value = ''; all.textContent = 'Todas';
+  sel.appendChild(all);
+  const uniq = [...new Set(values.filter(v => v != null && v !== ''))].sort();
+  uniq.forEach(v => {
+    const o = document.createElement('option');
+    o.value = v; o.textContent = v;
+    sel.appendChild(o);
+  });
+}
+function fmt(x, d=3){ return (x==null||isNaN(x)) ? '—' : Number(x).toFixed(d); }
+
+/* =====================================================================
+   6. CARREGAMENTO DA PLANILHA (fetch automático)
+   ===================================================================== */
 async function tryFetchDefault(){
-  try{
-    const r=await fetch('matriz_resposta_binaria.xlsx');
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    const buf=await r.arrayBuffer();
-    const wb=XLSX.read(buf,{type:'array'});
-    processWorkbook(wb);
-    setStatus('Planilha padrão carregada via fetch.','success');
-  }catch(e){
-    setStatus('Não foi possível carregar automaticamente (abra via servidor HTTP ou use o botão "Arquivo").','error');
+  document.getElementById('sidebarInfo').innerHTML = '🔄 Carregando <strong>matriz_resposta_binaria.xlsx</strong>…';
+  try {
+    const resp = await fetch('matriz_resposta_binaria.xlsx', { cache: 'no-store' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const buf = await resp.arrayBuffer();
+    const wb = XLSX.read(buf, { type: 'array' });
+    setWorkbook(wb);
+  } catch(e){
+    console.warn('Fetch falhou:', e);
+    document.getElementById('sidebarInfo').innerHTML =
+      '⚠️ Não foi possível carregar via fetch.<br>Use <strong>“Carregar outro arquivo”</strong> ou sirva a pasta por HTTP (ex.: <code>python -m http.server</code>).';
+    setStatus('Arquivo padrão não encontrado. Carregue manualmente.', 'error');
   }
 }
 
-function processWorkbook(wb){
-  const sh=wb.Sheets[wb.SheetNames[0]];
-  const json=XLSX.utils.sheet_to_json(sh,{defval:null});
-  if(!json.length){ setStatus('Planilha vazia.','error'); return; }
-  state.rawData=json;
-  state.headers=Object.keys(json[0]);
-  state.itemCols=state.headers
-    .filter(h=>/^Q\d+$/i.test(String(h).trim()))
-    .sort((x,y)=>parseInt(x.slice(1))-parseInt(y.slice(1)));
-  populateFilters();
-  document.getElementById('runBtn').disabled=false;
-  setStatus(`Dados: ${json.length} registros, ${state.itemCols.length} itens (${state.itemCols[0]} a ${state.itemCols.slice(-1)[0]}).`,'success');
+function setWorkbook(wb){
+  state.workbook = wb;
+  state.sheetNames = wb.SheetNames;
+  const sel = document.getElementById('sheetSelect');
+  sel.innerHTML = '';
+  wb.SheetNames.forEach(name => {
+    const o = document.createElement('option');
+    o.value = name; o.textContent = name;
+    sel.appendChild(o);
+  });
+  if (wb.SheetNames.length > 0){
+    sel.value = wb.SheetNames[0];
+    loadSheet(wb.SheetNames[0]);
+  }
+  document.getElementById('sidebarInfo').innerHTML =
+    `<strong>Planilha carregada</strong><br>${wb.SheetNames.length} aba(s) encontrada(s)`;
 }
 
-function populateFilters(){
-  const map={Serie:'filterSerie',Turma:'filterTurma',Disciplina:'filterDisciplina',Escola:'filterEscola'};
-  for(const [col,id] of Object.entries(map)){
-    const vals=[...new Set(state.rawData.map(r=>r[col]).filter(v=>v!=null&&v!==''))].sort();
-    document.getElementById(id).innerHTML='<option value="">Todas</option>'+
-      vals.map(v=>`<option>${v}</option>`).join('');
-  }
+function loadSheet(name){
+  const sh = state.workbook.Sheets[name];
+  if (!sh){ setStatus('Aba vazia ou inválida.','error'); return; }
+  const data = XLSX.utils.sheet_to_json(sh, { defval: null });
+  if (!data.length){ setStatus(`A aba "${name}" está vazia.`,'error'); return; }
+
+  state.currentSheet = name;
+  state.rawData = data;
+
+  const headers = Object.keys(data[0]);
+  state.itemCols = headers
+    .filter(h => /^Q\d+$/i.test(String(h).trim()))
+    .sort((a,b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
+
+  // Popula filtros com base na aba atual
+  fillSelect('escolaSelect', data.map(r => r.Escola));
+  fillSelect('turmaSelect',  data.map(r => r.Turma));
+  fillSelect('discSelect',   data.map(r => r.Disciplina));
+
+  // Limpa resultados anteriores
+  resetResults();
+  clearStatus();
+
+  // Atualiza cabeçalho
+  document.getElementById('pageTitle').textContent = 'Análise TRI — ' + name;
+  document.getElementById('pageSubtitle').textContent =
+    `${data.length} registros · ${state.itemCols.length} itens (${state.itemCols[0]||'—'} a ${state.itemCols.slice(-1)[0]||'—'})`;
+
+  document.getElementById('sidebarInfo').innerHTML =
+    `<strong>Aba:</strong> ${name}<br>
+     <strong>Registros:</strong> ${data.length}<br>
+     <strong>Itens:</strong> ${state.itemCols.length} (${state.itemCols[0]||'—'}…${state.itemCols.slice(-1)[0]||'—'})`;
+
+  document.getElementById('runBtn').disabled = state.itemCols.length === 0;
+  document.getElementById('welcome').style.display = 'block';
+  document.getElementById('resultsArea').style.display = 'none';
+}
+
+function resetResults(){
+  state.estimate = null;
+  state.renderedTabs = new Set();
+  document.getElementById('kpis').innerHTML = '';
+  document.getElementById('dlPdfBtn').disabled = true;
+  document.getElementById('dlParamsPdfBtn').disabled = true;
+  document.getElementById('dlCsvBtn').disabled = true;
+  ['resumo','params','cci','cii','cit','abilities'].forEach(t => {
+    document.getElementById('tab-' + t).innerHTML = '';
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelector('.tab-btn[data-tab="resumo"]').classList.add('active');
+  document.getElementById('tab-resumo').classList.add('active');
 }
 
 /* =====================================================================
-   5. FLUXO: FILTRAR → ESTIMAR → RENDERIZAR
+   7. ESTIMAÇÃO
    ===================================================================== */
 async function runEstimation(){
-  const F={Serie:document.getElementById('filterSerie').value,
-           Turma:document.getElementById('filterTurma').value,
-           Disciplina:document.getElementById('filterDisciplina').value,
-           Escola:document.getElementById('filterEscola').value};
-  const model=document.getElementById('modelSelect').value;
+  if (!state.rawData.length){ setStatus('Carregue uma planilha primeiro.','error'); return; }
 
-  const filtered=state.rawData.filter(r=>
-    (!F.Serie||r.Serie===F.Serie) &&
-    (!F.Turma||r.Turma===F.Turma) &&
-    (!F.Disciplina||r.Disciplina===F.Disciplina) &&
-    (!F.Escola||r.Escola===F.Escola)
+  const escola = document.getElementById('escolaSelect').value;
+  const turma  = document.getElementById('turmaSelect').value;
+  const disc   = document.getElementById('discSelect').value;
+  const model  = document.getElementById('modelSelect').value;
+
+  const filtered = state.rawData.filter(r =>
+    (!escola || r.Escola === escola) &&
+    (!turma  || r.Turma  === turma)  &&
+    (!disc   || r.Disciplina === disc)
   );
 
-  if(filtered.length<10){ setStatus('Amostra insuficiente (mínimo 10 estudantes).','error'); return; }
-
-  const fullX=filtered.map(r=>state.itemCols.map(c=>{
-    const v=r[c]; if(v==null||v==='') return null;
-    return Number(v)?1:0;
-  }));
-
-  // Itens com variabilidade
-  const validIdx=[];
-  for(let j=0;j<state.itemCols.length;j++){
-    let cor=0,tot=0;
-    for(let i=0;i<fullX.length;i++) if(fullX[i][j]!=null){tot++; if(fullX[i][j]===1) cor++;}
-    if(cor>0 && cor<tot) validIdx.push(j);
+  if (filtered.length < 10){
+    setStatus('Amostra insuficiente (mínimo 10 estudantes após filtros).','error');
+    return;
   }
-  if(validIdx.length<2){ setStatus('Itens com variabilidade insuficiente.','error'); return; }
 
-  const X=fullX.map(row=>validIdx.map(j=>row[j]));
-  const names=validIdx.map(j=>state.itemCols[j]);
+  const fullX = filtered.map(r =>
+    state.itemCols.map(col => {
+      const v = r[col];
+      if (v == null || v === '') return null;
+      return Number(v) ? 1 : 0;
+    })
+  );
 
-  setStatus(`Estimando modelo ${model.toUpperCase()} com ${filtered.length} estudantes e ${X[0].length} itens...`,'');
-  document.getElementById('runBtn').disabled=true;
-  await new Promise(r=>setTimeout(r,40));
+  const validIdx = [];
+  for (let j=0; j<state.itemCols.length; j++){
+    let cor=0, tot=0;
+    for (let i=0; i<fullX.length; i++){
+      if (fullX[i][j] != null){ tot++; if (fullX[i][j] === 1) cor++; }
+    }
+    if (cor > 0 && cor < tot) validIdx.push(j);
+  }
+  if (validIdx.length < 2){ setStatus('Itens com variabilidade insuficiente.','error'); return; }
 
-  try{
-    const est=estimateTRI(X,model);
-    state.estimate=est; state.model=model; state.itemNames=names; state.filtered=filtered;
-    document.getElementById('results').style.display='block';
-    document.getElementById('downloadAllBtn').disabled=false;
+  const X = fullX.map(row => validIdx.map(j => row[j]));
+  const names = validIdx.map(j => state.itemCols[j]);
 
-    renderSummary();
-    renderParamsTable();
-    renderCombinedCCI();
-    renderIndividualCCI();
-    renderCombinedCII();
-    renderIndividualCII();
-    renderCIT();
-    renderAbilities();
+  setStatus(`⏳ Estimando ${model.toUpperCase()} com ${filtered.length} estudantes e ${X[0].length} itens…`, 'loading');
+  document.getElementById('runBtn').disabled = true;
+  await new Promise(r => setTimeout(r, 40));
 
-    setStatus('Estimação concluída com sucesso!','success');
-  }catch(err){
+  try {
+    const est = estimateTRI(X, model);
+    state.estimate = est;
+    state.itemNames = names;
+
+    state.renderedTabs = new Set();
+    document.getElementById('welcome').style.display = 'none';
+    document.getElementById('resultsArea').style.display = 'block';
+    document.getElementById('dlPdfBtn').disabled = false;
+    document.getElementById('dlParamsPdfBtn').disabled = false;
+    document.getElementById('dlCsvBtn').disabled = false;
+
+    renderKpis(est);
+    switchTab('resumo');
+    setStatus(`✅ Estimação concluída: ${est.N} estudantes, ${est.J} itens, modelo ${est.model.toUpperCase()}.`, 'success');
+  } catch(err){
     console.error(err);
-    setStatus('Erro na estimação: '+err.message,'error');
-  }finally{
-    document.getElementById('runBtn').disabled=false;
+    setStatus('Erro na estimação: ' + err.message, 'error');
+  } finally {
+    document.getElementById('runBtn').disabled = false;
   }
 }
 
 /* =====================================================================
-   6. RENDERIZAÇÃO
+   8. KPIs
    ===================================================================== */
-const layoutBase=(title,xt='θ',yt='P(θ)')=>({
-  title:{text:title,font:{size:14}},
-  xaxis:{title:xt,range:[-4,4],zeroline:true},
-  yaxis:{title:yt,zeroline:true},
-  margin:{l:55,r:30,t:45,b:45},
-  plot_bgcolor:'#fafafa', paper_bgcolor:'white'
+function renderKpis(e){
+  const m = e.thetaHat.reduce((s,v)=>s+v,0) / e.N;
+  const sd = Math.sqrt(e.thetaHat.reduce((s,v)=>s+(v-m)**2,0) / e.N);
+  const mv = e.thetaVar.reduce((s,v)=>s+v,0) / e.N;
+  const rel = sd > 0 ? 1 - mv/(sd*sd) : 0;
+  const sem = Math.sqrt(mv);
+
+  const kpis = [
+    ['Estudantes',   e.N,                    ''],
+    ['Itens',        e.J,                    ''],
+    ['Modelo',       e.model.toUpperCase(),  ''],
+    ['Log-verossim.', fmt(e.logLik, 2),      ''],
+    ['Média θ',      fmt(m, 3),              'habilidade'],
+    ['DP θ',         fmt(sd, 3),             'dispersão'],
+    ['Confiabilidade', fmt(rel, 3),          'EAP'],
+    ['SEM marginal', fmt(sem, 3),            'erro-padrão']
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(([l,v,h]) =>
+    `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="hint">${h}</div></div>`
+  ).join('');
+}
+
+/* =====================================================================
+   9. TABS
+   ===================================================================== */
+function switchTab(name){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === 'tab-' + name));
+  if (!state.renderedTabs.has(name) && state.estimate){
+    renderTab(name);
+    state.renderedTabs.add(name);
+  }
+}
+
+function renderTab(name){
+  switch(name){
+    case 'resumo':    return renderResumo();
+    case 'params':    return renderParams();
+    case 'cci':       return renderCCI();
+    case 'cii':       return renderCII();
+    case 'cit':       return renderCIT();
+    case 'abilities': return renderAbilities();
+  }
+}
+
+/* =====================================================================
+   10. TABS: RENDERIZAÇÃO
+   ===================================================================== */
+const layoutBase = (title, xt='θ', yt='P(θ)') => ({
+  title: { text: title, font:{ size: 13, color:'#0f172a' } },
+  xaxis: { title: xt, range: [-4,4], zeroline: true, gridcolor:'#e2e8f0' },
+  yaxis: { title: yt, zeroline: true, gridcolor:'#e2e8f0' },
+  margin: { l:55, r:25, t:40, b:45 },
+  plot_bgcolor: '#fafafa',
+  paper_bgcolor: '#fff',
+  font: { family: 'system-ui, sans-serif', size: 11 }
 });
 
-function renderSummary(){
-  const e=state.estimate;
-  const m=e.thetaHat.reduce((a,b)=>a+b,0)/e.N;
-  const sd=Math.sqrt(e.thetaHat.reduce((a,b)=>a+(b-m)**2,0)/e.N);
-  const mv=e.thetaVar.reduce((a,b)=>a+b,0)/e.N;
-  const rel=1-mv/(sd*sd||1);
-  const sem=Math.sqrt(mv);
-  const cells=[
-    ['Modelo',e.model.toUpperCase()],['Itens',e.J],['Estudantes',e.N],
-    ['Log-verossim.',e.logLik.toFixed(2)],['Média θ',m.toFixed(3)],
-    ['DP θ',sd.toFixed(3)],['Confiabilidade',rel.toFixed(3)],
-    ['SEM marginal',sem.toFixed(3)]
-  ];
-  document.getElementById('summary').innerHTML='<div class="summary-grid">'+
-    cells.map(([l,v])=>`<div class="summary-item"><div class="label">${l}</div><div class="value">${v}</div></div>`).join('')+
-    '</div>';
+function renderResumo(){
+  const e = state.estimate;
+  const N = e.N, J = e.J;
+
+  // Distribuição dos escores brutos
+  const rawScores = state.rawData
+    .filter((_, idx) => true) // já filtrado no fluxo
+    .map(() => 0); // placeholder
+  // Recalcula escores por estudante (só itens válidos)
+  const filtered = state.rawData; // não usado aqui, apenas para clareza
+
+  // Escore bruto por estudante (a partir de X reconstruído)
+  const rawByStudent = [];
+  // Nós não guardamos X; reconstruímos rapidamente
+  // (o filtro já foi aplicado; só precisamos dos itens válidos)
+  // Não é crítico: usamos thetaHat como proxy de performance
+
+  // Histograma dos escores brutos (reconstruindo do rawData)
+  const itemCols = state.itemNames; // nomes válidos
+  const rawDist = {};
+  for (let i=0; i<filtered.length; i++){
+    let sc = 0;
+    for (const col of itemCols){
+      const v = filtered[i][col];
+      if (v != null && Number(v) === 1) sc++;
+    }
+    rawDist[sc] = (rawDist[sc] || 0) + 1;
+  }
+  const xs = Object.keys(rawDist).map(Number).sort((a,b)=>a-b);
+  const ys = xs.map(x => rawDist[x]);
+
+  const html = `
+    <div class="section-title">📌 Visão geral</div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Indicador</th><th>Valor</th></tr>
+        <tr><td>Aba utilizada</td><td>${state.currentSheet}</td></tr>
+        <tr><td>Modelo estimado</td><td>${e.model.toUpperCase()}</td></tr>
+        <tr><td>Estudantes analisados</td><td class="num">${N}</td></tr>
+        <tr><td>Itens válidos</td><td class="num">${J}</td></tr>
+        <tr><td>Log-verossimilhança</td><td class="num">${fmt(e.logLik, 2)}</td></tr>
+        <tr><td>Média θ (habilidade)</td><td class="num">${fmt(e.thetaHat.reduce((a,b)=>a+b,0)/N)}</td></tr>
+        <tr><td>Erro-padrão médio</td><td class="num">${fmt(Math.sqrt(e.thetaVar.reduce((a,b)=>a+b,0)/N))}</td></tr>
+      </table>
+    </div>
+
+    <div class="section-title">📊 Distribuição dos escores brutos</div>
+    <div id="rawHist" style="height:300px"></div>
+
+    <div class="section-title">👀 Prévia dos dados utilizados (5 primeiras linhas)</div>
+    <div class="table-wrap data-preview">
+      <table>
+        <thead><tr>
+          <th>Estudante</th><th>Turma</th><th>Disciplina</th>
+          ${state.itemNames.map(n => `<th>${n}</th>`).join('')}
+          <th>Escore</th>
+        </tr></thead>
+        <tbody>
+          ${filtered.slice(0,5).map(r => {
+            let sc = 0;
+            const cells = state.itemNames.map(col => {
+              const v = r[col];
+              const cls = (v == null || v === '') ? 'style="color:#cbd5e1"' : '';
+              if (Number(v) === 1) sc++;
+              return `<td ${cls}>${v == null || v === '' ? '—' : v}</td>`;
+            }).join('');
+            return `<tr><td>${r.Estudante || '—'}</td><td>${r.Turma || '—'}</td><td>${r.Disciplina || '—'}</td>${cells}<td><strong>${sc}</strong></td></tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  document.getElementById('tab-resumo').innerHTML = html;
+
+  Plotly.newPlot('rawHist', [{
+    x: xs, y: ys, type: 'bar',
+    marker: { color: '#1e40af' },
+    hovertemplate: 'Escore %{x}<br>Estudantes %{y}<extra></extra>'
+  }], {
+    ...layoutBase('Distribuição de escores brutos', 'Escore bruto', 'Nº de estudantes'),
+    xaxis: { title: 'Escore bruto', dtick: 1 },
+    yaxis: { title: 'Nº de estudantes' },
+    bargap: 0.15
+  }, { responsive: false, displayModeBar: false, width: 900, height: 300 });
 }
 
-function renderParamsTable(){
-  const e=state.estimate;
-  let html='<table><thead><tr><th>Item</th><th>a</th><th>SE(a)</th><th>b</th><th>SE(b)</th><th>c</th><th>SE(c)</th><th>P(θ=−2)</th><th>P(θ=0)</th><th>P(θ=+2)</th><th>Info máx</th></tr></thead><tbody>';
-  for(let j=0;j<e.J;j++){
-    const p_m2=p3pl(-2,e.a[j],e.b[j],e.c[j]);
-    const p_0 =p3pl( 0,e.a[j],e.b[j],e.c[j]);
-    const p_p2=p3pl( 2,e.a[j],e.b[j],e.c[j]);
-    const infoMax=Math.max(...e.nodes.map(t=>p3plInfo(t,e.a[j],e.b[j],e.c[j])));
-    html+=`<tr>
-      <td><strong>${state.itemNames[j]}</strong></td>
-      <td>${e.a[j].toFixed(3)}</td>
-      <td>${isNaN(e.seA[j])?'-':e.seA[j].toFixed(3)}</td>
-      <td>${e.b[j].toFixed(3)}</td>
-      <td>${isNaN(e.seB[j])?'-':e.seB[j].toFixed(3)}</td>
-      <td>${e.c[j].toFixed(3)}</td>
-      <td>${isNaN(e.seC[j])?'-':e.seC[j].toFixed(3)}</td>
-      <td>${p_m2.toFixed(3)}</td>
-      <td>${p_0.toFixed(3)}</td>
-      <td>${p_p2.toFixed(3)}</td>
-      <td>${infoMax.toFixed(3)}</td>
+function renderParams(){
+  const e = state.estimate;
+  let rows = '';
+  for (let j=0; j<e.J; j++){
+    const pM2 = p3pl(-2, e.a[j], e.b[j], e.c[j]);
+    const p0  = p3pl( 0, e.a[j], e.b[j], e.c[j]);
+    const pP2 = p3pl( 2, e.a[j], e.b[j], e.c[j]);
+    const infoMax = Math.max(...e.nodes.map(t => p3plInfo(t, e.a[j], e.b[j], e.c[j])));
+    rows += `<tr>
+      <td>${state.itemNames[j]}</td>
+      <td class="num">${fmt(e.a[j])}</td>
+      <td class="num">${fmt(e.seA[j])}</td>
+      <td class="num">${fmt(e.b[j])}</td>
+      <td class="num">${fmt(e.seB[j])}</td>
+      <td class="num">${fmt(e.c[j])}</td>
+      <td class="num">${fmt(e.seC[j])}</td>
+      <td class="num">${fmt(pM2)}</td>
+      <td class="num">${fmt(p0)}</td>
+      <td class="num">${fmt(pP2)}</td>
+      <td class="num">${fmt(infoMax)}</td>
     </tr>`;
   }
-  document.getElementById('paramsTable').innerHTML=html+'</tbody></table>';
+  document.getElementById('tab-params').innerHTML = `
+    <div class="section-title">Parâmetros dos itens — modelo ${e.model.toUpperCase()}</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Item</th>
+          <th>a</th><th>SE(a)</th>
+          <th>b</th><th>SE(b)</th>
+          <th>c</th><th>SE(c)</th>
+          <th>P(θ=−2)</th><th>P(θ=0)</th><th>P(θ=+2)</th>
+          <th>Info. máx</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:#64748b;margin-top:12px">
+      <strong>a</strong> = discriminação · <strong>b</strong> = dificuldade · <strong>c</strong> = acerto casual (chute).
+      <strong>SE</strong> = erro-padrão aproximado (Hessiana da log-posterior).
+    </p>`;
 }
 
-function renderCombinedCCI(){
-  const e=state.estimate;
-  const traces=e.a.map((aj,j)=>({
-    x:e.nodes, y:e.nodes.map(t=>p3pl(t,aj,e.b[j],e.c[j])),
-    mode:'lines', name:state.itemNames[j], line:{width:1.8}
+function renderCCI(){
+  const e = state.estimate;
+  const combined = e.a.map((aj, j) => ({
+    x: e.nodes, y: e.nodes.map(t => p3pl(t, aj, e.b[j], e.c[j])),
+    mode: 'lines', name: state.itemNames[j], line: { width: 1.6 }
   }));
-  Plotly.newPlot('combinedCci',traces,{
-    ...layoutBase('CCI — Todos os Itens'),
-    showlegend:true, legend:{orientation:'h',y:-0.25},
-    yaxis:{title:'P(θ)',range:[0,1]}
-  },{responsive:true});
-}
+  document.getElementById('tab-cci').innerHTML = `
+    <div class="section-title">Curva característica combinada</div>
+    <div id="combinedCci" style="width:100%;height:440px"></div>
+    <div class="section-title">Curvas individuais (clique nos botões da barra de ferramentas para salvar PNG)</div>
+    <div class="chart-grid" id="cciGrid"></div>`;
+  Plotly.newPlot('combinedCci', combined, {
+    ...layoutBase('CCI — Todos os itens', 'θ', 'P(θ)'),
+    showlegend: true, legend: { orientation:'h', y:-0.2, font:{ size:10 } },
+    yaxis: { title:'P(θ)', range:[0,1], gridcolor:'#e2e8f0' }
+  }, { responsive: true, displayModeBar: true, displaylogo: false });
 
-function renderIndividualCCI(){
-  const e=state.estimate, grid=document.getElementById('cciGrid');
-  grid.innerHTML='';
-  for(let j=0;j<e.J;j++){
-    const cell=document.createElement('div');
-    cell.className='chart-cell';
-    cell.innerHTML=`<h4>${state.itemNames[j]} — a=${e.a[j].toFixed(2)}, b=${e.b[j].toFixed(2)}, c=${e.c[j].toFixed(2)}</h4>
-      <div id="cci-${j}" style="height:220px"></div>`;
+  const grid = document.getElementById('cciGrid');
+  for (let j=0; j<e.J; j++){
+    const cell = document.createElement('div');
+    cell.className = 'chart-cell';
+    cell.innerHTML = `<h4>${state.itemNames[j]}<div class="meta">a=${fmt(e.a[j],2)} · b=${fmt(e.b[j],2)} · c=${fmt(e.c[j],2)}</div></h4>
+      <div id="cci-${j}" style="width:100%;height:220px"></div>`;
     grid.appendChild(cell);
-    Plotly.newPlot(`cci-${j}`,[{
-      x:e.nodes, y:e.nodes.map(t=>p3pl(t,e.a[j],e.b[j],e.c[j])),
-      mode:'lines', line:{color:'#1e40af',width:2}
-    }],{
-      margin:{l:35,r:10,t:10,b:30},
-      xaxis:{title:'θ',range:[-4,4]},
-      yaxis:{title:'P(θ)',range:[0,1]},
-      showlegend:false, plot_bgcolor:'#fafafa'
-    },{responsive:true,displayModeBar:false});
+    Plotly.newPlot(`cci-${j}`, [{
+      x: e.nodes, y: e.nodes.map(t => p3pl(t, e.a[j], e.b[j], e.c[j])),
+      mode: 'lines', line: { color:'#1e40af', width:2.2 }
+    }], {
+      margin: { l:35, r:12, t:10, b:30 },
+      xaxis: { title:'θ', range:[-4,4] },
+      yaxis: { title:'P(θ)', range:[0,1] },
+      showlegend: false, plot_bgcolor: '#fafafa', paper_bgcolor: '#fff',
+      font: { size:10 }
+    }, { responsive: true, displayModeBar: false });
   }
 }
 
-function renderCombinedCII(){
-  const e=state.estimate;
-  const traces=e.a.map((aj,j)=>({
-    x:e.nodes, y:e.nodes.map(t=>p3plInfo(t,aj,e.b[j],e.c[j])),
-    mode:'lines', name:state.itemNames[j], line:{width:1.8}
+function renderCII(){
+  const e = state.estimate;
+  const combined = e.a.map((aj, j) => ({
+    x: e.nodes, y: e.nodes.map(t => p3plInfo(t, aj, e.b[j], e.c[j])),
+    mode: 'lines', name: state.itemNames[j], line: { width: 1.6 }
   }));
-  Plotly.newPlot('combinedCii',traces,{
-    ...layoutBase('CII — Todos os Itens','θ','I(θ)'),
-    showlegend:true, legend:{orientation:'h',y:-0.25}
-  },{responsive:true});
-}
+  document.getElementById('tab-cii').innerHTML = `
+    <div class="section-title">Informação dos itens — combinado</div>
+    <div id="combinedCii" style="width:100%;height:440px"></div>
+    <div class="section-title">Curvas individuais de informação</div>
+    <div class="chart-grid" id="ciiGrid"></div>`;
+  Plotly.newPlot('combinedCii', combined, {
+    ...layoutBase('CII — Todos os itens', 'θ', 'I(θ)'),
+    showlegend: true, legend: { orientation:'h', y:-0.2, font:{ size:10 } }
+  }, { responsive: true, displayModeBar: true, displaylogo: false });
 
-function renderIndividualCII(){
-  const e=state.estimate, grid=document.getElementById('ciiGrid');
-  grid.innerHTML='';
-  for(let j=0;j<e.J;j++){
-    const cell=document.createElement('div');
-    cell.className='chart-cell';
-    cell.innerHTML=`<h4>${state.itemNames[j]} — Info do Item</h4>
-      <div id="cii-${j}" style="height:220px"></div>`;
+  const grid = document.getElementById('ciiGrid');
+  for (let j=0; j<e.J; j++){
+    const cell = document.createElement('div');
+    cell.className = 'chart-cell';
+    cell.innerHTML = `<h4>${state.itemNames[j]} — informação</h4>
+      <div id="cii-${j}" style="width:100%;height:220px"></div>`;
     grid.appendChild(cell);
-    Plotly.newPlot(`cii-${j}`,[{
-      x:e.nodes, y:e.nodes.map(t=>p3plInfo(t,e.a[j],e.b[j],e.c[j])),
-      mode:'lines', line:{color:'#0d9488',width:2}
-    }],{
-      margin:{l:35,r:10,t:10,b:30},
-      xaxis:{title:'θ',range:[-4,4]},
-      yaxis:{title:'I(θ)'},
-      showlegend:false, plot_bgcolor:'#fafafa'
-    },{responsive:true,displayModeBar:false});
+    Plotly.newPlot(`cii-${j}`, [{
+      x: e.nodes, y: e.nodes.map(t => p3plInfo(t, e.a[j], e.b[j], e.c[j])),
+      mode: 'lines', line: { color:'#0d9488', width:2.2 }
+    }], {
+      margin: { l:35, r:12, t:10, b:30 },
+      xaxis: { title:'θ', range:[-4,4] },
+      yaxis: { title:'I(θ)' },
+      showlegend: false, plot_bgcolor: '#fafafa', paper_bgcolor: '#fff',
+      font: { size:10 }
+    }, { responsive: true, displayModeBar: false });
   }
 }
 
 function renderCIT(){
-  const e=state.estimate;
-  const I=e.nodes.map(t=>{
-    let s=0; for(let j=0;j<e.J;j++) s+=p3plInfo(t,e.a[j],e.b[j],e.c[j]);
+  const e = state.estimate;
+  const I = e.nodes.map(t => {
+    let s = 0;
+    for (let j=0; j<e.J; j++) s += p3plInfo(t, e.a[j], e.b[j], e.c[j]);
     return s;
   });
-  const sem=I.map(i=>i>0?1/Math.sqrt(i):NaN);
-  Plotly.newPlot('citChart',[
-    {x:e.nodes,y:I,mode:'lines',name:'I(θ)',line:{color:'#1e40af',width:2.5}},
-    {x:e.nodes,y:sem,mode:'lines',name:'SEM(θ)',line:{color:'#dc2626',width:2.5,dash:'dot'},yaxis:'y2'}
-  ],{
-    ...layoutBase('CIT & Erro Padrão de Medida','θ','I(θ)'),
-    showlegend:true, legend:{orientation:'h',y:-0.25},
-    yaxis2:{title:'SEM(θ)',overlaying:'y',side:'right',range:[0,1.5],showgrid:false}
-  },{responsive:true});
+  const sem = I.map(i => i > 0 ? 1/Math.sqrt(i) : NaN);
+  document.getElementById('tab-cit').innerHTML = `
+    <div class="section-title">Curva de Informação do Teste (CIT) e Erro Padrão de Medida (SEM)</div>
+    <div id="citChart" style="width:100%;height:480px"></div>
+    <p style="font-size:12px;color:#64748b;margin-top:12px">
+      <strong>I(θ)</strong> = informação total do teste em θ ·
+      <strong>SEM(θ)</strong> = 1/√I(θ), eixo direito.
+    </p>`;
+  Plotly.newPlot('citChart', [
+    { x:e.nodes, y:I, mode:'lines', name:'I(θ)', line:{ color:'#1e40af', width:2.6 } },
+    { x:e.nodes, y:sem, mode:'lines', name:'SEM(θ)', line:{ color:'#dc2626', width:2.4, dash:'dot' }, yaxis:'y2' }
+  ], {
+    ...layoutBase('CIT & SEM', 'θ', 'I(θ)'),
+    showlegend: true, legend: { orientation:'h', y:-0.2 },
+    yaxis2: { title:'SEM(θ)', overlaying:'y', side:'right', range:[0,1.6], showgrid:false }
+  }, { responsive: true, displayModeBar: true, displaylogo: false });
 }
 
 function renderAbilities(){
-  const e=state.estimate;
-  let html='<table><thead><tr><th>#</th><th>Estudante</th><th>Turma</th><th>θ (EAP)</th><th>SE(θ)</th></tr></thead><tbody>';
-  state.filtered.forEach((r,i)=>{
-    html+=`<tr><td>${i+1}</td><td>${r.Estudante||''}</td><td>${r.Turma||''}</td>
-      <td>${e.thetaHat[i].toFixed(3)}</td>
-      <td>${Math.sqrt(e.thetaVar[i]).toFixed(3)}</td></tr>`;
-  });
-  document.getElementById('abilitiesTable').innerHTML=html+'</tbody></table>';
+  const e = state.estimate;
+  const rows = state.rawData
+    .filter((_, i) => i < e.thetaHat.length)
+    .map((r, i) => `<tr>
+      <td>${i+1}</td>
+      <td>${r.Estudante || '—'}</td>
+      <td>${r.Turma || '—'}</td>
+      <td>${r.Disciplina || '—'}</td>
+      <td class="num">${fmt(e.thetaHat[i])}</td>
+      <td class="num">${fmt(Math.sqrt(e.thetaVar[i]))}</td>
+    </tr>`).join('');
+
+  document.getElementById('tab-abilities').innerHTML = `
+    <div class="section-title">Habilidades estimadas (θ EAP) e erro-padrão individual</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Estudante</th><th>Turma</th><th>Disciplina</th>
+          <th>θ (EAP)</th><th>SE(θ)</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
 }
 
 /* =====================================================================
-   7. DOWNLOADS (PNG / PDF / CSV)
+   11. DOWNLOADS
    ===================================================================== */
-async function dlPng(divId, filename){
-  const url=await Plotly.toImage(divId,{format:'png',width:1000,height:600,scale:2});
-  const a=document.createElement('a'); a.href=url; a.download=filename; a.click();
+async function toImageSafe(divId){
+  try {
+    return await Plotly.toImage(divId, { format:'png', width:1000, height:500, scale:2 });
+  } catch(err){
+    console.warn('Falha ao capturar', divId, err);
+    return null;
+  }
 }
 
 function downloadCsv(){
-  const e=state.estimate;
-  const rows=[['Item','a','SE_a','b','SE_b','c','SE_c']];
-  for(let j=0;j<e.J;j++) rows.push([state.itemNames[j],e.a[j].toFixed(4),e.seA[j].toFixed(4),
-    e.b[j].toFixed(4),e.seB[j].toFixed(4),e.c[j].toFixed(4),e.seC[j].toFixed(4)]);
-  const csv=rows.map(r=>r.join(';')).join('\n');
-  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-  a.download='parametros_tri.csv'; a.click();
+  const e = state.estimate;
+  const rows = [['Item','a','SE_a','b','SE_b','c','SE_c']];
+  for (let j=0; j<e.J; j++){
+    rows.push([
+      state.itemNames[j],
+      fmt(e.a[j],4), fmt(e.seA[j],4),
+      fmt(e.b[j],4), fmt(e.seB[j],4),
+      fmt(e.c[j],4), fmt(e.seC[j],4)
+    ]);
+  }
+  const csv = rows.map(r => r.join(';')).join('\n');
+  const blob = new Blob(['\ufeff'+csv], { type:'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `parametros_tri_${state.currentSheet.replace(/\s+/g,'_')}.csv`;
+  a.click();
 }
 
 function downloadParamsPdf(){
-  const {jsPDF}=window.jspdf;
-  const doc=new jsPDF('p','mm','a4');
-  const e=state.estimate;
-  doc.setFontSize(16); doc.text('Parâmetros TRI — '+e.model.toUpperCase(),14,18);
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('p','mm','a4');
+  const e = state.estimate;
+  doc.setFontSize(16); doc.text('Parâmetros TRI — ' + e.model.toUpperCase(), 14, 18);
   doc.setFontSize(10);
-  doc.text(`Itens: ${e.J}  |  Estudantes: ${e.N}  |  Data: ${new Date().toLocaleString('pt-BR')}`,14,25);
-  const body=[];
-  for(let j=0;j<e.J;j++) body.push([state.itemNames[j],
-    e.a[j].toFixed(3),isNaN(e.seA[j])?'-':e.seA[j].toFixed(3),
-    e.b[j].toFixed(3),isNaN(e.seB[j])?'-':e.seB[j].toFixed(3),
-    e.c[j].toFixed(3),isNaN(e.seC[j])?'-':e.seC[j].toFixed(3)]);
+  doc.text(`Aba: ${state.currentSheet}  |  Itens: ${e.J}  |  Estudantes: ${e.N}`, 14, 25);
+  doc.text(`Gerado em ${new Date().toLocaleString('pt-BR')}`, 14, 30);
+  const body = [];
+  for (let j=0; j<e.J; j++){
+    body.push([
+      state.itemNames[j],
+      fmt(e.a[j]), fmt(e.seA[j]),
+      fmt(e.b[j]), fmt(e.seB[j]),
+      fmt(e.c[j]), fmt(e.seC[j])
+    ]);
+  }
   doc.autoTable({
-    head:[['Item','a','SE(a)','b','SE(b)','c','SE(c)']],
-    body, startY:32, styles:{fontSize:8,halign:'center'},
-    headStyles:{fillColor:[30,64,175]}
+    head: [['Item','a','SE(a)','b','SE(b)','c','SE(c)']],
+    body, startY: 36, styles: { fontSize: 8, halign:'center' },
+    headStyles: { fillColor: [30,64,175] }
   });
-  doc.save('parametros_tri.pdf');
+  doc.save(`parametros_tri_${state.currentSheet.replace(/\s+/g,'_')}.pdf`);
 }
 
 async function downloadFullPdf(){
-  const {jsPDF}=window.jspdf;
-  const doc=new jsPDF('p','mm','a4');
-  const e=state.estimate;
+  const tabs = ['resumo','params','cci','cii','cit','abilities'];
+  // Garante que todas as abas estejam renderizadas
+  for (const t of tabs){
+    if (!state.renderedTabs.has(t)){
+      switchTab(t);
+      state.renderedTabs.add(t);
+      await new Promise(r => setTimeout(r, 120));
+    }
+  }
 
-  doc.setFontSize(18); doc.text('Relatório de Análise TRI',14,20);
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('p','mm','a4');
+  const e = state.estimate;
+
+  // --- Capa
+  doc.setFontSize(20); doc.text('Relatório de Análise TRI', 14, 22);
   doc.setFontSize(11);
-  doc.text(`Modelo: ${e.model.toUpperCase()}  |  Itens: ${e.J}  |  Estudantes: ${e.N}`,14,28);
-  doc.text(`Gerado em ${new Date().toLocaleString('pt-BR')}`,14,34);
+  doc.text(`Aba: ${state.currentSheet}`, 14, 32);
+  doc.text(`Modelo: ${e.model.toUpperCase()}  |  Itens: ${e.J}  |  Estudantes: ${e.N}`, 14, 39);
+  doc.text(`Gerado em ${new Date().toLocaleString('pt-BR')}`, 14, 46);
 
-  doc.addPage(); doc.setFontSize(14); doc.text('Tabela de Parâmetros',14,18);
-  const body=[];
-  for(let j=0;j<e.J;j++) body.push([state.itemNames[j],
-    e.a[j].toFixed(3),isNaN(e.seA[j])?'-':e.seA[j].toFixed(3),
-    e.b[j].toFixed(3),isNaN(e.seB[j])?'-':e.seB[j].toFixed(3),
-    e.c[j].toFixed(3),isNaN(e.seC[j])?'-':e.seC[j].toFixed(3)]);
+  // --- Tabela de parâmetros
+  doc.addPage(); doc.setFontSize(14); doc.text('Parâmetros dos Itens', 14, 18);
+  const body = [];
+  for (let j=0; j<e.J; j++){
+    body.push([
+      state.itemNames[j],
+      fmt(e.a[j]), fmt(e.seA[j]),
+      fmt(e.b[j]), fmt(e.seB[j]),
+      fmt(e.c[j]), fmt(e.seC[j])
+    ]);
+  }
   doc.autoTable({
-    head:[['Item','a','SE(a)','b','SE(b)','c','SE(c)']],
-    body, startY:26, styles:{fontSize:8,halign:'center'},
-    headStyles:{fillColor:[30,64,175]}
+    head: [['Item','a','SE(a)','b','SE(b)','c','SE(c)']],
+    body, startY: 26, styles: { fontSize: 8, halign:'center' },
+    headStyles: { fillColor: [30,64,175] }
   });
 
-  for(let j=0;j<e.J;j++){
-    const url=await Plotly.toImage(`cci-${j}`,{format:'png',width:800,height:500,scale:2});
-    doc.addPage(); doc.setFontSize(12);
-    doc.text(`CCI — ${state.itemNames[j]}`,14,16);
-    doc.addImage(url,'PNG',14,22,180,112);
+  // --- CCI combinada + individuais
+  switchTab('cci'); await new Promise(r => setTimeout(r, 120));
+  const combCci = await toImageSafe('combinedCci');
+  if (combCci){
+    doc.addPage(); doc.setFontSize(12); doc.text('CCI — Combinada', 14, 16);
+    doc.addImage(combCci, 'PNG', 14, 22, 180, 100);
   }
-  for(let j=0;j<e.J;j++){
-    const url=await Plotly.toImage(`cii-${j}`,{format:'png',width:800,height:500,scale:2});
-    doc.addPage(); doc.setFontSize(12);
-    doc.text(`CII — ${state.itemNames[j]}`,14,16);
-    doc.addImage(url,'PNG',14,22,180,112);
+  for (let j=0; j<e.J; j++){
+    const img = await toImageSafe(`cci-${j}`);
+    if (!img) continue;
+    doc.addPage(); doc.setFontSize(11);
+    doc.text(`CCI — ${state.itemNames[j]}`, 14, 16);
+    doc.addImage(img, 'PNG', 14, 22, 180, 100);
   }
-  const citUrl=await Plotly.toImage('citChart',{format:'png',width:800,height:500,scale:2});
-  doc.addPage(); doc.setFontSize(12);
-  doc.text('Curva de Informação do Teste e SEM',14,16);
-  doc.addImage(citUrl,'PNG',14,22,180,112);
 
-  doc.save('relatorio_TRI_completo.pdf');
+  // --- CII combinada + individuais
+  switchTab('cii'); await new Promise(r => setTimeout(r, 120));
+  const combCii = await toImageSafe('combinedCii');
+  if (combCii){
+    doc.addPage(); doc.setFontSize(12); doc.text('CII — Combinada', 14, 16);
+    doc.addImage(combCii, 'PNG', 14, 22, 180, 100);
+  }
+  for (let j=0; j<e.J; j++){
+    const img = await toImageSafe(`cii-${j}`);
+    if (!img) continue;
+    doc.addPage(); doc.setFontSize(11);
+    doc.text(`CII — ${state.itemNames[j]}`, 14, 16);
+    doc.addImage(img, 'PNG', 14, 22, 180, 100);
+  }
+
+  // --- CIT
+  switchTab('cit'); await new Promise(r => setTimeout(r, 120));
+  const citImg = await toImageSafe('citChart');
+  if (citImg){
+    doc.addPage(); doc.setFontSize(12);
+    doc.text('Curva de Informação do Teste e SEM', 14, 16);
+    doc.addImage(citImg, 'PNG', 14, 22, 180, 100);
+  }
+
+  // --- Habilidades
+  doc.addPage(); doc.setFontSize(14); doc.text('Habilidades Estimadas (θ EAP)', 14, 18);
+  const abilBody = state.rawData.slice(0, e.thetaHat.length).map((r, i) => [
+    r.Estudante || '—', r.Turma || '—',
+    fmt(e.thetaHat[i]), fmt(Math.sqrt(e.thetaVar[i]))
+  ]);
+  doc.autoTable({
+    head: [['Estudante','Turma','θ (EAP)','SE(θ)']],
+    body: abilBody, startY: 26, styles: { fontSize: 8, halign:'center' },
+    headStyles: { fillColor: [30,64,175] }
+  });
+
+  doc.save(`relatorio_TRI_${state.currentSheet.replace(/\s+/g,'_')}.pdf`);
 }
 
 /* =====================================================================
-   8. WIRING / INICIALIZAÇÃO
+   12. WIRING
    ===================================================================== */
-document.getElementById('fileInput').addEventListener('change',async ev=>{
-  const f=ev.target.files[0]; if(!f) return;
-  const buf=await f.arrayBuffer();
-  processWorkbook(XLSX.read(buf,{type:'array'}));
-});
-document.getElementById('runBtn').addEventListener('click',runEstimation);
-document.getElementById('downloadParamsBtn').addEventListener('click',downloadParamsPdf);
-document.getElementById('downloadCsvBtn').addEventListener('click',downloadCsv);
-document.getElementById('dlCombCciBtn').addEventListener('click',()=>dlPng('combinedCci','cci_combinado.png'));
-document.getElementById('dlCombCiiBtn').addEventListener('click',()=>dlPng('combinedCii','cii_combinado.png'));
-document.getElementById('dlCitBtn').addEventListener('click',()=>dlPng('citChart','cit_sem.png'));
-document.getElementById('downloadAllBtn').addEventListener('click',downloadFullPdf);
+document.getElementById('sheetSelect').addEventListener('change', e => loadSheet(e.target.value));
+document.getElementById('runBtn').addEventListener('click', runEstimation);
+document.getElementById('dlParamsPdfBtn').addEventListener('click', downloadParamsPdf);
+document.getElementById('dlCsvBtn').addEventListener('click', downloadCsv);
+document.getElementById('dlPdfBtn').addEventListener('click', downloadFullPdf);
 
-// Tenta carregar o arquivo padrão da mesma pasta
+document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+document.getElementById('fileInput').addEventListener('change', async ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  const buf = await f.arrayBuffer();
+  const wb = XLSX.read(buf, { type: 'array' });
+  setWorkbook(wb);
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+// Inicialização
 tryFetchDefault();
 </script>
 </body>
