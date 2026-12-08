@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>TRI — Análise de Itens</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:20px;background:#f5f6fa;color:#222}
+  header{background:#1e40af;color:#fff;padding:20px;margin:-20px -20px 20px}
+  header h1{margin:0 0 6px;font-size:22px}
+  header p{margin:0;opacity:.9;font-size:13px}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;padding:16px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.1);margin-bottom:20px}
+  .controls label{font-size:13px;font-weight:600}
+  .controls select,.controls input{padding:6px 8px;border:1px solid #cbd5e1;border-radius:4px;font-size:13px}
+  .controls button{padding:8px 16px;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;background:#1e40af;color:#fff}
+  .controls button:hover{background:#1e3a8a}
+  .controls button:disabled{background:#94a3b8;cursor:not-allowed}
+  #status{padding:12px;border-radius:4px;margin-bottom:20px;display:none;font-size:13px;background:#fef3c7;border-left:4px solid #f59e0b}
+  #status.error{background:#fee2e2;border-color:#dc2626}
+  #status.success{background:#dcfce7;border-color:#16a34a}
+  .card{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  .card h2{margin:0 0 16px;font-size:18px;color:#1e40af}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px;text-align:center;border-bottom:1px solid #e5e7eb}
+  th{background:#f1f5f9;font-weight:600}
+  tr:hover td{background:#f8fafc}
+  .chart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+  .chart-cell{border:1px solid #e5e7eb;border-radius:6px;padding:8px;background:#fafafa}
+  .chart-cell h4{margin:0 0 6px;font-size:12px;color:#374151;font-weight:600}
+  .btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btn-group button{padding:6px 12px;font-size:12px;background:#475569;color:#fff;border:none;border-radius:4px;cursor:pointer}
+  .btn-group button:hover{background:#334155}
+  .btn-group button:disabled{background:#94a3b8;cursor:not-allowed}
+  .summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .summary-item{padding:12px;background:#f1f5f9;border-radius:6px}
+  .summary-item .label{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.5px}
+  .summary-item .value{font-size:20px;font-weight:700;color:#1e40af;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Análise TRI — Teoria de Resposta ao Item</h1>
+  <p>Conversão de matriz binária em parâmetros (a, b, c), curvas CCI / CII / CIT e Erro Padrão de Medida</p>
+</header>
+
+<div class="controls">
+  <label>Arquivo:<br><input type="file" id="fileInput" accept=".xlsx,.xls,.csv"></label>
+  <label>Série:<br><select id="filterSerie"><option value="">Todas</option></select></label>
+  <label>Turma:<br><select id="filterTurma"><option value="">Todas</option></select></label>
+  <label>Disciplina:<br><select id="filterDisciplina"><option value="">Todas</option></select></label>
+  <label>Escola:<br><select id="filterEscola"><option value="">Todas</option></select></label>
+  <label>Modelo:<br>
+    <select id="modelSelect">
+      <option value="3pl">3PL (a, b, c)</option>
+      <option value="2pl">2PL (a, b)</option>
+      <option value="1pl">1PL / Rasch (b)</option>
+    </select>
+  </label>
+  <button id="runBtn" disabled>Estimar TRI</button>
+  <button id="downloadAllBtn" disabled>Baixar PDF completo</button>
+</div>
+
+<div id="status"></div>
+
+<div id="results" style="display:none">
+  <div class="card"><h2>Resumo da Análise</h2><div id="summary"></div></div>
+
+  <div class="card">
+    <h2>Parâmetros dos Itens</h2>
+    <div class="btn-group">
+      <button id="downloadParamsBtn">Tabela em PDF</button>
+      <button id="downloadCsvBtn">Tabela em CSV</button>
+    </div>
+    <div id="paramsTable" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Curvas Características dos Itens (CCI)</h2>
+    <div class="btn-group"><button id="dlCombCciBtn">Gráfico combinado (PNG)</button></div>
+    <div id="combinedCci" style="margin-top:12px"></div>
+    <div id="cciGrid" class="chart-grid" style="margin-top:16px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Curvas de Informação dos Itens (CII)</h2>
+    <div class="btn-group"><button id="dlCombCiiBtn">Gráfico combinado (PNG)</button></div>
+    <div id="combinedCii" style="margin-top:12px"></div>
+    <div id="ciiGrid" class="chart-grid" style="margin-top:16px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Curva de Informação do Teste (CIT) & Erro Padrão (SEM)</h2>
+    <div class="btn-group"><button id="dlCitBtn">Gráfico (PNG)</button></div>
+    <div id="citChart" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Habilidades Estimadas (θ EAP)</h2>
+    <div id="abilitiesTable"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.27.0/plotly.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script>
+/* =====================================================================
+   1. UTILITÁRIOS MATEMÁTICOS (modelo 3PL)
+   ===================================================================== */
+const sigmoid = x => x >= 0 ? 1/(1+Math.exp(-x)) : (e => e/(1+e))(Math.exp(x));
+const p3pl = (t,a,b,c) => c + (1-c)*sigmoid(a*(t-b));
+const p3plInfo = (t,a,b,c) => {
+  const s = sigmoid(a*(t-b));
+  const P = c + (1-c)*s;
+  const dP = a*(1-c)*s*(1-s);
+  const den = P*(1-P);
+  return den > 1e-12 ? (dP*dP)/den : 0;
+};
+
+const PRIOR = { a:{mu:1,sd:1.5}, b:{mu:0,sd:2.5}, c:{mu:.2,sd:.1} };
+
+function getQuadrature(n=61){
+  const lo=-5, hi=5;
+  const nodes=new Float64Array(n), w=new Float64Array(n);
+  let tot=0;
+  for(let k=0;k<n;k++){ const z=lo+(hi-lo)*k/(n-1); nodes[k]=z; w[k]=Math.exp(-0.5*z*z); tot+=w[k]; }
+  for(let k=0;k<n;k++) w[k]/=tot;
+  return {nodes, weights:w};
+}
+
+/* =====================================================================
+   2. OTIMIZADOR POR ITEM (Adam + gradiente analítico + prior MAP)
+   ===================================================================== */
+function optimizeItem(W,R,nodes,init,model,maxIter=280){
+  let a=init[0], b=init[1], c=init[2];
+  const bnd={a:[.15,4], b:[-4,4], c:[.01,.35]};
+  const m=[0,0,0], v=[0,0,0];
+  const lr=.02, b1=.9, b2=.999, eps=1e-8;
+  const K=nodes.length;
+
+  for(let t=1;t<=maxIter;t++){
+    let gA=0,gB=0,gC=0;
+    for(let k=0;k<K;k++){
+      const th=nodes[k], Wk=W[k], Rk=R[k];
+      if(Wk<1e-10) continue;
+      const s=sigmoid(a*(th-b));
+      const P=c+(1-c)*s;
+      const Pc=Math.min(1-1e-9,Math.max(1e-9,P));
+      const dLdP=Rk/Pc-(Wk-Rk)/(1-Pc);
+      const ds=s*(1-s);
+      gA+=dLdP*(1-c)*ds*(th-b);
+      gB+=dLdP*(-(1-c)*ds*a);
+      gC+=dLdP*(1-s);
+    }
+    if(model==='3pl'){
+      gA+=-(a-PRIOR.a.mu)/(PRIOR.a.sd**2);
+      gB+=-(b-PRIOR.b.mu)/(PRIOR.b.sd**2);
+      gC+=-(c-PRIOR.c.mu)/(PRIOR.c.sd**2);
+    } else if(model==='2pl'){
+      gA+=-(a-PRIOR.a.mu)/(PRIOR.a.sd**2);
+      gB+=-(b-PRIOR.b.mu)/(PRIOR.b.sd**2);
+      gC=0;
+    } else { gA=0; gB+=-(b-PRIOR.b.mu)/(PRIOR.b.sd**2); gC=0; }
+
+    const grad=[gA,gB,gC], p=[a,b,c];
+    for(let d=0;d<3;d++){
+      if(d===0 && model==='1pl') continue;
+      if(d===2 && model!=='3pl') continue;
+      m[d]=b1*m[d]+(1-b1)*grad[d];
+      v[d]=b2*v[d]+(1-b2)*grad[d]*grad[d];
+      const mh=m[d]/(1-Math.pow(b1,t));
+      const vh=v[d]/(1-Math.pow(b2,t));
+      p[d]+=lr*mh/(Math.sqrt(vh)+eps);
+      const key=d===0?'a':d===1?'b':'c';
+      p[d]=Math.max(bnd[key][0],Math.min(bnd[key][1],p[d]));
+    }
+    a=p[0]; b=p[1]; c=p[2];
+    if(model==='1pl'){a=1;c=0;}
+    if(model==='2pl'){c=0;}
+  }
+  return [a,b,c];
+}
+
+/* =====================================================================
+   3. ESTIMAÇÃO TRI VIA EM (MML com quadratura)
+   ===================================================================== */
+function estimateTRI(X, model){
+  const N=X.length, J=X[0].length;
+  const {nodes, weights} = getQuadrature(61);
+  const K=nodes.length;
+
+  let a=new Float64Array(J), b=new Float64Array(J), c=new Float64Array(J);
+  for(let j=0;j<J;j++){
+    a[j]=model==='1pl'?1:1;
+    c[j]=model==='3pl'?.2:0;
+    let cor=0, tot=0;
+    for(let i=0;i<N;i++) if(X[i][j]!=null){tot++; cor+=X[i][j];}
+    const p=tot>0?Math.max(.03,Math.min(.97,cor/tot)):.5;
+    b[j]=-Math.log(p/(1-p))/(a[j]||1);
+  }
+
+  let prevLL=-Infinity, logLik=-Infinity;
+  const maxIter=55;
+  let postFinal=null;
+
+  for(let it=0; it<maxIter; it++){
+    // E-step
+    const post=new Array(N);
+    let totalLL=0;
+    for(let i=0;i<N;i++){
+      const lh=new Float64Array(K);
+      let total=0;
+      for(let k=0;k<K;k++){
+        let p=1;
+        for(let j=0;j<J;j++){
+          const x=X[i][j]; if(x==null) continue;
+          const pj=p3pl(nodes[k],a[j],b[j],c[j]);
+          p*= x? pj : (1-pj);
+          if(p<1e-300){p=1e-300;break;}
+        }
+        lh[k]=p*weights[k];
+        total+=lh[k];
+      }
+      if(total<=0) total=1e-300;
+      const po=new Float64Array(K);
+      for(let k=0;k<K;k++) po[k]=lh[k]/total;
+      post[i]=po;
+      totalLL+=Math.log(total);
+    }
+    logLik=totalLL;
+    if(it>0 && Math.abs(logLik-prevLL)<1e-3){ postFinal=post; break; }
+    prevLL=logLik;
+
+    // M-step
+    for(let j=0;j<J;j++){
+      const W=new Float64Array(K), R=new Float64Array(K);
+      for(let i=0;i<N;i++){
+        const x=X[i][j]; if(x==null) continue;
+        const pi=post[i];
+        for(let k=0;k<K;k++){ W[k]+=pi[k]; if(x) R[k]+=pi[k]; }
+      }
+      const res=optimizeItem(W,R,nodes,[a[j],b[j],c[j]],model,280);
+      a[j]=res[0]; b[j]=res[1]; c[j]=res[2];
+    }
+    postFinal=post;
+  }
+
+  // EAP + variância posterior
+  const thetaHat=new Float64Array(N), thetaVar=new Float64Array(N);
+  for(let i=0;i<N;i++){
+    let m=0, m2=0;
+    for(let k=0;k<K;k++){ m+=nodes[k]*postFinal[i][k]; }
+    for(let k=0;k<K;k++){ m2+=(nodes[k]-m)**2*postFinal[i][k]; }
+    thetaHat[i]=m; thetaVar[i]=m2;
+  }
+
+  // Erros-padrão dos parâmetros (Hessiana numérica da posterior + prior)
+  const seA=new Float64Array(J), seB=new Float64Array(J), seC=new Float64Array(J);
+  for(let j=0;j<J;j++){
+    const W=new Float64Array(K), R=new Float64Array(K);
+    for(let i=0;i<N;i++){
+      const x=X[i][j]; if(x==null) continue;
+      for(let k=0;k<K;k++){ W[k]+=postFinal[i][k]; if(x) R[k]+=postFinal[i][k]; }
+    }
+    const ses=computeSEs(W,R,nodes,a[j],b[j],c[j],model);
+    seA[j]=ses[0]; seB[j]=ses[1]; seC[j]=ses[2];
+  }
+
+  return {
+    a:Array.from(a), b:Array.from(b), c:Array.from(c),
+    seA:Array.from(seA), seB:Array.from(seB), seC:Array.from(seC),
+    thetaHat:Array.from(thetaHat), thetaVar:Array.from(thetaVar),
+    logLik, N, J, model,
+    nodes:Array.from(nodes)
+  };
+}
+
+function computeSEs(W,R,nodes,a,b,c,model){
+  const f=p=>{
+    const [aa,bb,cc]=p;
+    let L=0;
+    for(let k=0;k<nodes.length;k++){
+      const P=p3pl(nodes[k],aa,bb,cc);
+      const Pc=Math.min(1-1e-9,Math.max(1e-9,P));
+      if(R[k]>0) L+=R[k]*Math.log(Pc);
+      if(W[k]-R[k]>0) L+=(W[k]-R[k])*Math.log(1-Pc);
+    }
+    L+= -.5*((aa-PRIOR.a.mu)/PRIOR.a.sd)**2;
+    L+= -.5*((bb-PRIOR.b.mu)/PRIOR.b.sd)**2;
+    L+= -.5*((cc-PRIOR.c.mu)/PRIOR.c.sd)**2;
+    return L;
+  };
+  const h=1e-3, p0=[a,b,c], H=[[0,0,0],[0,0,0],[0,0,0]];
+  for(let i=0;i<3;i++) for(let j=i;j<3;j++){
+    const P1=p0.slice();P1[i]+=h;P1[j]+=h;
+    const P2=p0.slice();P2[i]+=h;P2[j]-=h;
+    const P3=p0.slice();P3[i]-=h;P3[j]+=h;
+    const P4=p0.slice();P4[i]-=h;P4[j]-=h;
+    const v=(f(P1)-f(P2)-f(P3)+f(P4))/(4*h*h);
+    H[i][j]=v; H[j][i]=v;
+  }
+  const I=[[-H[0][0],-H[0][1],-H[0][2]],[-H[1][0],-H[1][1],-H[1][2]],[-H[2][0],-H[2][1],-H[2][2]]];
+  const inv=invert3(I);
+  if(!inv) return [NaN,NaN,NaN];
+  let sa=Math.sqrt(Math.max(0,inv[0][0]));
+  let sb=Math.sqrt(Math.max(0,inv[1][1]));
+  let sc=Math.sqrt(Math.max(0,inv[2][2]));
+  if(model==='1pl'){sa=0;sc=0;}
+  if(model==='2pl'){sc=0;}
+  return [sa,sb,sc];
+}
+
+function invert3(m){
+  const [a,b,c]=m[0],[d,e,f]=m[1],[g,h,i]=m[2];
+  const det=a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);
+  if(Math.abs(det)<1e-12) return null;
+  return [
+    [(e*i-f*h)/det,(c*h-b*i)/det,(b*f-c*e)/det],
+    [(f*g-d*i)/det,(a*i-c*g)/det,(c*d-a*f)/det],
+    [(d*h-e*g)/det,(b*g-a*h)/det,(a*e-b*d)/det]
+  ];
+}
+
+/* =====================================================================
+   4. ESTADO E CARREGAMENTO DE DADOS
+   ===================================================================== */
+const state={ rawData:[], headers:[], itemCols:[], filtered:[], estimate:null, itemNames:[], model:'3pl' };
+
+const setStatus=(msg,cls='')=>{
+  const el=document.getElementById('status');
+  el.style.display='block';
+  el.className=cls;
+  el.textContent=msg;
+};
+
+async function tryFetchDefault(){
+  try{
+    const r=await fetch('matriz_resposta_binaria.xlsx');
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const buf=await r.arrayBuffer();
+    const wb=XLSX.read(buf,{type:'array'});
+    processWorkbook(wb);
+    setStatus('Planilha padrão carregada via fetch.','success');
+  }catch(e){
+    setStatus('Não foi possível carregar automaticamente (abra via servidor HTTP ou use o botão "Arquivo").','error');
+  }
+}
+
+function processWorkbook(wb){
+  const sh=wb.Sheets[wb.SheetNames[0]];
+  const json=XLSX.utils.sheet_to_json(sh,{defval:null});
+  if(!json.length){ setStatus('Planilha vazia.','error'); return; }
+  state.rawData=json;
+  state.headers=Object.keys(json[0]);
+  state.itemCols=state.headers
+    .filter(h=>/^Q\d+$/i.test(String(h).trim()))
+    .sort((x,y)=>parseInt(x.slice(1))-parseInt(y.slice(1)));
+  populateFilters();
+  document.getElementById('runBtn').disabled=false;
+  setStatus(`Dados: ${json.length} registros, ${state.itemCols.length} itens (${state.itemCols[0]} a ${state.itemCols.slice(-1)[0]}).`,'success');
+}
+
+function populateFilters(){
+  const map={Serie:'filterSerie',Turma:'filterTurma',Disciplina:'filterDisciplina',Escola:'filterEscola'};
+  for(const [col,id] of Object.entries(map)){
+    const vals=[...new Set(state.rawData.map(r=>r[col]).filter(v=>v!=null&&v!==''))].sort();
+    document.getElementById(id).innerHTML='<option value="">Todas</option>'+
+      vals.map(v=>`<option>${v}</option>`).join('');
+  }
+}
+
+/* =====================================================================
+   5. FLUXO: FILTRAR → ESTIMAR → RENDERIZAR
+   ===================================================================== */
+async function runEstimation(){
+  const F={Serie:document.getElementById('filterSerie').value,
+           Turma:document.getElementById('filterTurma').value,
+           Disciplina:document.getElementById('filterDisciplina').value,
+           Escola:document.getElementById('filterEscola').value};
+  const model=document.getElementById('modelSelect').value;
+
+  const filtered=state.rawData.filter(r=>
+    (!F.Serie||r.Serie===F.Serie) &&
+    (!F.Turma||r.Turma===F.Turma) &&
+    (!F.Disciplina||r.Disciplina===F.Disciplina) &&
+    (!F.Escola||r.Escola===F.Escola)
+  );
+
+  if(filtered.length<10){ setStatus('Amostra insuficiente (mínimo 10 estudantes).','error'); return; }
+
+  const fullX=filtered.map(r=>state.itemCols.map(c=>{
+    const v=r[c]; if(v==null||v==='') return null;
+    return Number(v)?1:0;
+  }));
+
+  // Itens com variabilidade
+  const validIdx=[];
+  for(let j=0;j<state.itemCols.length;j++){
+    let cor=0,tot=0;
+    for(let i=0;i<fullX.length;i++) if(fullX[i][j]!=null){tot++; if(fullX[i][j]===1) cor++;}
+    if(cor>0 && cor<tot) validIdx.push(j);
+  }
+  if(validIdx.length<2){ setStatus('Itens com variabilidade insuficiente.','error'); return; }
+
+  const X=fullX.map(row=>validIdx.map(j=>row[j]));
+  const names=validIdx.map(j=>state.itemCols[j]);
+
+  setStatus(`Estimando modelo ${model.toUpperCase()} com ${filtered.length} estudantes e ${X[0].length} itens...`,'');
+  document.getElementById('runBtn').disabled=true;
+  await new Promise(r=>setTimeout(r,40));
+
+  try{
+    const est=estimateTRI(X,model);
+    state.estimate=est; state.model=model; state.itemNames=names; state.filtered=filtered;
+    document.getElementById('results').style.display='block';
+    document.getElementById('downloadAllBtn').disabled=false;
+
+    renderSummary();
+    renderParamsTable();
+    renderCombinedCCI();
+    renderIndividualCCI();
+    renderCombinedCII();
+    renderIndividualCII();
+    renderCIT();
+    renderAbilities();
+
+    setStatus('Estimação concluída com sucesso!','success');
+  }catch(err){
+    console.error(err);
+    setStatus('Erro na estimação: '+err.message,'error');
+  }finally{
+    document.getElementById('runBtn').disabled=false;
+  }
+}
+
+/* =====================================================================
+   6. RENDERIZAÇÃO
+   ===================================================================== */
+const layoutBase=(title,xt='θ',yt='P(θ)')=>({
+  title:{text:title,font:{size:14}},
+  xaxis:{title:xt,range:[-4,4],zeroline:true},
+  yaxis:{title:yt,zeroline:true},
+  margin:{l:55,r:30,t:45,b:45},
+  plot_bgcolor:'#fafafa', paper_bgcolor:'white'
+});
+
+function renderSummary(){
+  const e=state.estimate;
+  const m=e.thetaHat.reduce((a,b)=>a+b,0)/e.N;
+  const sd=Math.sqrt(e.thetaHat.reduce((a,b)=>a+(b-m)**2,0)/e.N);
+  const mv=e.thetaVar.reduce((a,b)=>a+b,0)/e.N;
+  const rel=1-mv/(sd*sd||1);
+  const sem=Math.sqrt(mv);
+  const cells=[
+    ['Modelo',e.model.toUpperCase()],['Itens',e.J],['Estudantes',e.N],
+    ['Log-verossim.',e.logLik.toFixed(2)],['Média θ',m.toFixed(3)],
+    ['DP θ',sd.toFixed(3)],['Confiabilidade',rel.toFixed(3)],
+    ['SEM marginal',sem.toFixed(3)]
+  ];
+  document.getElementById('summary').innerHTML='<div class="summary-grid">'+
+    cells.map(([l,v])=>`<div class="summary-item"><div class="label">${l}</div><div class="value">${v}</div></div>`).join('')+
+    '</div>';
+}
+
+function renderParamsTable(){
+  const e=state.estimate;
+  let html='<table><thead><tr><th>Item</th><th>a</th><th>SE(a)</th><th>b</th><th>SE(b)</th><th>c</th><th>SE(c)</th><th>P(θ=−2)</th><th>P(θ=0)</th><th>P(θ=+2)</th><th>Info máx</th></tr></thead><tbody>';
+  for(let j=0;j<e.J;j++){
+    const p_m2=p3pl(-2,e.a[j],e.b[j],e.c[j]);
+    const p_0 =p3pl( 0,e.a[j],e.b[j],e.c[j]);
+    const p_p2=p3pl( 2,e.a[j],e.b[j],e.c[j]);
+    const infoMax=Math.max(...e.nodes.map(t=>p3plInfo(t,e.a[j],e.b[j],e.c[j])));
+    html+=`<tr>
+      <td><strong>${state.itemNames[j]}</strong></td>
+      <td>${e.a[j].toFixed(3)}</td>
+      <td>${isNaN(e.seA[j])?'-':e.seA[j].toFixed(3)}</td>
+      <td>${e.b[j].toFixed(3)}</td>
+      <td>${isNaN(e.seB[j])?'-':e.seB[j].toFixed(3)}</td>
+      <td>${e.c[j].toFixed(3)}</td>
+      <td>${isNaN(e.seC[j])?'-':e.seC[j].toFixed(3)}</td>
+      <td>${p_m2.toFixed(3)}</td>
+      <td>${p_0.toFixed(3)}</td>
+      <td>${p_p2.toFixed(3)}</td>
+      <td>${infoMax.toFixed(3)}</td>
+    </tr>`;
+  }
+  document.getElementById('paramsTable').innerHTML=html+'</tbody></table>';
+}
+
+function renderCombinedCCI(){
+  const e=state.estimate;
+  const traces=e.a.map((aj,j)=>({
+    x:e.nodes, y:e.nodes.map(t=>p3pl(t,aj,e.b[j],e.c[j])),
+    mode:'lines', name:state.itemNames[j], line:{width:1.8}
+  }));
+  Plotly.newPlot('combinedCci',traces,{
+    ...layoutBase('CCI — Todos os Itens'),
+    showlegend:true, legend:{orientation:'h',y:-0.25},
+    yaxis:{title:'P(θ)',range:[0,1]}
+  },{responsive:true});
+}
+
+function renderIndividualCCI(){
+  const e=state.estimate, grid=document.getElementById('cciGrid');
+  grid.innerHTML='';
+  for(let j=0;j<e.J;j++){
+    const cell=document.createElement('div');
+    cell.className='chart-cell';
+    cell.innerHTML=`<h4>${state.itemNames[j]} — a=${e.a[j].toFixed(2)}, b=${e.b[j].toFixed(2)}, c=${e.c[j].toFixed(2)}</h4>
+      <div id="cci-${j}" style="height:220px"></div>`;
+    grid.appendChild(cell);
+    Plotly.newPlot(`cci-${j}`,[{
+      x:e.nodes, y:e.nodes.map(t=>p3pl(t,e.a[j],e.b[j],e.c[j])),
+      mode:'lines', line:{color:'#1e40af',width:2}
+    }],{
+      margin:{l:35,r:10,t:10,b:30},
+      xaxis:{title:'θ',range:[-4,4]},
+      yaxis:{title:'P(θ)',range:[0,1]},
+      showlegend:false, plot_bgcolor:'#fafafa'
+    },{responsive:true,displayModeBar:false});
+  }
+}
+
+function renderCombinedCII(){
+  const e=state.estimate;
+  const traces=e.a.map((aj,j)=>({
+    x:e.nodes, y:e.nodes.map(t=>p3plInfo(t,aj,e.b[j],e.c[j])),
+    mode:'lines', name:state.itemNames[j], line:{width:1.8}
+  }));
+  Plotly.newPlot('combinedCii',traces,{
+    ...layoutBase('CII — Todos os Itens','θ','I(θ)'),
+    showlegend:true, legend:{orientation:'h',y:-0.25}
+  },{responsive:true});
+}
+
+function renderIndividualCII(){
+  const e=state.estimate, grid=document.getElementById('ciiGrid');
+  grid.innerHTML='';
+  for(let j=0;j<e.J;j++){
+    const cell=document.createElement('div');
+    cell.className='chart-cell';
+    cell.innerHTML=`<h4>${state.itemNames[j]} — Info do Item</h4>
+      <div id="cii-${j}" style="height:220px"></div>`;
+    grid.appendChild(cell);
+    Plotly.newPlot(`cii-${j}`,[{
+      x:e.nodes, y:e.nodes.map(t=>p3plInfo(t,e.a[j],e.b[j],e.c[j])),
+      mode:'lines', line:{color:'#0d9488',width:2}
+    }],{
+      margin:{l:35,r:10,t:10,b:30},
+      xaxis:{title:'θ',range:[-4,4]},
+      yaxis:{title:'I(θ)'},
+      showlegend:false, plot_bgcolor:'#fafafa'
+    },{responsive:true,displayModeBar:false});
+  }
+}
+
+function renderCIT(){
+  const e=state.estimate;
+  const I=e.nodes.map(t=>{
+    let s=0; for(let j=0;j<e.J;j++) s+=p3plInfo(t,e.a[j],e.b[j],e.c[j]);
+    return s;
+  });
+  const sem=I.map(i=>i>0?1/Math.sqrt(i):NaN);
+  Plotly.newPlot('citChart',[
+    {x:e.nodes,y:I,mode:'lines',name:'I(θ)',line:{color:'#1e40af',width:2.5}},
+    {x:e.nodes,y:sem,mode:'lines',name:'SEM(θ)',line:{color:'#dc2626',width:2.5,dash:'dot'},yaxis:'y2'}
+  ],{
+    ...layoutBase('CIT & Erro Padrão de Medida','θ','I(θ)'),
+    showlegend:true, legend:{orientation:'h',y:-0.25},
+    yaxis2:{title:'SEM(θ)',overlaying:'y',side:'right',range:[0,1.5],showgrid:false}
+  },{responsive:true});
+}
+
+function renderAbilities(){
+  const e=state.estimate;
+  let html='<table><thead><tr><th>#</th><th>Estudante</th><th>Turma</th><th>θ (EAP)</th><th>SE(θ)</th></tr></thead><tbody>';
+  state.filtered.forEach((r,i)=>{
+    html+=`<tr><td>${i+1}</td><td>${r.Estudante||''}</td><td>${r.Turma||''}</td>
+      <td>${e.thetaHat[i].toFixed(3)}</td>
+      <td>${Math.sqrt(e.thetaVar[i]).toFixed(3)}</td></tr>`;
+  });
+  document.getElementById('abilitiesTable').innerHTML=html+'</tbody></table>';
+}
+
+/* =====================================================================
+   7. DOWNLOADS (PNG / PDF / CSV)
+   ===================================================================== */
+async function dlPng(divId, filename){
+  const url=await Plotly.toImage(divId,{format:'png',width:1000,height:600,scale:2});
+  const a=document.createElement('a'); a.href=url; a.download=filename; a.click();
+}
+
+function downloadCsv(){
+  const e=state.estimate;
+  const rows=[['Item','a','SE_a','b','SE_b','c','SE_c']];
+  for(let j=0;j<e.J;j++) rows.push([state.itemNames[j],e.a[j].toFixed(4),e.seA[j].toFixed(4),
+    e.b[j].toFixed(4),e.seB[j].toFixed(4),e.c[j].toFixed(4),e.seC[j].toFixed(4)]);
+  const csv=rows.map(r=>r.join(';')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='parametros_tri.csv'; a.click();
+}
+
+function downloadParamsPdf(){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF('p','mm','a4');
+  const e=state.estimate;
+  doc.setFontSize(16); doc.text('Parâmetros TRI — '+e.model.toUpperCase(),14,18);
+  doc.setFontSize(10);
+  doc.text(`Itens: ${e.J}  |  Estudantes: ${e.N}  |  Data: ${new Date().toLocaleString('pt-BR')}`,14,25);
+  const body=[];
+  for(let j=0;j<e.J;j++) body.push([state.itemNames[j],
+    e.a[j].toFixed(3),isNaN(e.seA[j])?'-':e.seA[j].toFixed(3),
+    e.b[j].toFixed(3),isNaN(e.seB[j])?'-':e.seB[j].toFixed(3),
+    e.c[j].toFixed(3),isNaN(e.seC[j])?'-':e.seC[j].toFixed(3)]);
+  doc.autoTable({
+    head:[['Item','a','SE(a)','b','SE(b)','c','SE(c)']],
+    body, startY:32, styles:{fontSize:8,halign:'center'},
+    headStyles:{fillColor:[30,64,175]}
+  });
+  doc.save('parametros_tri.pdf');
+}
+
+async function downloadFullPdf(){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF('p','mm','a4');
+  const e=state.estimate;
+
+  doc.setFontSize(18); doc.text('Relatório de Análise TRI',14,20);
+  doc.setFontSize(11);
+  doc.text(`Modelo: ${e.model.toUpperCase()}  |  Itens: ${e.J}  |  Estudantes: ${e.N}`,14,28);
+  doc.text(`Gerado em ${new Date().toLocaleString('pt-BR')}`,14,34);
+
+  doc.addPage(); doc.setFontSize(14); doc.text('Tabela de Parâmetros',14,18);
+  const body=[];
+  for(let j=0;j<e.J;j++) body.push([state.itemNames[j],
+    e.a[j].toFixed(3),isNaN(e.seA[j])?'-':e.seA[j].toFixed(3),
+    e.b[j].toFixed(3),isNaN(e.seB[j])?'-':e.seB[j].toFixed(3),
+    e.c[j].toFixed(3),isNaN(e.seC[j])?'-':e.seC[j].toFixed(3)]);
+  doc.autoTable({
+    head:[['Item','a','SE(a)','b','SE(b)','c','SE(c)']],
+    body, startY:26, styles:{fontSize:8,halign:'center'},
+    headStyles:{fillColor:[30,64,175]}
+  });
+
+  for(let j=0;j<e.J;j++){
+    const url=await Plotly.toImage(`cci-${j}`,{format:'png',width:800,height:500,scale:2});
+    doc.addPage(); doc.setFontSize(12);
+    doc.text(`CCI — ${state.itemNames[j]}`,14,16);
+    doc.addImage(url,'PNG',14,22,180,112);
+  }
+  for(let j=0;j<e.J;j++){
+    const url=await Plotly.toImage(`cii-${j}`,{format:'png',width:800,height:500,scale:2});
+    doc.addPage(); doc.setFontSize(12);
+    doc.text(`CII — ${state.itemNames[j]}`,14,16);
+    doc.addImage(url,'PNG',14,22,180,112);
+  }
+  const citUrl=await Plotly.toImage('citChart',{format:'png',width:800,height:500,scale:2});
+  doc.addPage(); doc.setFontSize(12);
+  doc.text('Curva de Informação do Teste e SEM',14,16);
+  doc.addImage(citUrl,'PNG',14,22,180,112);
+
+  doc.save('relatorio_TRI_completo.pdf');
+}
+
+/* =====================================================================
+   8. WIRING / INICIALIZAÇÃO
+   ===================================================================== */
+document.getElementById('fileInput').addEventListener('change',async ev=>{
+  const f=ev.target.files[0]; if(!f) return;
+  const buf=await f.arrayBuffer();
+  processWorkbook(XLSX.read(buf,{type:'array'}));
+});
+document.getElementById('runBtn').addEventListener('click',runEstimation);
+document.getElementById('downloadParamsBtn').addEventListener('click',downloadParamsPdf);
+document.getElementById('downloadCsvBtn').addEventListener('click',downloadCsv);
+document.getElementById('dlCombCciBtn').addEventListener('click',()=>dlPng('combinedCci','cci_combinado.png'));
+document.getElementById('dlCombCiiBtn').addEventListener('click',()=>dlPng('combinedCii','cii_combinado.png'));
+document.getElementById('dlCitBtn').addEventListener('click',()=>dlPng('citChart','cit_sem.png'));
+document.getElementById('downloadAllBtn').addEventListener('click',downloadFullPdf);
+
+// Tenta carregar o arquivo padrão da mesma pasta
+tryFetchDefault();
+</script>
+</body>
+</html>
