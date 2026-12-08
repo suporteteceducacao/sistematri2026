@@ -16,64 +16,37 @@
     --warn:#f59e0b; --warn-soft:#fef3c7;
     --error:#ef4444; --error-soft:#fee2e2;
     --info:#0ea5e9; --info-soft:#e0f2fe;
-    --sidebar-bg:#0b1220; --sidebar-2:#131c2e; --sidebar-3:#1d2a44;
     --radius:14px; --radius-sm:10px;
     --shadow-sm:0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.06);
     --shadow-md:0 4px 12px rgba(15,23,42,.06), 0 2px 4px rgba(15,23,42,.04);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{font-size:15px;scroll-behavior:smooth}
-  body{
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    background:var(--bg); color:var(--text); line-height:1.55;
-    -webkit-font-smoothing:antialiased; min-height:100vh; transition:font-size .15s;
-  }
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;transition:font-size .15s}
   body.font-sm{font-size:13px}
   body.font-md{font-size:15px}
   body.font-lg{font-size:17px}
   body.font-xl{font-size:19px}
-  body.hc{
-    --bg:#000; --card:#0a0a0a; --text:#fff; --mute:#a3a3a3;
-    --border:#404040; --border-soft:#262626;
-    --primary:#818cf8; --primary-h:#6366f1; --primary-soft:#1e1b4b;
-  }
-  body.hc .sidebar{background:#000;border-right-color:#333}
+  body.hc{--bg:#000;--card:#0a0a0a;--text:#fff;--mute:#a3a3a3;--border:#404040;--border-soft:#262626;--primary:#818cf8;--primary-h:#6366f1;--primary-soft:#1e1b4b}
 
-  .hamburger{
-    position:fixed; top:16px; left:16px; z-index:100;
-    width:44px; height:44px; border:none; border-radius:12px;
-    background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%);
-    color:#fff; cursor:pointer; font-size:22px;
-    box-shadow:0 6px 18px rgba(79,70,229,.35);
-    display:flex; align-items:center; justify-content:center; transition:all .2s;
-  }
+  .hamburger{position:fixed;top:16px;left:16px;z-index:100;width:44px;height:44px;border:none;border-radius:12px;background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%);color:#fff;cursor:pointer;font-size:22px;box-shadow:0 6px 18px rgba(79,70,229,.35);display:flex;align-items:center;justify-content:center;transition:all .2s}
   .hamburger:hover{transform:translateY(-1px) scale(1.04)}
-  .hamburger:active{transform:scale(.97)}
 
-  .sidebar{
-    position:fixed; left:0; top:0; bottom:0; width:310px;
-    background:linear-gradient(180deg,#0b1220 0%,#0f1730 100%);
-    color:#cbd5e1; padding:70px 20px 20px; overflow-y:auto; z-index:50;
-    display:flex; flex-direction:column; gap:18px;
-    transition:transform .3s ease; border-right:1px solid #1e293b;
-  }
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:310px;background:linear-gradient(180deg,#0b1220 0%,#0f1730 100%);color:#cbd5e1;padding:70px 20px 20px;overflow-y:auto;z-index:50;display:flex;flex-direction:column;gap:18px;transition:transform .3s ease;border-right:1px solid #1e293b}
   body.sidebar-collapsed .sidebar{transform:translateX(-100%)}
   .sidebar::-webkit-scrollbar{width:6px}
   .sidebar::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
-
   .brand h1{color:#fff;font-size:1.18rem;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}
   .brand .dot{width:9px;height:9px;background:linear-gradient(135deg,#60a5fa,#a78bfa);border-radius:50%;box-shadow:0 0 10px #6366f1;display:inline-block;animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
   .brand p{font-size:.66rem;color:#64748b;text-transform:uppercase;letter-spacing:1.4px;margin-top:3px;font-weight:600}
-
-  .section-title{font-size:.66rem; color:#64748b; text-transform:uppercase;letter-spacing:1.4px; font-weight:700; margin-bottom:10px}
+  .section-title{font-size:.66rem;color:#64748b;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;margin-bottom:10px}
   .field{margin-bottom:11px}
   .field label{display:block;font-size:.74rem;color:#94a3b8;margin-bottom:5px;font-weight:500}
-  .field select{width:100%; padding:9px 11px; border-radius:9px; border:1px solid #293a55; background:#131c2e; color:#e2e8f0; font-size:.82rem; font-family:inherit; cursor:pointer; transition:all .15s}
+  .field select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid #293a55;background:#131c2e;color:#e2e8f0;font-size:.82rem;font-family:inherit;cursor:pointer;transition:all .15s}
   .field select:hover{border-color:#3b4a68;background:#182338}
-  .field select:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:transparent}
-
-  .btn{width:100%; padding:11px 14px; border:none; border-radius:10px; font-size:.83rem; font-weight:600; cursor:pointer; font-family:inherit; transition:all .15s; display:flex; align-items:center; justify-content:center; gap:8px}
+  .field select:focus{outline:2px solid var(--primary);outline-offset:1px}
+  .btn{width:100%;padding:11px 14px;border:none;border-radius:10px;font-size:.83rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px}
   .btn-primary{background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.3)}
   .btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 18px rgba(79,70,229,.45)}
   .btn-secondary{background:transparent;color:#cbd5e1;border:1px solid #293a55}
@@ -81,36 +54,30 @@
   .btn-accent{background:linear-gradient(135deg,#0ea5e9 0%,#0284c7 100%);color:#fff;box-shadow:0 4px 12px rgba(14,165,233,.3)}
   .btn-accent:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 18px rgba(14,165,233,.45)}
   .btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
-
   .info-box{font-size:.72rem;color:#94a3b8;padding:12px;background:#131c2e;border-radius:9px;line-height:1.6;border-left:3px solid #334155}
   .info-box strong{color:#e2e8f0;font-weight:600}
-
   .accessibility{background:#131c2e;border-radius:9px;padding:12px;border:1px solid #293a55}
   .accessibility h4{font-size:.66rem;color:#64748b;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;font-weight:700}
   .acc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .acc-grid button{padding:8px 4px;background:#0b1220;color:#cbd5e1;border:1px solid #293a55;border-radius:7px;cursor:pointer;font-size:.78rem;font-weight:600;font-family:inherit;transition:all .15s}
   .acc-grid button:hover{background:#182338;color:#fff;border-color:#4f46e5}
   .acc-grid button.active{background:#4f46e5;color:#fff;border-color:#4f46e5}
-
   .spacer{flex:1}
 
-  .main{margin-left:310px; padding:24px 32px 40px; min-height:100vh; transition:margin-left .3s ease}
+  .main{margin-left:310px;padding:24px 32px 40px;min-height:100vh;transition:margin-left .3s ease}
   body.sidebar-collapsed .main{margin-left:0}
   body.sidebar-collapsed .page-footer{margin-left:0}
-
-  .topbar{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:20px}
-  .topbar h1{font-size:1.5rem; color:#0f172a; font-weight:800; letter-spacing:-.5px; display:flex; align-items:center; gap:10px}
-  .topbar h1 .accent{background:linear-gradient(135deg,#6366f1,#a855f7);-webkit-background-clip:text; background-clip:text; color:transparent}
+  .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .topbar h1{font-size:1.5rem;color:#0f172a;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+  .topbar h1 .accent{background:linear-gradient(135deg,#6366f1,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
   .topbar p{font-size:.82rem;color:var(--mute);margin-top:3px}
-
   .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .actions button{padding:9px 15px; background:var(--card); border:1px solid var(--border); border-radius:10px; cursor:pointer; font-size:.8rem; color:#334155; font-weight:600; font-family:inherit; transition:all .15s; display:flex; align-items:center; gap:6px}
-  .actions button:hover:not(:disabled){background:#f8fafc; border-color:#cbd5e1; transform:translateY(-1px); box-shadow:var(--shadow-sm)}
+  .actions button{padding:9px 15px;background:var(--card);border:1px solid var(--border);border-radius:10px;cursor:pointer;font-size:.8rem;color:#334155;font-weight:600;font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:6px}
+  .actions button:hover:not(:disabled){background:#f8fafc;border-color:#cbd5e1;transform:translateY(-1px);box-shadow:var(--shadow-sm)}
   .actions button:disabled{opacity:.4;cursor:not-allowed}
-  .actions button.primary{background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%); color:#fff; border-color:transparent}
-  .actions button.primary:hover:not(:disabled){box-shadow:0 6px 18px rgba(79,70,229,.4)}
+  .actions button.primary{background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%);color:#fff;border-color:transparent}
 
-  #status{padding:13px 18px; border-radius:11px; margin-bottom:20px; display:none; font-size:.85rem; font-weight:500; align-items:center; gap:10px}
+  #status{padding:13px 18px;border-radius:11px;margin-bottom:20px;display:none;font-size:.85rem;font-weight:500;align-items:center;gap:10px}
   #status::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%}
   #status.success{display:flex;background:var(--success-soft);color:#065f46;border-left:4px solid var(--success)}
   #status.success::before{background:var(--success)}
@@ -119,112 +86,89 @@
   #status.loading{display:flex;background:var(--info-soft);color:#075985;border-left:4px solid var(--info)}
   #status.loading::before{background:var(--info);animation:pulse 1s infinite}
 
-  /* ========= SCOPE BANNER ========= */
-  .scope-banner{
-    display:none; align-items:center; gap:12px;
-    padding:14px 20px; border-radius:12px; margin-bottom:18px;
-    font-size:.88rem; font-weight:600;
-    border:1px solid; box-shadow:var(--shadow-sm);
-    animation:fadeIn .25s ease;
-  }
-  .scope-banner.geral{
-    background:linear-gradient(135deg,#eef2ff 0%,#f5f3ff 100%);
-    color:#4338ca; border-color:#c7d2fe;
-  }
-  .scope-banner.filtrado{
-    background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);
-    color:#166534; border-color:#bbf7d0;
-  }
+  .scope-banner{display:none;align-items:center;gap:12px;padding:14px 20px;border-radius:12px;margin-bottom:18px;font-size:.88rem;font-weight:600;border:1px solid;box-shadow:var(--shadow-sm);animation:fadeIn .25s ease}
+  .scope-banner.geral{background:linear-gradient(135deg,#eef2ff 0%,#f5f3ff 100%);color:#4338ca;border-color:#c7d2fe}
+  .scope-banner.filtrado{background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);color:#166534;border-color:#bbf7d0}
   .scope-banner .icon{font-size:20px;line-height:1}
   .scope-banner strong{font-weight:800}
-  .scope-banner .tag{
-    display:inline-block; padding:3px 11px; border-radius:20px;
-    background:rgba(255,255,255,.7); font-size:.72rem; font-weight:700;
-    margin-left:8px; color:inherit;
-  }
-  .scope-banner .meta{
-    margin-left:auto; font-size:.78rem; font-weight:500; opacity:.8;
-    display:flex; gap:14px; align-items:center;
-  }
+  .scope-banner .tag{display:inline-block;padding:3px 11px;border-radius:20px;background:rgba(255,255,255,.7);font-size:.72rem;font-weight:700;margin-left:8px;color:inherit}
+  .scope-banner .meta{margin-left:auto;font-size:.78rem;font-weight:500;opacity:.8;display:flex;gap:14px;align-items:center}
   .scope-banner .meta span{display:inline-flex;align-items:center;gap:4px}
-  @media(max-width:700px){
-    .scope-banner{flex-direction:column;align-items:flex-start;gap:6px}
-    .scope-banner .meta{margin-left:0;flex-wrap:wrap}
-  }
+  @media(max-width:700px){.scope-banner{flex-direction:column;align-items:flex-start;gap:6px}.scope-banner .meta{margin-left:0;flex-wrap:wrap}}
 
-  .welcome{background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%); border-radius:var(--radius); padding:70px 40px; text-align:center; border:1px solid var(--border); box-shadow:var(--shadow-md)}
+  .welcome{background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%);border-radius:var(--radius);padding:70px 40px;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow-md)}
   .welcome .icon{font-size:52px;margin-bottom:14px}
   .welcome h2{color:#0f172a;font-size:1.35rem;margin-bottom:10px;font-weight:800;letter-spacing:-.4px}
   .welcome p{color:var(--mute);font-size:.92rem;max-width:560px;margin:0 auto;line-height:1.7}
-  .welcome code{background:#eef2ff; color:#4338ca; padding:2px 7px; border-radius:5px; font-family:'SF Mono','Monaco',monospace; font-size:.86em; font-weight:600}
+  .welcome code{background:#eef2ff;color:#4338ca;padding:2px 7px;border-radius:5px;font-family:'SF Mono','Monaco',monospace;font-size:.86em;font-weight:600}
 
-  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px; margin-bottom:22px}
-  .kpi{background:var(--card); padding:18px 20px; border-radius:var(--radius); border:1px solid var(--border); box-shadow:var(--shadow-sm); transition:all .2s; position:relative; overflow:hidden}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:22px}
+  .kpi{background:var(--card);padding:18px 20px;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);transition:all .2s;position:relative;overflow:hidden}
   .kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
-  .kpi::before{content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899); opacity:0; transition:opacity .2s}
+  .kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);opacity:0;transition:opacity .2s}
   .kpi:hover::before{opacity:1}
-  .kpi .label{font-size:.68rem; color:var(--mute); text-transform:uppercase; letter-spacing:.9px; font-weight:700}
-  .kpi .value{font-size:1.65rem; font-weight:800; color:var(--primary); margin-top:6px; letter-spacing:-.8px; line-height:1.1}
+  .kpi .label{font-size:.68rem;color:var(--mute);text-transform:uppercase;letter-spacing:.9px;font-weight:700}
+  .kpi .value{font-size:1.65rem;font-weight:800;color:var(--primary);margin-top:6px;letter-spacing:-.8px;line-height:1.1}
   .kpi .hint{font-size:.72rem;color:#94a3b8;margin-top:4px}
 
-  .tabs{display:flex; gap:4px; background:var(--card); border-radius:var(--radius) var(--radius) 0 0; padding:8px 8px 0; border-bottom:2px solid var(--border); overflow-x:auto}
+  .tabs{display:flex;gap:4px;background:var(--card);border-radius:var(--radius) var(--radius) 0 0;padding:8px 8px 0;border-bottom:2px solid var(--border);overflow-x:auto}
   .tabs::-webkit-scrollbar{height:4px}
   .tabs::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:2px}
-  .tab-btn{padding:11px 18px; background:transparent; border:none; border-radius:9px 9px 0 0; cursor:pointer; font-size:.85rem; color:var(--mute); font-weight:600; white-space:nowrap; transition:all .15s; border-bottom:3px solid transparent; margin-bottom:-2px; font-family:inherit}
+  .tab-btn{padding:11px 18px;background:transparent;border:none;border-radius:9px 9px 0 0;cursor:pointer;font-size:.85rem;color:var(--mute);font-weight:600;white-space:nowrap;transition:all .15s;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:inherit}
   .tab-btn:hover{background:#f1f5f9;color:#334155}
   .tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);background:var(--primary-soft)}
-  .tab-content{display:none; background:var(--card); padding:26px; border-radius:0 0 var(--radius) var(--radius); border:1px solid var(--border); border-top:none; box-shadow:var(--shadow-sm); min-height:400px}
+  .tab-content{display:none;background:var(--card);padding:26px;border-radius:0 0 var(--radius) var(--radius);border:1px solid var(--border);border-top:none;box-shadow:var(--shadow-sm);min-height:400px}
   .tab-content.active{display:block;animation:fadeIn .25s ease}
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 
-  .chart-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; margin-top:18px}
-  .chart-cell{border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; background:linear-gradient(180deg,#ffffff 0%,#fafbfd 100%); transition:all .2s}
+  .chart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:18px}
+  .chart-cell{border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;background:linear-gradient(180deg,#ffffff 0%,#fafbfd 100%);transition:all .2s}
   .chart-cell:hover{box-shadow:var(--shadow-md);border-color:#cbd5e1}
-  .chart-cell h4{font-size:.78rem; color:#0f172a; margin-bottom:2px; font-weight:700; display:flex; justify-content:space-between; align-items:center}
+  .chart-cell h4{font-size:.78rem;color:#0f172a;margin-bottom:2px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
   .chart-cell .meta{font-size:.68rem;color:#94a3b8;font-weight:400;margin-top:2px;font-family:'SF Mono','Monaco',monospace}
-  .chart-cell .chart-actions{display:flex; gap:4px; margin-top:6px; justify-content:flex-end}
-  .chart-cell .chart-actions button{padding:4px 8px; border-radius:6px; border:1px solid var(--border); background:#fff; cursor:pointer; font-size:.66rem; font-weight:700; color:var(--mute); font-family:inherit; transition:all .15s}
+  .chart-cell .chart-actions{display:flex;gap:4px;margin-top:6px;justify-content:flex-end}
+  .chart-cell .chart-actions button{padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:.66rem;font-weight:700;color:var(--mute);font-family:inherit;transition:all .15s}
   .chart-cell .chart-actions button:hover{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
 
   .chart-row{margin-top:20px}
   .chart-row h3{font-size:.92rem;color:#0f172a;margin-bottom:10px;font-weight:700}
-  .chart-row .chart-wrap{background:linear-gradient(180deg,#ffffff,#fafbfd); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px}
+  .chart-row .chart-wrap{background:linear-gradient(180deg,#ffffff,#fafbfd);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
   .chart-row .chart-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
-  .chart-row .chart-actions button{padding:6px 12px; border-radius:7px; border:1px solid var(--border); background:#fff; cursor:pointer; font-size:.72rem; font-weight:600; color:#475569; font-family:inherit; transition:all .15s}
+  .chart-row .chart-actions button{padding:6px 12px;border-radius:7px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:.72rem;font-weight:600;color:#475569;font-family:inherit;transition:all .15s}
   .chart-row .chart-actions button:hover{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
 
-  .table-wrap{overflow-x:auto; border-radius:var(--radius-sm); border:1px solid var(--border); margin-top:14px; background:#fff}
+  .table-wrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--border);margin-top:14px;background:#fff}
   table{width:100%;border-collapse:collapse;font-size:.82rem}
-  th{background:#f8fafc; padding:12px 14px; text-align:center; font-weight:700; color:#475569; border-bottom:2px solid var(--border); position:sticky; top:0; font-size:.74rem; text-transform:uppercase; letter-spacing:.5px}
+  th{background:#f8fafc;padding:12px 14px;text-align:center;font-weight:700;color:#475569;border-bottom:2px solid var(--border);position:sticky;top:0;font-size:.74rem;text-transform:uppercase;letter-spacing:.5px}
   th small{display:block;font-size:.66rem;color:#94a3b8;text-transform:none;letter-spacing:0;font-weight:500;margin-top:2px}
-  td{padding:11px 14px; border-bottom:1px solid var(--border-soft); text-align:center; font-variant-numeric:tabular-nums}
+  td{padding:11px 14px;border-bottom:1px solid var(--border-soft);text-align:center;font-variant-numeric:tabular-nums}
   td:first-child{text-align:left;font-weight:700;color:#0f172a}
   tr:hover td{background:#f8fafc}
   tr:last-child td{border-bottom:none}
 
-  .badge{display:inline-block; padding:3px 9px; border-radius:20px; font-size:.72rem; font-weight:700; white-space:nowrap}
+  .badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.72rem;font-weight:700;white-space:nowrap}
   .badge.good{background:var(--success-soft);color:#065f46}
   .badge.mid{background:var(--warn-soft);color:#92400e}
   .badge.low{background:var(--error-soft);color:#991b1b}
   .badge.info{background:var(--info-soft);color:#075985}
 
-  .section-h{font-size:.92rem; font-weight:800; color:#0f172a; margin:22px 0 10px; padding-bottom:8px; border-bottom:2px solid var(--border-soft); display:flex; align-items:center; gap:8px}
+  .section-h{font-size:.92rem;font-weight:800;color:#0f172a;margin:22px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--border-soft);display:flex;align-items:center;gap:8px}
   .section-h:first-child{margin-top:0}
 
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   @media(max-width:900px){.grid-2{grid-template-columns:1fr}}
 
-  .page-footer{margin-left:310px; padding:24px 32px; text-align:center; font-size:.76rem; color:#94a3b8; border-top:1px solid var(--border); background:var(--card); transition:margin-left .3s ease}
+  .page-footer{margin-left:310px;padding:24px 32px;text-align:center;font-size:.76rem;color:#94a3b8;border-top:1px solid var(--border);background:var(--card);transition:margin-left .3s ease}
   .page-footer strong{color:var(--primary);font-weight:700}
 
-  dialog{border:none; border-radius:var(--radius); padding:0; max-width:760px; width:90vw; max-height:85vh; box-shadow:0 20px 60px rgba(15,23,42,.3); font-family:inherit}
+  dialog{border:none;border-radius:var(--radius);padding:0;max-width:760px;width:90vw;max-height:85vh;box-shadow:0 20px 60px rgba(15,23,42,.3);font-family:inherit}
   dialog::backdrop{background:rgba(15,23,42,.5);backdrop-filter:blur(4px)}
-  .modal-header{display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid var(--border); position:sticky; top:0; background:#fff; z-index:1}
+  .modal-header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:1}
   .modal-header h2{font-size:1.1rem;font-weight:800;color:#0f172a}
   .modal-close{width:36px;height:36px;border:none;border-radius:9px;background:#f1f5f9;cursor:pointer;font-size:22px;color:#64748b;font-family:inherit;display:flex;align-items:center;justify-content:center;transition:all .15s}
   .modal-close:hover{background:#fee2e2;color:#dc2626}
   .modal-body{padding:24px;overflow-y:auto;max-height:calc(85vh - 70px)}
-  .dict-term{padding:16px 0; border-bottom:1px solid var(--border-soft)}
+  .dict-term{padding:16px 0;border-bottom:1px solid var(--border-soft)}
   .dict-term:last-child{border-bottom:none}
   .dict-term h4{font-size:.92rem;color:var(--primary);margin-bottom:6px;font-weight:800}
   .dict-term p{font-size:.84rem;color:#475569;line-height:1.65}
@@ -233,18 +177,13 @@
   .data-preview th{font-size:.68rem}
   .data-preview td{font-size:.76rem;padding:8px 10px}
 
-  @media(max-width:1000px){
-    .sidebar{width:270px}
-    .main{margin-left:270px;padding:20px}
-    .page-footer{margin-left:270px}
-  }
-  @media(max-width:700px){
-    .hamburger{top:12px;left:12px}
-    .sidebar{width:100%;max-width:320px}
-    .main{padding:14px;margin-left:0!important}
-    .page-footer{margin-left:0!important}
-    .topbar h1{font-size:1.2rem}
-  }
+  /* Proficiency filter row */
+  .pfilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px;padding:16px;background:#f8fafc;border-radius:12px;border:1px solid var(--border)}
+  .pfilters .field{margin-bottom:0}
+  .pfilters label{color:#475569;font-size:.74rem}
+
+  @media(max-width:1000px){.sidebar{width:270px}.main{margin-left:270px;padding:20px}.page-footer{margin-left:270px}}
+  @media(max-width:700px){.hamburger{top:12px;left:12px}.sidebar{width:100%;max-width:320px}.main{padding:14px;margin-left:0!important}.page-footer{margin-left:0!important}.topbar h1{font-size:1.2rem}}
 </style>
 </head>
 <body>
@@ -259,28 +198,15 @@
 
   <div>
     <div class="section-title">📂 Dados</div>
-    <div class="field">
-      <label for="sheetSelect">Etapa / Série (aba)</label>
-      <select id="sheetSelect"><option>Carregando…</option></select>
-    </div>
-    <div class="field">
-      <label for="discSelect">Componente curricular</label>
-      <select id="discSelect"><option value="">Todas</option></select>
-    </div>
-    <div class="field">
-      <label for="escolaSelect">Escola <small style="color:#475569">(opcional)</small></label>
-      <select id="escolaSelect"><option value="">Todas</option></select>
-    </div>
-    <div class="field">
-      <label for="turmaSelect">Turma <small style="color:#475569">(opcional)</small></label>
-      <select id="turmaSelect"><option value="">Todas</option></select>
-    </div>
+    <div class="field"><label for="sheetSelect">Etapa / Série (aba)</label><select id="sheetSelect"><option>Carregando…</option></select></div>
+    <div class="field"><label for="discSelect">Componente curricular</label><select id="discSelect"><option value="">Todas</option></select></div>
+    <div class="field"><label for="escolaSelect">Escola <small style="color:#475569">(opcional)</small></label><select id="escolaSelect"><option value="">Todas</option></select></div>
+    <div class="field"><label for="turmaSelect">Turma <small style="color:#475569">(opcional)</small></label><select id="turmaSelect"><option value="">Todas</option></select></div>
   </div>
 
   <div>
     <div class="section-title">🎯 Modelo TRI</div>
-    <div class="field">
-      <label for="modelSelect">Modelo logístico</label>
+    <div class="field"><label for="modelSelect">Modelo logístico</label>
       <select id="modelSelect">
         <option value="3pl">3PL (a, b, c)</option>
         <option value="2pl">2PL (a, b)</option>
@@ -324,7 +250,6 @@
   </div>
 
   <div id="status"></div>
-
   <div id="scopeBanner" class="scope-banner"></div>
 
   <div id="welcome" class="welcome">
@@ -345,6 +270,7 @@
       <button class="tab-btn" data-tab="cii">📉 CII</button>
       <button class="tab-btn" data-tab="cit">🎯 CIT & SEM</button>
       <button class="tab-btn" data-tab="abilities">👥 Habilidades</button>
+      <button class="tab-btn" data-tab="proficiencia">🎯 Proficiência</button>
       <button class="tab-btn" data-tab="paramz">📚 Parametrização</button>
     </nav>
 
@@ -356,6 +282,7 @@
     <div class="tab-content" id="tab-cii"></div>
     <div class="tab-content" id="tab-cit"></div>
     <div class="tab-content" id="tab-abilities"></div>
+    <div class="tab-content" id="tab-proficiencia"></div>
     <div class="tab-content" id="tab-paramz"></div>
   </div>
 </main>
@@ -384,16 +311,11 @@
    ===================================================================== */
 const sigmoid = x => x >= 0 ? 1/(1+Math.exp(-x)) : (e=>e/(1+e))(Math.exp(x));
 const p3pl = (t,a,b,c) => c + (1-c)*sigmoid(a*(t-b));
-const p3plInfo = (t,a,b,c) => {
-  const s = sigmoid(a*(t-b)); const P = c + (1-c)*s;
-  const dP = a*(1-c)*s*(1-s); const den = P*(1-P);
-  return den > 1e-12 ? (dP*dP)/den : 0;
-};
+const p3plInfo = (t,a,b,c) => { const s=sigmoid(a*(t-b)); const P=c+(1-c)*s; const dP=a*(1-c)*s*(1-s); const d=P*(1-P); return d>1e-12?(dP*dP)/d:0; };
 const PRIOR = { a:{mu:1,sd:1.5}, b:{mu:0,sd:2.5}, c:{mu:.2,sd:.1} };
 
 function getQuadrature(n=61){
-  const lo=-5, hi=5, nodes=new Float64Array(n), w=new Float64Array(n);
-  let tot=0;
+  const lo=-5, hi=5, nodes=new Float64Array(n), w=new Float64Array(n); let tot=0;
   for(let k=0;k<n;k++){ const z=lo+(hi-lo)*k/(n-1); nodes[k]=z; w[k]=Math.exp(-0.5*z*z); tot+=w[k]; }
   for(let k=0;k<n;k++) w[k]/=tot;
   return { nodes, weights:w };
@@ -402,56 +324,40 @@ function getQuadrature(n=61){
 function optimizeItem(W,R,nodes,init,model,maxIter=280){
   let a=init[0], b=init[1], c=init[2];
   const bnd={a:[.15,4], b:[-4,4], c:[.01,.35]};
-  const m=[0,0,0], v=[0,0,0];
-  const lr=.02, b1=.9, b2=.999, eps=1e-8, K=nodes.length;
+  const m=[0,0,0], v=[0,0,0]; const lr=.02, b1=.9, b2=.999, eps=1e-8, K=nodes.length;
   for(let t=1;t<=maxIter;t++){
     let gA=0,gB=0,gC=0;
     for(let k=0;k<K;k++){
-      const th=nodes[k], Wk=W[k], Rk=R[k];
-      if(Wk<1e-10) continue;
+      const th=nodes[k], Wk=W[k], Rk=R[k]; if(Wk<1e-10) continue;
       const s=sigmoid(a*(th-b)); const P=c+(1-c)*s;
       const Pc=Math.min(1-1e-9,Math.max(1e-9,P));
       const dLdP=Rk/Pc-(Wk-Rk)/(1-Pc); const ds=s*(1-s);
-      gA+=dLdP*(1-c)*ds*(th-b);
-      gB+=dLdP*(-(1-c)*ds*a);
-      gC+=dLdP*(1-s);
+      gA+=dLdP*(1-c)*ds*(th-b); gB+=dLdP*(-(1-c)*ds*a); gC+=dLdP*(1-s);
     }
-    if(model==='3pl'){
-      gA+=-(a-PRIOR.a.mu)/(PRIOR.a.sd**2);
-      gB+=-(b-PRIOR.b.mu)/(PRIOR.b.sd**2);
-      gC+=-(c-PRIOR.c.mu)/(PRIOR.c.sd**2);
-    } else if(model==='2pl'){
-      gA+=-(a-PRIOR.a.mu)/(PRIOR.a.sd**2);
-      gB+=-(b-PRIOR.b.mu)/(PRIOR.b.sd**2);
-      gC=0;
-    } else { gA=0; gB+=-(b-PRIOR.b.mu)/(PRIOR.b.sd**2); gC=0; }
+    if(model==='3pl'){ gA+=-(a-PRIOR.a.mu)/(PRIOR.a.sd**2); gB+=-(b-PRIOR.b.mu)/(PRIOR.b.sd**2); gC+=-(c-PRIOR.c.mu)/(PRIOR.c.sd**2); }
+    else if(model==='2pl'){ gA+=-(a-PRIOR.a.mu)/(PRIOR.a.sd**2); gB+=-(b-PRIOR.b.mu)/(PRIOR.b.sd**2); gC=0; }
+    else { gA=0; gB+=-(b-PRIOR.b.mu)/(PRIOR.b.sd**2); gC=0; }
     const grad=[gA,gB,gC], p=[a,b,c];
     for(let d=0;d<3;d++){
-      if(d===0 && model==='1pl') continue;
-      if(d===2 && model!=='3pl') continue;
-      m[d]=b1*m[d]+(1-b1)*grad[d];
-      v[d]=b2*v[d]+(1-b2)*grad[d]*grad[d];
+      if(d===0 && model==='1pl') continue; if(d===2 && model!=='3pl') continue;
+      m[d]=b1*m[d]+(1-b1)*grad[d]; v[d]=b2*v[d]+(1-b2)*grad[d]*grad[d];
       const mh=m[d]/(1-Math.pow(b1,t)), vh=v[d]/(1-Math.pow(b2,t));
       p[d]+=lr*mh/(Math.sqrt(vh)+eps);
       const key=d===0?'a':d===1?'b':'c';
       p[d]=Math.max(bnd[key][0],Math.min(bnd[key][1],p[d]));
     }
     a=p[0]; b=p[1]; c=p[2];
-    if(model==='1pl'){a=1;c=0;}
-    if(model==='2pl'){c=0;}
+    if(model==='1pl'){a=1;c=0;} if(model==='2pl'){c=0;}
   }
   return [a,b,c];
 }
 
 function estimateTRI(X, model){
-  const N=X.length, J=X[0].length;
-  const { nodes, weights } = getQuadrature(61);
-  const K=nodes.length;
+  const N=X.length, J=X[0].length; const { nodes, weights } = getQuadrature(61); const K=nodes.length;
   let a=new Float64Array(J), b=new Float64Array(J), c=new Float64Array(J);
   for(let j=0;j<J;j++){
     a[j]=1; c[j]= model==='3pl'?.2:0;
-    let cor=0, tot=0;
-    for(let i=0;i<N;i++) if(X[i][j]!=null){tot++; cor+=X[i][j];}
+    let cor=0, tot=0; for(let i=0;i<N;i++) if(X[i][j]!=null){tot++; cor+=X[i][j];}
     const p=tot>0?Math.max(.03,Math.min(.97,cor/tot)):.5;
     b[j]=-Math.log(p/(1-p));
   }
@@ -464,15 +370,13 @@ function estimateTRI(X, model){
         let p=1;
         for(let j=0;j<J;j++){
           const x=X[i][j]; if(x==null) continue;
-          const pj=p3pl(nodes[k],a[j],b[j],c[j]);
-          p*= x? pj : (1-pj);
+          const pj=p3pl(nodes[k],a[j],b[j],c[j]); p*= x? pj : (1-pj);
           if(p<1e-300){p=1e-300;break;}
         }
         lh[k]=p*weights[k]; total+=lh[k];
       }
       if(total<=0) total=1e-300;
-      const po=new Float64Array(K);
-      for(let k=0;k<K;k++) po[k]=lh[k]/total;
+      const po=new Float64Array(K); for(let k=0;k<K;k++) po[k]=lh[k]/total;
       post[i]=po; totalLL+=Math.log(total);
     }
     logLik=totalLL;
@@ -481,8 +385,7 @@ function estimateTRI(X, model){
     for(let j=0;j<J;j++){
       const W=new Float64Array(K), R=new Float64Array(K);
       for(let i=0;i<N;i++){
-        const x=X[i][j]; if(x==null) continue;
-        const pi=post[i];
+        const x=X[i][j]; if(x==null) continue; const pi=post[i];
         for(let k=0;k<K;k++){ W[k]+=pi[k]; if(x) R[k]+=pi[k]; }
       }
       const res=optimizeItem(W,R,nodes,[a[j],b[j],c[j]],model,280);
@@ -497,11 +400,7 @@ function estimateTRI(X, model){
     for(let k=0;k<K;k++) m2+=(nodes[k]-m)**2*postFinal[i][k];
     thetaHat[i]=m; thetaVar[i]=m2;
   }
-  return {
-    a:Array.from(a), b:Array.from(b), c:Array.from(c),
-    thetaHat:Array.from(thetaHat), thetaVar:Array.from(thetaVar),
-    logLik, N, J, model, nodes:Array.from(nodes), X
-  };
+  return { a:Array.from(a), b:Array.from(b), c:Array.from(c), thetaHat:Array.from(thetaHat), thetaVar:Array.from(thetaVar), logLik, N, J, model, nodes:Array.from(nodes), X };
 }
 
 /* =====================================================================
@@ -515,10 +414,8 @@ function cronbachAlpha(X){
   const varT=totals.reduce((a,b)=>a+(b-meanT)**2,0)/(N-1);
   let sumVarI=0;
   for(let j=0;j<J;j++){
-    let sum=0, n=0;
-    for(let i=0;i<N;i++) if(X[i][j]!=null){sum+=X[i][j]; n++;}
-    const m=sum/n; let v=0;
-    for(let i=0;i<N;i++) if(X[i][j]!=null) v+=(X[i][j]-m)**2;
+    let sum=0, n=0; for(let i=0;i<N;i++) if(X[i][j]!=null){sum+=X[i][j]; n++;}
+    const m=sum/n; let v=0; for(let i=0;i<N;i++) if(X[i][j]!=null) v+=(X[i][j]-m)**2;
     sumVarI += n>1? v/(n-1) : 0;
   }
   return varT>0 ? (J/(J-1))*(1-sumVarI/varT) : 0;
@@ -537,21 +434,16 @@ function itemTotalCorrelations(X){
   const sdT=Math.sqrt(totals.reduce((a,b)=>a+(b-meanT)**2,0)/(N-1));
   const out=[];
   for(let j=0;j<J;j++){
-    let s=0,n=0;
-    for(let i=0;i<N;i++) if(X[i][j]!=null){s+=X[i][j];n++;}
+    let s=0,n=0; for(let i=0;i<N;i++) if(X[i][j]!=null){s+=X[i][j];n++;}
     const meanI=s/n; let cov=0, varI=0;
-    for(let i=0;i<N;i++) if(X[i][j]!=null){
-      cov+=(X[i][j]-meanI)*(totals[i]-X[i][j]-(meanT-meanI));
-      varI+=(X[i][j]-meanI)**2;
-    }
+    for(let i=0;i<N;i++) if(X[i][j]!=null){ cov+=(X[i][j]-meanI)*(totals[i]-X[i][j]-(meanT-meanI)); varI+=(X[i][j]-meanI)**2; }
     const sdI=Math.sqrt(varI/(n-1));
     out.push((sdI>0&&sdT>0) ? (cov/(n-1))/(sdI*sdT) : 0);
   }
   return out;
 }
 function alphaIfDeleted(X){
-  const N=X.length, J=X[0].length;
-  const out=[];
+  const N=X.length, J=X[0].length; const out=[];
   for(let drop=0; drop<J; drop++){
     const cols=[...Array(J).keys()].filter(c=>c!==drop);
     const sub=X.map(row=>cols.map(c=>row[c]));
@@ -561,50 +453,94 @@ function alphaIfDeleted(X){
 }
 
 /* =====================================================================
-   3. CLASSIFICAÇÕES
+   3. CLASSIFICAÇÕES DE PARÂMETROS
    ===================================================================== */
-function classifyA(a){
-  if(a<0.35) return {t:'Muito baixa', c:'low'};
-  if(a<0.65) return {t:'Baixa', c:'mid'};
-  if(a<1.35) return {t:'Moderada', c:'good'};
-  if(a<1.70) return {t:'Alta', c:'good'};
-  return {t:'Muito alta', c:'info'};
+function classifyA(a){ if(a<0.35) return {t:'Muito baixa', c:'low'}; if(a<0.65) return {t:'Baixa', c:'mid'}; if(a<1.35) return {t:'Moderada', c:'good'}; if(a<1.70) return {t:'Alta', c:'good'}; return {t:'Muito alta', c:'info'}; }
+function classifyB(b){ if(b<-2) return {t:'Muito fácil', c:'info'}; if(b<-1) return {t:'Fácil', c:'good'}; if(b<1) return {t:'Moderado', c:'good'}; if(b<2) return {t:'Difícil', c:'mid'}; return {t:'Muito difícil', c:'low'}; }
+function classifyC(c){ if(c<0.15) return {t:'Baixo (bom)', c:'good'}; if(c<0.25) return {t:'Aceitável', c:'info'}; if(c<0.35) return {t:'Alto', c:'mid'}; return {t:'Muito alto', c:'low'}; }
+
+/* =====================================================================
+   4. PROFICIÊNCIA (SAEB — 0-500 / 0-1000)
+   ===================================================================== */
+function detectProficiencyConfig(){
+  const sheet = String(state.currentSheet || '');
+  const serie = String(state.rawData[0]?.Serie || '');
+  const text = `${sheet} ${serie}`.toLowerCase();
+
+  // 1º ano (EM) → 0–1000
+  const isPrimeiro = /^1\s*[ºo°]/.test(sheet) || /^1\s*[ºo°]/.test(serie) ||
+                     /1[ºo°]\s*(ano|s[ée]rie)/i.test(text) ||
+                     /primeiro\s*ano/i.test(text);
+  if (isPrimeiro) {
+    return { min:0, max:1000, center:500, scale:125, binSize:50,
+             label:'0–1000 · 1º ano', formula:'Prof = 500 + 125 × θ',
+             thresholds:[250, 500, 750] };
+  }
+  // 4º / 8º ano → 0–500 (default)
+  return { min:0, max:500, center:250, scale:62.5, binSize:25,
+           label:'0–500 · 4º/8º ano', formula:'Prof = 250 + 62,5 × θ',
+           thresholds:[125, 250, 375] };
 }
-function classifyB(b){
-  if(b<-2) return {t:'Muito fácil', c:'info'};
-  if(b<-1) return {t:'Fácil', c:'good'};
-  if(b<1)  return {t:'Moderado', c:'good'};
-  if(b<2)  return {t:'Difícil', c:'mid'};
-  return {t:'Muito difícil', c:'low'};
+
+function thetaToProficiency(theta, cfg){
+  return Math.max(cfg.min, Math.min(cfg.max, cfg.center + cfg.scale * theta));
 }
-function classifyC(c){
-  if(c<0.15) return {t:'Baixo (bom)', c:'good'};
-  if(c<0.25) return {t:'Aceitável', c:'info'};
-  if(c<0.35) return {t:'Alto', c:'mid'};
-  return {t:'Muito alto', c:'low'};
+function profSE(thetaSE, cfg){ return cfg.scale * thetaSE; }
+function profLevel(p, cfg){
+  if (p < cfg.thresholds[0]) return { t:'Crítico',     c:'low'  };
+  if (p < cfg.thresholds[1]) return { t:'Básico',      c:'mid'  };
+  if (p < cfg.thresholds[2]) return { t:'Proficiente', c:'info' };
+  return                           { t:'Avançado',    c:'good' };
+}
+
+function computeProficiencies(){
+  const e = state.estimate;
+  const cfg = detectProficiencyConfig();
+  state.proficiencyCfg = cfg;
+  const filtered = state.filteredStudents;
+  const data = filtered.map((r, i) => {
+    const theta = e.thetaHat[i];
+    const seTheta = Math.sqrt(e.thetaVar[i]);
+    const rawScore = state.itemNames.reduce((s, col) => {
+      const v = r[col]; return s + (v != null && Number(v) === 1 ? 1 : 0);
+    }, 0);
+    const prof = thetaToProficiency(theta, cfg);
+    const seProf = profSE(seTheta, cfg);
+    return {
+      estudante: r.Estudante || '—',
+      escola: r.Escola || '—',
+      turma: r.Turma || '—',
+      disciplina: r.Disciplina || '—',
+      theta, seTheta, rawScore, maxScore: state.itemNames.length,
+      proficiency: prof,
+      seProficiency: seProf,
+      ci95Low: Math.max(cfg.min, prof - 1.96 * seProf),
+      ci95High: Math.min(cfg.max, prof + 1.96 * seProf),
+      level: profLevel(prof, cfg)
+    };
+  });
+  return data;
 }
 
 /* =====================================================================
-   4. ESTADO
+   5. ESTADO
    ===================================================================== */
 const state = {
   workbook:null, sheetNames:[], currentSheet:null,
   rawData:[], itemCols:[], estimate:null, itemNames:[],
   filteredStudents:[], indices:null, renderedTabs:new Set(),
-  scope:null, scopeDetails:null, groups:null
+  scope:null, scopeDetails:null, groups:null,
+  proficiencyData:null, proficiencyCfg:null
 };
 
 /* =====================================================================
-   5. HELPERS
+   6. HELPERS
    ===================================================================== */
-function setStatus(msg, cls=''){
-  const el=document.getElementById('status'); el.className=cls; el.textContent=msg;
-}
+function setStatus(msg, cls=''){ const el=document.getElementById('status'); el.className=cls; el.textContent=msg; }
 function clearStatus(){ setStatus('',''); }
 function fillSelect(id, values){
   const sel=document.getElementById(id); sel.innerHTML='';
-  const all=document.createElement('option'); all.value=''; all.textContent='Todas';
-  sel.appendChild(all);
+  const all=document.createElement('option'); all.value=''; all.textContent='Todas'; sel.appendChild(all);
   [...new Set(values.filter(v=>v!=null&&v!==''))].sort().forEach(v=>{
     const o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o);
   });
@@ -613,7 +549,7 @@ function fmt(x, d=3){ return (x==null||isNaN(x))?'—':Number(x).toFixed(d); }
 function badge(txt, cls){ return `<span class="badge ${cls}">${txt}</span>`; }
 
 /* =====================================================================
-   6. CARREGAMENTO
+   7. CARREGAMENTO
    ===================================================================== */
 async function tryFetchDefault(){
   document.getElementById('sidebarInfo').innerHTML='🔄 Carregando <strong>matriz_resposta_binaria.xlsx</strong>…';
@@ -624,20 +560,16 @@ async function tryFetchDefault(){
     setWorkbook(XLSX.read(buf,{type:'array'}));
   }catch(e){
     console.warn('Fetch:',e);
-    document.getElementById('sidebarInfo').innerHTML=
-      '⚠️ Não foi possível carregar via fetch.<br>Use <strong>“Carregar outro arquivo”</strong> ou sirva a pasta via HTTP (<code>python -m http.server</code>).';
+    document.getElementById('sidebarInfo').innerHTML='⚠️ Não foi possível carregar via fetch.<br>Use <strong>“Carregar outro arquivo”</strong> ou sirva a pasta por HTTP.';
     setStatus('Arquivo padrão não encontrado.','error');
   }
 }
 function setWorkbook(wb){
   state.workbook=wb; state.sheetNames=wb.SheetNames;
   const sel=document.getElementById('sheetSelect'); sel.innerHTML='';
-  wb.SheetNames.forEach(n=>{
-    const o=document.createElement('option'); o.value=n; o.textContent=n; sel.appendChild(o);
-  });
+  wb.SheetNames.forEach(n=>{ const o=document.createElement('option'); o.value=n; o.textContent=n; sel.appendChild(o); });
   if(wb.SheetNames.length>0){ sel.value=wb.SheetNames[0]; loadSheet(wb.SheetNames[0]); }
-  document.getElementById('sidebarInfo').innerHTML=
-    `<strong>✅ Planilha carregada</strong><br>${wb.SheetNames.length} aba(s) encontrada(s)`;
+  document.getElementById('sidebarInfo').innerHTML=`<strong>✅ Planilha carregada</strong><br>${wb.SheetNames.length} aba(s) encontrada(s)`;
 }
 function loadSheet(name){
   const sh=state.workbook.Sheets[name];
@@ -646,18 +578,13 @@ function loadSheet(name){
   if(!data.length){ setStatus(`A aba "${name}" está vazia.`,'error'); return; }
   state.currentSheet=name; state.rawData=data;
   const headers=Object.keys(data[0]);
-  state.itemCols=headers.filter(h=>/^Q\d+$/i.test(String(h).trim()))
-    .sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1)));
+  state.itemCols=headers.filter(h=>/^Q\d+$/i.test(String(h).trim())).sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1)));
   fillSelect('escolaSelect', data.map(r=>r.Escola));
   fillSelect('turmaSelect',  data.map(r=>r.Turma));
   fillSelect('discSelect',   data.map(r=>r.Disciplina));
   resetResults(); clearStatus();
-  document.getElementById('pageSubtitle').textContent=
-    `Aba: ${name} · ${data.length} registros · ${state.itemCols.length} itens (${state.itemCols[0]||'—'} a ${state.itemCols.slice(-1)[0]||'—'})`;
-  document.getElementById('sidebarInfo').innerHTML=
-    `<strong>Aba:</strong> ${name}<br>
-     <strong>Registros:</strong> ${data.length}<br>
-     <strong>Itens:</strong> ${state.itemCols.length}`;
+  document.getElementById('pageSubtitle').textContent=`Aba: ${name} · ${data.length} registros · ${state.itemCols.length} itens (${state.itemCols[0]||'—'} a ${state.itemCols.slice(-1)[0]||'—'})`;
+  document.getElementById('sidebarInfo').innerHTML=`<strong>Aba:</strong> ${name}<br><strong>Registros:</strong> ${data.length}<br><strong>Itens:</strong> ${state.itemCols.length}`;
   const hasItems=state.itemCols.length>0;
   document.getElementById('runBtn').disabled=!hasItems;
   document.getElementById('generalBtn').disabled=!hasItems;
@@ -667,12 +594,13 @@ function loadSheet(name){
 }
 function resetResults(){
   state.estimate=null; state.renderedTabs=new Set(); state.groups=null; state.scope=null;
+  state.proficiencyData=null; state.proficiencyCfg=null;
   document.getElementById('kpis').innerHTML='';
   document.getElementById('scopeBanner').style.display='none';
   document.getElementById('dlPdfBtn').disabled=true;
   document.getElementById('dlCsvBtn').disabled=true;
   document.getElementById('dlZipBtn').disabled=true;
-  ['resumo','comparativo','params','confiab','cci','cii','cit','abilities','paramz'].forEach(t=>{
+  ['resumo','comparativo','params','confiab','cci','cii','cit','abilities','proficiencia','paramz'].forEach(t=>{
     document.getElementById('tab-'+t).innerHTML='';
   });
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab==='resumo'));
@@ -680,7 +608,7 @@ function resetResults(){
 }
 
 /* =====================================================================
-   7. ESTIMAÇÃO + DETECÇÃO DE ESCOPO
+   8. ESTIMAÇÃO
    ===================================================================== */
 async function runEstimation(forceGeneral=false){
   if(!state.rawData.length){ setStatus('Carregue uma planilha primeiro.','error'); return; }
@@ -690,16 +618,12 @@ async function runEstimation(forceGeneral=false){
   const model  = document.getElementById('modelSelect').value;
 
   const filtered=state.rawData.filter(r=>
-    (!escola||r.Escola===escola) &&
-    (!turma ||r.Turma===turma)   &&
-    (!disc  ||r.Disciplina===disc)
+    (!escola||r.Escola===escola) && (!turma ||r.Turma===turma) && (!disc  ||r.Disciplina===disc)
   );
   if(filtered.length<10){ setStatus('Amostra insuficiente (mínimo 10 estudantes).','error'); return; }
 
   const fullX=filtered.map(r=>state.itemCols.map(col=>{
-    const v=r[col];
-    if(v==null||v==='') return null;
-    return Number(v)?1:0;
+    const v=r[col]; if(v==null||v==='') return null; return Number(v)?1:0;
   }));
   const validIdx=[];
   for(let j=0;j<state.itemCols.length;j++){
@@ -728,23 +652,19 @@ async function runEstimation(forceGeneral=false){
     state.filteredStudents=filtered;
     state.indices={alpha,triRel,rit,alphaDel};
 
-    // --- Escopo
     if(!escola && !turma){
       state.scope='geral';
       state.scopeDetails = `Aba ${state.currentSheet}${disc?' · '+disc:''} · todos os estudantes`;
     } else {
       state.scope='filtrado';
-      const parts=[];
-      if(escola) parts.push(`Escola: ${escola}`);
-      if(turma)  parts.push(`Turma: ${turma}`);
-      if(disc)   parts.push(`Disc.: ${disc}`);
+      const parts=[]; if(escola) parts.push(`Escola: ${escola}`); if(turma) parts.push(`Turma: ${turma}`); if(disc) parts.push(`Disc.: ${disc}`);
       state.scopeDetails = parts.join(' · ');
     }
-
-    // --- Breakdown por grupo (para tab Comparativo)
     state.groups = buildGroups(filtered, est);
 
-    // --- Render
+    // 🔥 PROFICIÊNCIA
+    state.proficiencyData = computeProficiencies();
+
     state.renderedTabs=new Set();
     document.getElementById('welcome').style.display='none';
     document.getElementById('resultsArea').style.display='block';
@@ -755,7 +675,8 @@ async function runEstimation(forceGeneral=false){
     renderScopeBanner();
     renderKpis(est);
     switchTab('resumo');
-    setStatus(`✅ Estimação concluída · ${est.N} estudantes · ${est.J} itens · modelo ${est.model.toUpperCase()} · ${state.scope==='geral'?'ANÁLISE GERAL':'ANÁLISE FILTRADA'}`,'success');
+    const cfg=state.proficiencyCfg;
+    setStatus(`✅ Estimação concluída · ${est.N} estudantes · ${est.J} itens · ${est.model.toUpperCase()} · Escala proficiência: ${cfg.label}`,'success');
   }catch(err){
     console.error(err);
     setStatus('Erro: '+err.message,'error');
@@ -767,16 +688,12 @@ async function runEstimation(forceGeneral=false){
 
 function buildGroups(filtered, est){
   const rawScores = filtered.map(r=>{
-    let s=0;
-    for(const col of state.itemNames){
-      const v=r[col]; if(v!=null && Number(v)===1) s++;
-    }
+    let s=0; for(const col of state.itemNames){ const v=r[col]; if(v!=null && Number(v)===1) s++; }
     return s;
   });
   const byEscola={}, byTurma={};
   filtered.forEach((r,i)=>{
-    const esc=r.Escola||'—';
-    const tur=r.Turma||'—';
+    const esc=r.Escola||'—', tur=r.Turma||'—';
     if(!byEscola[esc]) byEscola[esc]={theta:[],raw:[],n:0};
     if(!byTurma[tur])  byTurma[tur] ={theta:[],raw:[],n:0};
     byEscola[esc].theta.push(est.thetaHat[i]); byEscola[esc].raw.push(rawScores[i]); byEscola[esc].n++;
@@ -786,53 +703,46 @@ function buildGroups(filtered, est){
 }
 
 function renderScopeBanner(){
-  const e=state.estimate;
+  const e=state.estimate, cfg=state.proficiencyCfg;
   const banner=document.getElementById('scopeBanner');
   banner.style.display='flex';
   if(state.scope==='geral'){
     banner.className='scope-banner geral';
     banner.innerHTML=`
       <span class="icon">🌐</span>
-      <div>
-        <strong>Análise GERAL (agregada)</strong>
-        <span class="tag">${state.scopeDetails}</span>
-      </div>
+      <div><strong>Análise GERAL (agregada)</strong><span class="tag">${state.scopeDetails}</span></div>
       <div class="meta">
-        <span>👥 ${e.N} estudantes</span>
-        <span>📋 ${e.J} itens</span>
-        <span>📐 ${e.model.toUpperCase()}</span>
+        <span>👥 ${e.N}</span><span>📋 ${e.J}</span><span>📐 ${e.model.toUpperCase()}</span>
+        <span>🎯 ${cfg.label}</span>
       </div>`;
   } else {
     banner.className='scope-banner filtrado';
     banner.innerHTML=`
       <span class="icon">📍</span>
-      <div>
-        <strong>Análise filtrada</strong>
-        <span class="tag">${state.scopeDetails}</span>
-      </div>
+      <div><strong>Análise filtrada</strong><span class="tag">${state.scopeDetails}</span></div>
       <div class="meta">
-        <span>👥 ${e.N} estudantes</span>
-        <span>📋 ${e.J} itens</span>
-        <span>📐 ${e.model.toUpperCase()}</span>
+        <span>👥 ${e.N}</span><span>📋 ${e.J}</span><span>📐 ${e.model.toUpperCase()}</span>
+        <span>🎯 ${cfg.label}</span>
       </div>`;
   }
 }
 
 /* =====================================================================
-   8. KPIs
+   9. KPIs
    ===================================================================== */
 function renderKpis(e){
   const idx=state.indices;
   const m=e.thetaHat.reduce((s,v)=>s+v,0)/e.N;
   const sd=Math.sqrt(e.thetaHat.reduce((s,v)=>s+(v-m)**2,0)/e.N);
   const sem=Math.sqrt(e.thetaVar.reduce((s,v)=>s+v,0)/e.N);
+  const profM = state.proficiencyData.reduce((s,d)=>s+d.proficiency,0)/state.proficiencyData.length;
   const kpis=[
     ['Estudantes', e.N, ''],
     ['Itens', e.J, ''],
-    ['Modelo', e.model.toUpperCase(), ''],
     ['Média θ', fmt(m,2), 'habilidade'],
     ['DP θ', fmt(sd,2), 'dispersão'],
     ['SEM(θ)', fmt(sem,2), 'erro-padrão'],
+    ['Média Prof.', fmt(profM,1), state.proficiencyCfg.label],
     ['α Cronbach', fmt(idx.alpha,3), 'consistência'],
     ['ρ TRI', fmt(idx.triRel,3), 'confiabilidade']
   ];
@@ -842,7 +752,7 @@ function renderKpis(e){
 }
 
 /* =====================================================================
-   9. TABS
+   10. TABS
    ===================================================================== */
 function switchTab(name){
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
@@ -861,19 +771,16 @@ function renderTab(name){
     case 'cii':         return renderCII();
     case 'cit':         return renderCIT();
     case 'abilities':   return renderAbilities();
+    case 'proficiencia':return renderProficiencia();
     case 'paramz':      return renderParamz();
   }
 }
 
-/* =====================================================================
-   10. LAYOUT PLOTLY
-   ===================================================================== */
 const layoutBase=(title, xt='θ', yt='P(θ)')=>({
   title:{text:title,font:{size:13,color:'#0f172a',family:'Inter'}},
   xaxis:{title:{text:xt,font:{size:11}},range:[-4,4],zeroline:true,gridcolor:'#e5e9f0',linecolor:'#cbd5e1'},
   yaxis:{title:{text:yt,font:{size:11}},zeroline:true,gridcolor:'#e5e9f0',linecolor:'#cbd5e1'},
-  margin:{l:55,r:25,t:42,b:45},
-  plot_bgcolor:'#fafbfd', paper_bgcolor:'#fff',
+  margin:{l:55,r:25,t:42,b:45}, plot_bgcolor:'#fafbfd', paper_bgcolor:'#fff',
   font:{family:'Inter, sans-serif',size:11,color:'#334155'}
 });
 
@@ -881,37 +788,37 @@ const layoutBase=(title, xt='θ', yt='P(θ)')=>({
    11. RESUMO
    ===================================================================== */
 function renderResumo(){
-  const e=state.estimate, idx=state.indices;
+  const e=state.estimate, idx=state.indices, cfg=state.proficiencyCfg;
   const filtered=state.filteredStudents;
   const rawDist={};
   for(let i=0;i<filtered.length;i++){
     let sc=0;
-    for(const col of state.itemNames){
-      const v=filtered[i][col]; if(v!=null && Number(v)===1) sc++;
-    }
+    for(const col of state.itemNames){ const v=filtered[i][col]; if(v!=null && Number(v)===1) sc++; }
     rawDist[sc]=(rawDist[sc]||0)+1;
   }
   const xs=Object.keys(rawDist).map(Number).sort((a,b)=>a-b);
   const ys=xs.map(x=>rawDist[x]);
-
   const nEscolas = Object.keys(state.groups.byEscola).length;
   const nTurmas  = Object.keys(state.groups.byTurma).length;
+  const profM = state.proficiencyData.reduce((s,d)=>s+d.proficiency,0)/state.proficiencyData.length;
 
   document.getElementById('tab-resumo').innerHTML=`
     <div class="section-h">📌 Visão geral da análise</div>
     <div class="table-wrap">
       <table>
         <tr><th>Indicador</th><th>Valor</th><th>Indicador</th><th>Valor</th></tr>
-        <tr><td>Escopo</td><td>${state.scope==='geral'?'🌐 Geral (agregada)':'📍 Filtrado'}</td>
+        <tr><td>Escopo</td><td>${state.scope==='geral'?'🌐 Geral':'📍 Filtrado'}</td>
             <td>Log-verossimilhança</td><td>${fmt(e.logLik,2)}</td></tr>
-        <tr><td>Aba utilizada</td><td>${state.currentSheet}</td>
+        <tr><td>Aba</td><td>${state.currentSheet}</td>
             <td>Confiabilidade TRI (ρ)</td><td>${fmt(idx.triRel,3)}</td></tr>
-        <tr><td>Modelo TRI</td><td>${e.model.toUpperCase()}</td>
+        <tr><td>Modelo</td><td>${e.model.toUpperCase()}</td>
             <td>Alpha de Cronbach</td><td>${fmt(idx.alpha,3)}</td></tr>
         <tr><td>Estudantes</td><td>${e.N}</td>
             <td>SEM marginal</td><td>${fmt(Math.sqrt(e.thetaVar.reduce((a,b)=>a+b,0)/e.N),3)}</td></tr>
         <tr><td>Itens válidos</td><td>${e.J}</td>
             <td>Escolas / Turmas</td><td>${nEscolas} / ${nTurmas}</td></tr>
+        <tr><td>Escala de proficiência</td><td>${cfg.label}</td>
+            <td>Média proficiência</td><td><strong>${fmt(profM,1)}</strong></td></tr>
       </table>
     </div>
 
@@ -949,7 +856,7 @@ function renderResumo(){
 }
 
 /* =====================================================================
-   12. COMPARATIVO (por Escola / Turma)
+   12. COMPARATIVO
    ===================================================================== */
 function renderComparativo(){
   const g=state.groups;
@@ -958,24 +865,19 @@ function renderComparativo(){
   const turNames=Object.keys(g.byTurma).sort();
   const singleGroup = escNames.length===1 && turNames.length===1;
 
-  // Tabelas
   const buildRows=(obj,names)=>{
     let rows='';
     names.forEach(name=>{
       const gr=obj[name];
       const meanT=gr.theta.reduce((a,b)=>a+b,0)/gr.n;
       const sdT=Math.sqrt(gr.theta.reduce((a,b)=>a+(b-meanT)**2,0)/gr.n);
-      const minT=Math.min(...gr.theta);
-      const maxT=Math.max(...gr.theta);
+      const minT=Math.min(...gr.theta), maxT=Math.max(...gr.theta);
       const meanR=gr.raw.reduce((a,b)=>a+b,0)/gr.n;
       const cls = meanT>=0.5?'good':meanT>=0?'info':meanT>=-0.5?'mid':'low';
       rows+=`<tr>
-        <td>${name}</td>
-        <td>${gr.n}</td>
+        <td>${name}</td><td>${gr.n}</td>
         <td>${fmt(meanT,2)} ${badge(meanT>=0?'Positiva':'Negativa', cls)}</td>
-        <td>${fmt(sdT,2)}</td>
-        <td>${fmt(minT,2)}</td>
-        <td>${fmt(maxT,2)}</td>
+        <td>${fmt(sdT,2)}</td><td>${fmt(minT,2)}</td><td>${fmt(maxT,2)}</td>
         <td>${fmt(meanR,1)}</td>
       </tr>`;
     });
@@ -983,36 +885,24 @@ function renderComparativo(){
   };
 
   const boxEscola = escNames.map(name=>({
-    type:'box', name, y:g.byEscola[name].theta,
-    boxpoints:'all', jitter:0.3, pointpos:-1.8,
-    marker:{size:4, opacity:0.5, color:'#6366f1'},
-    line:{width:1.8, color:'#4f46e5'},
-    fillcolor:'rgba(99,102,241,.18)'
+    type:'box', name, y:g.byEscola[name].theta, boxpoints:'all', jitter:0.3, pointpos:-1.8,
+    marker:{size:4, opacity:0.5, color:'#6366f1'}, line:{width:1.8, color:'#4f46e5'}, fillcolor:'rgba(99,102,241,.18)'
   }));
   const boxTurma = turNames.map(name=>({
-    type:'box', name, y:g.byTurma[name].theta,
-    boxpoints:'all', jitter:0.3, pointpos:-1.8,
-    marker:{size:4, opacity:0.5, color:'#10b981'},
-    line:{width:1.8, color:'#059669'},
-    fillcolor:'rgba(16,185,129,.18)'
+    type:'box', name, y:g.byTurma[name].theta, boxpoints:'all', jitter:0.3, pointpos:-1.8,
+    marker:{size:4, opacity:0.5, color:'#10b981'}, line:{width:1.8, color:'#059669'}, fillcolor:'rgba(16,185,129,.18)'
   }));
 
   document.getElementById('tab-comparativo').innerHTML=`
     <div class="section-h">🌐 Comparativo entre grupos</div>
     ${state.scope==='geral'
-      ? `<p style="font-size:.84rem;color:#64748b;margin-bottom:16px">
-          <strong>Esta é a análise GERAL</strong> — todos os estudantes da etapa são incluídos na estimação.
-          Abaixo, o desempenho é desagregado por escola e turma para leitura comparativa.</p>`
-      : `<p style="font-size:.84rem;color:#64748b;margin-bottom:16px">
-          Análise filtrada. O comparativo mostra a distribuição interna de θ nos grupos presentes na amostra.</p>`
-    }
-    ${singleGroup?`<div class="info-box" style="background:var(--info-soft);color:#075985;border-left-color:var(--info);font-size:.82rem;margin-bottom:16px">
-      ℹ️ A amostra contém apenas <strong>1 escola e 1 turma</strong>. Nada a comparar — use "Análise Geral" para agregar mais grupos.
-    </div>`:''}
+      ? `<p style="font-size:.84rem;color:#64748b;margin-bottom:16px"><strong>Análise GERAL</strong> — todos os estudantes da etapa incluídos. Desempenho desagregado por escola e turma para leitura comparativa.</p>`
+      : `<p style="font-size:.84rem;color:#64748b;margin-bottom:16px">Análise filtrada. O comparativo mostra a distribuição interna de θ nos grupos presentes na amostra.</p>`}
+    ${singleGroup?`<div class="info-box" style="background:var(--info-soft);color:#075985;border-left-color:var(--info);font-size:.82rem;margin-bottom:16px">ℹ️ Apenas <strong>1 escola e 1 turma</strong>. Use "Análise Geral" para agregar mais grupos.</div>`:''}
 
     <div class="grid-2">
       <div>
-        <div class="section-h" style="font-size:.86rem">🏫 Distribuição de θ por Escola</div>
+        <div class="section-h" style="font-size:.86rem">🏫 θ por Escola</div>
         <div class="chart-wrap">
           <div id="boxEscola" style="height:320px"></div>
           <div class="chart-actions">
@@ -1022,7 +912,7 @@ function renderComparativo(){
         </div>
       </div>
       <div>
-        <div class="section-h" style="font-size:.86rem">👥 Distribuição de θ por Turma</div>
+        <div class="section-h" style="font-size:.86rem">👥 θ por Turma</div>
         <div class="chart-wrap">
           <div id="boxTurma" style="height:320px"></div>
           <div class="chart-actions">
@@ -1036,10 +926,7 @@ function renderComparativo(){
     <div class="section-h">📊 Resumo por Escola</div>
     <div class="table-wrap">
       <table>
-        <thead><tr>
-          <th>Escola</th><th>N</th><th>Média θ</th><th>DP θ</th>
-          <th>θ mín</th><th>θ máx</th><th>Média esc. bruto</th>
-        </tr></thead>
+        <thead><tr><th>Escola</th><th>N</th><th>Média θ</th><th>DP θ</th><th>θ mín</th><th>θ máx</th><th>Média esc. bruto</th></tr></thead>
         <tbody>${buildRows(g.byEscola, escNames)}</tbody>
       </table>
     </div>
@@ -1047,29 +934,23 @@ function renderComparativo(){
     <div class="section-h">📊 Resumo por Turma</div>
     <div class="table-wrap">
       <table>
-        <thead><tr>
-          <th>Turma</th><th>N</th><th>Média θ</th><th>DP θ</th>
-          <th>θ mín</th><th>θ máx</th><th>Média esc. bruto</th>
-        </tr></thead>
+        <thead><tr><th>Turma</th><th>N</th><th>Média θ</th><th>DP θ</th><th>θ mín</th><th>θ máx</th><th>Média esc. bruto</th></tr></thead>
         <tbody>${buildRows(g.byTurma, turNames)}</tbody>
       </table>
-    </div>
-  `;
+    </div>`;
 
-  const baseLayoutEscola = {
+  Plotly.newPlot('boxEscola', boxEscola, {
     ...layoutBase('θ por Escola','Escola','θ'),
     showlegend:false, margin:{l:45,r:15,t:20,b:70},
     yaxis:{title:'θ',zeroline:true,gridcolor:'#e5e9f0'},
     xaxis:{title:'',tickangle:-25,gridcolor:'#e5e9f0'}
-  };
-  const baseLayoutTurma = {
+  }, {responsive:true, displayModeBar:false});
+  Plotly.newPlot('boxTurma', boxTurma, {
     ...layoutBase('θ por Turma','Turma','θ'),
     showlegend:false, margin:{l:45,r:15,t:20,b:70},
     yaxis:{title:'θ',zeroline:true,gridcolor:'#e5e9f0'},
     xaxis:{title:'',tickangle:-25,gridcolor:'#e5e9f0'}
-  };
-  Plotly.newPlot('boxEscola', boxEscola, baseLayoutEscola, {responsive:true, displayModeBar:false});
-  Plotly.newPlot('boxTurma', boxTurma, baseLayoutTurma, {responsive:true, displayModeBar:false});
+  }, {responsive:true, displayModeBar:false});
 }
 
 /* =====================================================================
@@ -1088,21 +969,16 @@ function renderParams(){
     </tr>`;
   }
   document.getElementById('tab-params').innerHTML=`
-    <div class="section-h">📋 Parâmetros dos itens — modelo ${e.model.toUpperCase()}</div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr>
-          <th>Item</th>
-          <th>a<small>Discriminação</small></th>
-          <th>b<small>Dificuldade</small></th>
-          <th>c<small>Chute (acerto casual)</small></th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
+    <div class="section-h">📋 Parâmetros — modelo ${e.model.toUpperCase()}</div>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>Item</th><th>a<small>Discriminação</small></th>
+        <th>b<small>Dificuldade</small></th><th>c<small>Chute</small></th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
     <p style="font-size:.78rem;color:#64748b;margin-top:14px;line-height:1.7">
-      <strong>a</strong> discriminação · <strong>b</strong> dificuldade (θ onde P=50%) ·
-      <strong>c</strong> acerto casual. Consulte a aba <strong>📚 Parametrização</strong> para os intervalos de referência.
+      Consulte <strong>📚 Parametrização</strong> para interpretação dos intervalos.
     </p>`;
 }
 
@@ -1116,8 +992,7 @@ function renderConfiabilidade(){
     const r=idx.rit[j], ad=idx.alphaDel[j];
     const rCls=r>=0.5?'good':r>=0.4?'info':r>=0.3?'mid':'low';
     rows+=`<tr>
-      <td>${state.itemNames[j]}</td>
-      <td>${fmt(r,3)}</td>
+      <td>${state.itemNames[j]}</td><td>${fmt(r,3)}</td>
       <td>${badge(r>=0.5?'Excelente':r>=0.4?'Boa':r>=0.3?'Aceitável':'Revisar', rCls)}</td>
       <td>${fmt(ad,3)}</td>
       <td>${ad>idx.alpha?badge('↑ Melhora','good'):badge('↓ Piora','low')}</td>
@@ -1125,6 +1000,7 @@ function renderConfiabilidade(){
   }
   const alphaCls=idx.alpha>=0.9?'good':idx.alpha>=0.8?'info':idx.alpha>=0.7?'good':idx.alpha>=0.6?'mid':'low';
   const triCls=idx.triRel>=0.9?'good':idx.triRel>=0.8?'info':idx.triRel>=0.7?'good':idx.triRel>=0.5?'mid':'low';
+
   document.getElementById('tab-confiab').innerHTML=`
     <div class="section-h">🎯 Índices globais de confiabilidade</div>
     <div class="grid-2">
@@ -1134,29 +1010,19 @@ function renderConfiabilidade(){
         <div class="hint">${badge(idx.alpha>=0.9?'Excelente':idx.alpha>=0.8?'Boa':idx.alpha>=0.7?'Aceitável':idx.alpha>=0.6?'Questionável':'Revisar', alphaCls)}</div>
       </div>
       <div class="kpi" style="padding:24px">
-        <div class="label">Confiabilidade TRI (ρ marginal)</div>
+        <div class="label">Confiabilidade TRI (ρ)</div>
         <div class="value" style="font-size:2rem">${fmt(idx.triRel,3)}</div>
         <div class="hint">${badge(idx.triRel>=0.9?'Excelente':idx.triRel>=0.8?'Boa':idx.triRel>=0.7?'Aceitável':idx.triRel>=0.5?'Baixa':'Inaceitável', triCls)}</div>
       </div>
     </div>
-
-    <div class="section-h">🔍 Índices por item (comparação)</div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr>
-          <th>Item</th>
-          <th>r<sub>item-total</sub><small>Correlação corrigida</small></th>
-          <th>Classificação</th>
-          <th>α se item removido</th>
-          <th>Efeito</th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-    <p style="font-size:.78rem;color:#64748b;margin-top:14px;line-height:1.7">
-      <strong>α (Cronbach)</strong> consistência interna clássica. <strong>ρ TRI</strong> = 1 − média(SE²)/variância(θ).
-      <strong>r<sub>item-total</sub></strong> corrigida: correlação do item com o total sem ele (valores &lt;0.30 sugerem revisão).
-    </p>`;
+    <div class="section-h">🔍 Índices por item</div>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>Item</th><th>r<sub>item-total</sub></th><th>Classificação</th>
+        <th>α se removido</th><th>Efeito</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
 }
 
 /* =====================================================================
@@ -1170,7 +1036,7 @@ function renderCCI(){
   }));
   document.getElementById('tab-cci').innerHTML=`
     <div class="chart-row">
-      <h3>Curvas combinadas — todos os itens</h3>
+      <h3>Curvas combinadas</h3>
       <div class="chart-wrap">
         <div id="combinedCci" style="height:440px"></div>
         <div class="chart-actions">
@@ -1179,7 +1045,7 @@ function renderCCI(){
         </div>
       </div>
     </div>
-    <div class="section-h" style="margin-top:26px">Curvas individuais por item</div>
+    <div class="section-h" style="margin-top:26px">Curvas individuais</div>
     <div class="chart-grid" id="cciGrid"></div>`;
   Plotly.newPlot('combinedCci',combined,{
     ...layoutBase('CCI — Todos os itens','θ','P(θ)'),
@@ -1188,8 +1054,7 @@ function renderCCI(){
   },{responsive:true,displayModeBar:true,displaylogo:false});
   const grid=document.getElementById('cciGrid');
   for(let j=0;j<e.J;j++){
-    const cell=document.createElement('div');
-    cell.className='chart-cell';
+    const cell=document.createElement('div'); cell.className='chart-cell';
     cell.innerHTML=`
       <h4>${state.itemNames[j]}</h4>
       <div class="meta">a=${fmt(e.a[j],2)} · b=${fmt(e.b[j],2)} · c=${fmt(e.c[j],2)}</div>
@@ -1203,11 +1068,9 @@ function renderCCI(){
       x:e.nodes, y:e.nodes.map(t=>p3pl(t,e.a[j],e.b[j],e.c[j])),
       mode:'lines', line:{color:'#6366f1',width:2.2}
     }],{
-      margin:{l:35,r:12,t:8,b:30},
-      xaxis:{title:'θ',range:[-4,4]},
-      yaxis:{title:'P(θ)',range:[0,1]},
-      showlegend:false, plot_bgcolor:'#fafbfd', paper_bgcolor:'#fff',
-      font:{family:'Inter',size:10}
+      margin:{l:35,r:12,t:8,b:30}, xaxis:{title:'θ',range:[-4,4]},
+      yaxis:{title:'P(θ)',range:[0,1]}, showlegend:false,
+      plot_bgcolor:'#fafbfd', paper_bgcolor:'#fff', font:{family:'Inter',size:10}
     },{responsive:true,displayModeBar:false});
   }
 }
@@ -1223,7 +1086,7 @@ function renderCII(){
   }));
   document.getElementById('tab-cii').innerHTML=`
     <div class="chart-row">
-      <h3>Informação combinada — todos os itens</h3>
+      <h3>Informação combinada</h3>
       <div class="chart-wrap">
         <div id="combinedCii" style="height:440px"></div>
         <div class="chart-actions">
@@ -1232,7 +1095,7 @@ function renderCII(){
         </div>
       </div>
     </div>
-    <div class="section-h" style="margin-top:26px">Curvas individuais de informação</div>
+    <div class="section-h" style="margin-top:26px">Curvas individuais</div>
     <div class="chart-grid" id="ciiGrid"></div>`;
   Plotly.newPlot('combinedCii',combined,{
     ...layoutBase('CII — Todos os itens','θ','I(θ)'),
@@ -1240,8 +1103,7 @@ function renderCII(){
   },{responsive:true,displayModeBar:true,displaylogo:false});
   const grid=document.getElementById('ciiGrid');
   for(let j=0;j<e.J;j++){
-    const cell=document.createElement('div');
-    cell.className='chart-cell';
+    const cell=document.createElement('div'); cell.className='chart-cell';
     cell.innerHTML=`
       <h4>${state.itemNames[j]} — informação</h4>
       <div id="cii-${j}" style="height:220px"></div>
@@ -1254,11 +1116,9 @@ function renderCII(){
       x:e.nodes, y:e.nodes.map(t=>p3plInfo(t,e.a[j],e.b[j],e.c[j])),
       mode:'lines', line:{color:'#10b981',width:2.2}
     }],{
-      margin:{l:35,r:12,t:8,b:30},
-      xaxis:{title:'θ',range:[-4,4]},
-      yaxis:{title:'I(θ)'},
-      showlegend:false, plot_bgcolor:'#fafbfd', paper_bgcolor:'#fff',
-      font:{family:'Inter',size:10}
+      margin:{l:35,r:12,t:8,b:30}, xaxis:{title:'θ',range:[-4,4]},
+      yaxis:{title:'I(θ)'}, showlegend:false,
+      plot_bgcolor:'#fafbfd', paper_bgcolor:'#fff', font:{family:'Inter',size:10}
     },{responsive:true,displayModeBar:false});
   }
 }
@@ -1268,14 +1128,11 @@ function renderCII(){
    ===================================================================== */
 function renderCIT(){
   const e=state.estimate;
-  const I=e.nodes.map(t=>{
-    let s=0; for(let j=0;j<e.J;j++) s+=p3plInfo(t,e.a[j],e.b[j],e.c[j]);
-    return s;
-  });
+  const I=e.nodes.map(t=>{ let s=0; for(let j=0;j<e.J;j++) s+=p3plInfo(t,e.a[j],e.b[j],e.c[j]); return s; });
   const sem=I.map(i=>i>0?1/Math.sqrt(i):NaN);
   document.getElementById('tab-cit').innerHTML=`
     <div class="chart-row">
-      <h3>Curva de Informação do Teste & Erro Padrão de Medida</h3>
+      <h3>CIT & SEM</h3>
       <div class="chart-wrap">
         <div id="citChart" style="height:480px"></div>
         <div class="chart-actions">
@@ -1300,26 +1157,256 @@ function renderCIT(){
 function renderAbilities(){
   const e=state.estimate;
   const rows=state.filteredStudents.map((r,i)=>`<tr>
-    <td>${i+1}</td>
-    <td>${r.Estudante||'—'}</td>
-    <td>${r.Escola||'—'}</td>
-    <td>${r.Turma||'—'}</td>
-    <td>${fmt(e.thetaHat[i],3)}</td>
+    <td>${i+1}</td><td>${r.Estudante||'—'}</td><td>${r.Escola||'—'}</td>
+    <td>${r.Turma||'—'}</td><td>${fmt(e.thetaHat[i],3)}</td>
     <td>${fmt(Math.sqrt(e.thetaVar[i]),3)}</td>
   </tr>`).join('');
   document.getElementById('tab-abilities').innerHTML=`
-    <div class="section-h">👥 Habilidades estimadas (θ EAP) por estudante</div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>#</th><th>Estudante</th><th>Escola</th><th>Turma</th>
-          <th>θ (EAP)</th><th>SE(θ)</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>`;
+    <div class="section-h">👥 Habilidades estimadas (θ EAP)</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>#</th><th>Estudante</th><th>Escola</th><th>Turma</th><th>θ (EAP)</th><th>SE(θ)</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
 }
 
 /* =====================================================================
-   19. PARAMETRIZAÇÃO
+   19. PROFICIÊNCIA (nova aba)
+   ===================================================================== */
+function renderProficiencia(){
+  const data = state.proficiencyData;
+  const cfg = state.proficiencyCfg;
+  if(!data || !data.length){
+    document.getElementById('tab-proficiencia').innerHTML='<p>Execute uma estimação primeiro.</p>';
+    return;
+  }
+
+  const escolas = [...new Set(data.map(d=>d.escola))].filter(v=>v!=='—').sort();
+  const turmas  = [...new Set(data.map(d=>d.turma))].filter(v=>v!=='—').sort();
+  const estudantes = [...new Set(data.map(d=>d.estudante))].sort();
+
+  document.getElementById('tab-proficiencia').innerHTML=`
+    <div class="section-h">🎯 Proficiência · Escala ${cfg.label}</div>
+    <div style="background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:12px;padding:14px 18px;margin-bottom:16px;font-size:.84rem;color:#4338ca;line-height:1.65">
+      <strong>Como é calculada:</strong> ${cfg.formula} — transformação linear do traço latente θ 
+      (que incorpora os acertos brutos e os coeficientes a, b, c dos itens).
+      <strong>IC 95%</strong> = proficiência ± 1,96 × SE. 
+      <strong>Níveis:</strong> 
+      <span class="badge low">Crítico</span> &lt; ${cfg.thresholds[0]} · 
+      <span class="badge mid">Básico</span> ${cfg.thresholds[0]}–${cfg.thresholds[1]} · 
+      <span class="badge info">Proficiente</span> ${cfg.thresholds[1]}–${cfg.thresholds[2]} · 
+      <span class="badge good">Avançado</span> ≥ ${cfg.thresholds[2]}
+    </div>
+
+    <div class="pfilters">
+      <div class="field"><label>Escola</label>
+        <select id="pfEscola"><option value="">Todas</option>${escolas.map(e=>`<option>${e}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>Turma</label>
+        <select id="pfTurma"><option value="">Todas</option>${turmas.map(t=>`<option>${t}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>Estudante</label>
+        <select id="pfEstudante"><option value="">Todos</option>${estudantes.map(e=>`<option>${e}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>&nbsp;</label>
+        <button id="pfReset" class="btn btn-secondary" style="width:100%">↺ Limpar filtros</button>
+      </div>
+    </div>
+
+    <div id="profKpis" class="kpis"></div>
+
+    <div class="section-h">📊 Distribuição de proficiência</div>
+    <div class="chart-wrap" style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#fafbfd">
+      <div id="profHist" style="height:340px"></div>
+      <div class="chart-actions">
+        <button onclick="downloadChart('profHist','Proficiencia_Distribuicao','png')">⬇ PNG</button>
+        <button onclick="downloadChart('profHist','Proficiencia_Distribuicao','jpg')">⬇ JPG</button>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px">
+      <div>
+        <div class="section-h" style="font-size:.86rem">🎯 Níveis de proficiência</div>
+        <div class="chart-wrap" style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#fafbfd">
+          <div id="profLevels" style="height:300px"></div>
+          <div class="chart-actions">
+            <button onclick="downloadChart('profLevels','Proficiencia_Niveis','png')">⬇ PNG</button>
+            <button onclick="downloadChart('profLevels','Proficiencia_Niveis','jpg')">⬇ JPG</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-h" style="font-size:.86rem">📊 Média por grupo</div>
+        <div class="chart-wrap" style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#fafbfd">
+          <div id="profGroups" style="height:300px"></div>
+          <div class="chart-actions">
+            <button onclick="downloadChart('profGroups','Proficiencia_Grupos','png')">⬇ PNG</button>
+            <button onclick="downloadChart('profGroups','Proficiencia_Grupos','jpg')">⬇ JPG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-h">👥 Proficiência por estudante</div>
+    <div id="profTable"></div>
+  `;
+
+  ['pfEscola','pfTurma','pfEstudante'].forEach(id=>{
+    document.getElementById(id).addEventListener('change', updateProficiencyView);
+  });
+  document.getElementById('pfReset').addEventListener('click', ()=>{
+    document.getElementById('pfEscola').value='';
+    document.getElementById('pfTurma').value='';
+    document.getElementById('pfEstudante').value='';
+    updateProficiencyView();
+  });
+
+  updateProficiencyView();
+}
+
+function updateProficiencyView(){
+  const data = state.proficiencyData;
+  const cfg  = state.proficiencyCfg;
+  if(!data) return;
+
+  const fEsc = document.getElementById('pfEscola').value;
+  const fTur = document.getElementById('pfTurma').value;
+  const fEst = document.getElementById('pfEstudante').value;
+
+  const filtered = data.filter(d=>
+    (!fEsc || d.escola===fEsc) &&
+    (!fTur || d.turma===fTur) &&
+    (!fEst || d.estudante===fEst)
+  );
+  if(!filtered.length){
+    document.getElementById('profKpis').innerHTML='<p>Nenhum estudante com esses filtros.</p>';
+    return;
+  }
+
+  const profs = filtered.map(d=>d.proficiency);
+  const mean = profs.reduce((a,b)=>a+b,0)/profs.length;
+  const sorted = [...profs].sort((a,b)=>a-b);
+  const median = sorted.length%2 ? sorted[(sorted.length-1)/2] :
+                 (sorted[sorted.length/2-1] + sorted[sorted.length/2])/2;
+  const sd = Math.sqrt(profs.reduce((a,b)=>a+(b-mean)**2,0)/profs.length);
+  const min = Math.min(...profs), max = Math.max(...profs);
+
+  document.getElementById('profKpis').innerHTML = [
+    ['N estudantes', filtered.length, ''],
+    ['Média', fmt(mean,1), cfg.label],
+    ['Mediana', fmt(median,1), ''],
+    ['DP', fmt(sd,1), 'dispersão'],
+    ['Mínimo', fmt(min,1), ''],
+    ['Máximo', fmt(max,1), '']
+  ].map(([l,v,h])=>
+    `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="hint">${h||'&nbsp;'}</div></div>`
+  ).join('');
+
+  // Histograma
+  const binSize = cfg.binSize;
+  const binLabels = [];
+  for(let b=cfg.min; b<cfg.max; b+=binSize) binLabels.push(`${b}-${b+binSize}`);
+  const binVals = binLabels.map(()=>0);
+  filtered.forEach(d=>{
+    const idx = Math.floor((d.proficiency - cfg.min) / binSize);
+    if(idx>=0 && idx<binVals.length) binVals[idx]++;
+  });
+
+  Plotly.newPlot('profHist',[{
+    x:binLabels, y:binVals, type:'bar',
+    marker:{color:'#6366f1', line:{color:'#4f46e5', width:0}},
+    hovertemplate:'%{x}<br>Estudantes: %{y}<extra></extra>'
+  }],{
+    ...layoutBase('Distribuição de proficiência', `Proficiência (${cfg.label})`, 'Nº de estudantes'),
+    xaxis:{title:'Proficiência', tickangle:-35, gridcolor:'#e5e9f0'},
+    yaxis:{title:'Nº de estudantes', gridcolor:'#e5e9f0'},
+    bargap:0.1,
+    shapes:[{type:'line', x0:binLabels[0], x1:binLabels[binLabels.length-1], y0:mean, y1:mean,
+      line:{color:'#ef4444', width:2, dash:'dash'}}],
+    annotations:[{x:binLabels[binLabels.length-1], y:mean, text:`Média: ${fmt(mean,1)}`,
+      showarrow:false, font:{color:'#ef4444', size:11}, yshift:15}]
+  },{responsive:true,displayModeBar:false});
+
+  // Pizza de níveis
+  const levelCounts = {Crítico:0, Básico:0, Proficiente:0, Avançado:0};
+  filtered.forEach(d=>{ levelCounts[d.level.t]++; });
+  const levelColors = {Crítico:'#ef4444', Básico:'#f59e0b', Proficiente:'#0ea5e9', Avançado:'#10b981'};
+  Plotly.newPlot('profLevels',[{
+    type:'pie',
+    labels:Object.keys(levelCounts),
+    values:Object.values(levelCounts),
+    marker:{colors:Object.values(levelColors)},
+    textinfo:'label+percent+value',
+    hovertemplate:'%{label}: %{value} estudantes (%{percent})<extra></extra>'
+  }],{
+    ...layoutBase('Níveis de proficiência'),
+    showlegend:true, legend:{orientation:'h', y:-0.1, font:{size:10}},
+    margin:{l:10,r:10,t:40,b:40}
+  },{responsive:true,displayModeBar:false});
+
+  // Média por grupo
+  const groupByEscola = !fEsc && !fTur && new Set(data.map(d=>d.escola)).size > 1;
+  const groupByTurma  = !fEsc && !fTur && new Set(data.map(d=>d.turma)).size > 1;
+  const grpKey = fEst ? null : (groupByEscola ? 'escola' : (groupByTurma ? 'turma' : null));
+
+  if(grpKey){
+    const groups = {};
+    filtered.forEach(d=>{
+      const k = d[grpKey];
+      if(!groups[k]) groups[k]=[];
+      groups[k].push(d.proficiency);
+    });
+    const names = Object.keys(groups).sort();
+    const means = names.map(n=>groups[n].reduce((a,b)=>a+b,0)/groups[n].length);
+    const sds = names.map(n=>{
+      const arr=groups[n]; const m=arr.reduce((a,b)=>a+b,0)/arr.length;
+      return Math.sqrt(arr.reduce((a,b)=>a+(b-m)**2,0)/arr.length);
+    });
+    Plotly.newPlot('profGroups',[{
+      x:names, y:means, type:'bar',
+      error_y:{type:'data', array:sds, visible:true},
+      marker:{color:'#6366f1'},
+      hovertemplate:'%{x}<br>Média: %{y:.1f}<extra></extra>'
+    }],{
+      ...layoutBase(`Média de proficiência por ${grpKey==='escola'?'escola':'turma'}`,
+        grpKey==='escola'?'Escola':'Turma', `Média proficiência (${cfg.label})`),
+      xaxis:{title:'', tickangle:-30, gridcolor:'#e5e9f0'},
+      yaxis:{title:'Média', gridcolor:'#e5e9f0'}
+    },{responsive:true,displayModeBar:false});
+  } else {
+    document.getElementById('profGroups').innerHTML='<p style="color:#64748b;padding:20px;text-align:center">Comparação entre grupos não aplicável com os filtros atuais.</p>';
+  }
+
+  // Tabela
+  const sortedFiltered = [...filtered].sort((a,b)=>b.proficiency-a.proficiency);
+  const rows = sortedFiltered.map((d,i)=>`
+    <tr>
+      <td>${i+1}</td><td>${d.estudante}</td><td>${d.escola}</td><td>${d.turma}</td>
+      <td>${d.rawScore}/${d.maxScore}</td>
+      <td>${fmt(d.theta,2)}</td>
+      <td><strong>${fmt(d.proficiency,1)}</strong></td>
+      <td>${fmt(d.seProficiency,1)}</td>
+      <td>${fmt(d.ci95Low,0)}–${fmt(d.ci95High,0)}</td>
+      <td>${badge(d.level.t, d.level.c)}</td>
+    </tr>`).join('');
+
+  document.getElementById('profTable').innerHTML=`
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Estudante</th><th>Escola</th><th>Turma</th>
+          <th>Escore</th><th>θ (EAP)</th>
+          <th>Proficiência</th><th>SE</th><th>IC 95%</th><th>Nível</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <p style="font-size:.76rem;color:#94a3b8;margin-top:12px">
+      ${cfg.formula} · IC 95% = prof ± 1,96 × SE · Ordenado por proficiência decrescente.
+    </p>`;
+}
+
+/* =====================================================================
+   20. PARAMETRIZAÇÃO
    ===================================================================== */
 function renderParamz(){
   document.getElementById('tab-paramz').innerHTML=`
@@ -1331,11 +1418,11 @@ function renderParamz(){
     <div class="table-wrap"><table>
       <thead><tr><th>Intervalo</th><th>Classificação</th><th>Interpretação</th></tr></thead>
       <tbody>
-        <tr><td>a &lt; 0.35</td><td>${badge('Muito baixa','low')}</td><td>Item não diferencia bem; revisar ou descartar</td></tr>
-        <tr><td>0.35 ≤ a &lt; 0.65</td><td>${badge('Baixa','mid')}</td><td>Diferencia pouco entre habilidades</td></tr>
-        <tr><td>0.65 ≤ a &lt; 1.35</td><td>${badge('Moderada','good')}</td><td>Faixa ideal para a maioria dos itens</td></tr>
+        <tr><td>a &lt; 0.35</td><td>${badge('Muito baixa','low')}</td><td>Revisar ou descartar</td></tr>
+        <tr><td>0.35 ≤ a &lt; 0.65</td><td>${badge('Baixa','mid')}</td><td>Diferencia pouco</td></tr>
+        <tr><td>0.65 ≤ a &lt; 1.35</td><td>${badge('Moderada','good')}</td><td>Ideal</td></tr>
         <tr><td>1.35 ≤ a &lt; 1.70</td><td>${badge('Alta','good')}</td><td>Boa discriminação</td></tr>
-        <tr><td>a ≥ 1.70</td><td>${badge('Muito alta','info')}</td><td>Excelente discriminação</td></tr>
+        <tr><td>a ≥ 1.70</td><td>${badge('Muito alta','info')}</td><td>Excelente</td></tr>
       </tbody>
     </table></div>
     <div class="section-h">🔶 Dificuldade (b)</div>
@@ -1344,45 +1431,39 @@ function renderParamz(){
       <tbody>
         <tr><td>b &lt; −2.0</td><td>${badge('Muito fácil','info')}</td><td>Quase todos acertam</td></tr>
         <tr><td>−2.0 ≤ b &lt; −1.0</td><td>${badge('Fácil','good')}</td><td>Maioria acerta</td></tr>
-        <tr><td>−1.0 ≤ b &lt; 1.0</td><td>${badge('Moderado','good')}</td><td>Faixa ideal</td></tr>
+        <tr><td>−1.0 ≤ b &lt; 1.0</td><td>${badge('Moderado','good')}</td><td>Ideal</td></tr>
         <tr><td>1.0 ≤ b &lt; 2.0</td><td>${badge('Difícil','mid')}</td><td>Poucos acertam</td></tr>
-        <tr><td>b ≥ 2.0</td><td>${badge('Muito difícil','low')}</td><td>Quase todos erram</td></tr>
+        <tr><td>b ≥ 2.0</td><td>${badge('Muito difícil','low')}</td><td>Revisar</td></tr>
       </tbody>
     </table></div>
     <div class="section-h">🔹 Acerto casual (c)</div>
     <div class="table-wrap"><table>
       <thead><tr><th>Intervalo</th><th>Classificação</th><th>Interpretação</th></tr></thead>
       <tbody>
-        <tr><td>c &lt; 0.15</td><td>${badge('Baixo (bom)','good')}</td><td>Pouca chance de acerto ao acaso</td></tr>
-        <tr><td>0.15 ≤ c &lt; 0.25</td><td>${badge('Aceitável','info')}</td><td>Esperado para 4 alternativas</td></tr>
+        <tr><td>c &lt; 0.15</td><td>${badge('Baixo (bom)','good')}</td><td>Pouca chance ao acaso</td></tr>
+        <tr><td>0.15 ≤ c &lt; 0.25</td><td>${badge('Aceitável','info')}</td><td>Esperado (4 alternativas)</td></tr>
         <tr><td>0.25 ≤ c &lt; 0.35</td><td>${badge('Alto','mid')}</td><td>Atenção</td></tr>
         <tr><td>c ≥ 0.35</td><td>${badge('Muito alto','low')}</td><td>Revisar distratores</td></tr>
       </tbody>
     </table></div>
-    <div class="section-h">📏 Confiabilidade</div>
+    <div class="section-h">🎯 Escala de proficiência</div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Indicador</th><th>Intervalo</th><th>Classificação</th></tr></thead>
+      <thead><tr><th>Etapa</th><th>Escala</th><th>Fórmula</th><th>Níveis (quartis)</th></tr></thead>
       <tbody>
-        <tr><td rowspan="5">α Cronbach</td><td>α ≥ 0.90</td><td>${badge('Excelente','good')}</td></tr>
-        <tr><td>0.80 ≤ α &lt; 0.90</td><td>${badge('Boa','info')}</td></tr>
-        <tr><td>0.70 ≤ α &lt; 0.80</td><td>${badge('Aceitável','good')}</td></tr>
-        <tr><td>0.60 ≤ α &lt; 0.70</td><td>${badge('Questionável','mid')}</td></tr>
-        <tr><td>α &lt; 0.60</td><td>${badge('Revisar','low')}</td></tr>
-        <tr><td rowspan="4">ρ TRI marginal</td><td>ρ ≥ 0.90</td><td>${badge('Excelente','good')}</td></tr>
-        <tr><td>0.70 ≤ ρ &lt; 0.90</td><td>${badge('Boa','info')}</td></tr>
-        <tr><td>0.50 ≤ ρ &lt; 0.70</td><td>${badge('Baixa','mid')}</td></tr>
-        <tr><td>ρ &lt; 0.50</td><td>${badge('Inaceitável','low')}</td></tr>
+        <tr><td>4º / 8º ano</td><td>0–500</td><td>250 + 62,5 × θ</td><td>Crítico &lt; 125 · Básico 125–250 · Proficiente 250–375 · Avançado ≥ 375</td></tr>
+        <tr><td>1º ano (EM)</td><td>0–1000</td><td>500 + 125 × θ</td><td>Crítico &lt; 250 · Básico 250–500 · Proficiente 500–750 · Avançado ≥ 750</td></tr>
       </tbody>
     </table></div>
     <p style="font-size:.76rem;color:#94a3b8;margin-top:20px;line-height:1.7">
       <strong>Referências:</strong> Baker, F.B. (2001). <em>The Basics of Item Response Theory</em>.
       Ebel, R.L. & Frisbie, D.A. (1991). <em>Essentials of Educational Measurement</em>.
-      Pasquali, L. (2017). <em>TRI — Teoria de Resposta ao Item</em>. George & Mallery (2003).
+      Pasquali, L. (2017). <em>TRI — Teoria de Resposta ao Item</em>.
+      INEP/SAEB — Escalas de proficiência.
     </p>`;
 }
 
 /* =====================================================================
-   20. DOWNLOADS
+   21. DOWNLOADS
    ===================================================================== */
 async function toImageSafe(divId, w=1000, h=520, fmt='png'){
   try{ return await Plotly.toImage(divId,{format:fmt,width:w,height:h,scale:2}); }
@@ -1393,9 +1474,23 @@ async function downloadChart(divId, filename, fmt='png'){
   if(!img) return;
   const a=document.createElement('a'); a.href=img; a.download=`${filename}.${fmt}`; a.click();
 }
+
 function downloadCsv(){
-  const e=state.estimate;
-  const rows=[['Item','a','Classif_a','b','Classif_b','c','Classif_c','r_item_total','alpha_se_removido']];
+  const e=state.estimate, cfg=state.proficiencyCfg;
+  const rows=[['Estudante','Escola','Turma','Disciplina','Escore_bruto','Total_itens','Theta_EAP','SE_theta','Proficiencia','SE_proficiencia','IC95_inf','IC95_sup','Nivel']];
+  state.proficiencyData.forEach(d=>{
+    rows.push([
+      d.estudante, d.escola, d.turma, d.disciplina,
+      d.rawScore, d.maxScore,
+      fmt(d.theta,4), fmt(d.seTheta,4),
+      fmt(d.proficiency,2), fmt(d.seProficiency,2),
+      fmt(d.ci95Low,1), fmt(d.ci95High,1),
+      d.level.t
+    ]);
+  });
+  rows.push([]);
+  rows.push(['--- PARÂMETROS DOS ITENS ---']);
+  rows.push(['Item','a','Classif_a','b','Classif_b','c','Classif_c','r_item_total','alpha_sem_item']);
   for(let j=0;j<e.J;j++){
     rows.push([
       state.itemNames[j],
@@ -1410,12 +1505,13 @@ function downloadCsv(){
   const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download=`parametros_tri_${state.currentSheet.replace(/\s+/g,'_')}_${state.scope}.csv`;
+  a.download=`resultados_tri_${state.currentSheet.replace(/\s+/g,'_')}_${state.scope}.csv`;
   a.click();
 }
+
 async function downloadAllChartsZip(){
   const e=state.estimate;
-  for(const t of ['comparativo','cci','cii','cit']){
+  for(const t of ['comparativo','cci','cii','cit','proficiencia']){
     if(!state.renderedTabs.has(t)){
       switchTab(t); state.renderedTabs.add(t);
       await new Promise(r=>setTimeout(r,120));
@@ -1424,7 +1520,6 @@ async function downloadAllChartsZip(){
   const zip=new JSZip();
   const prefix=state.currentSheet.replace(/\s+/g,'_')+'_'+state.scope;
 
-  // Comparativo (se houver)
   if(state.groups && Object.keys(state.groups.byEscola).length>1){
     const be=await toImageSafe('boxEscola', 1400, 800, 'png');
     if(be) zip.file('Comparativo_Escola.png', be.split(',')[1], {base64:true});
@@ -1433,7 +1528,6 @@ async function downloadAllChartsZip(){
     const bt=await toImageSafe('boxTurma', 1400, 800, 'png');
     if(bt) zip.file('Comparativo_Turma.png', bt.split(',')[1], {base64:true});
   }
-
   const combCci=await toImageSafe('combinedCci', 1400, 800, 'png');
   if(combCci) zip.file('CCI_combinado.png', combCci.split(',')[1], {base64:true});
   for(let j=0;j<e.J;j++){
@@ -1449,6 +1543,14 @@ async function downloadAllChartsZip(){
   const citImg=await toImageSafe('citChart', 1400, 800, 'png');
   if(citImg) zip.file('CIT_SEM.png', citImg.split(',')[1], {base64:true});
 
+  // Proficiência
+  const ph=await toImageSafe('profHist', 1400, 800, 'png');
+  if(ph) zip.file('Proficiencia_Distribuicao.png', ph.split(',')[1], {base64:true});
+  const pl=await toImageSafe('profLevels', 1000, 800, 'png');
+  if(pl) zip.file('Proficiencia_Niveis.png', pl.split(',')[1], {base64:true});
+  const pg=await toImageSafe('profGroups', 1200, 800, 'png');
+  if(pg) zip.file('Proficiencia_Grupos.png', pg.split(',')[1], {base64:true});
+
   const blob=await zip.generateAsync({type:'blob'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
@@ -1457,10 +1559,10 @@ async function downloadAllChartsZip(){
 }
 
 /* =====================================================================
-   21. PDF COMPLETO (landscape) — inclui Comparativo quando aplicável
+   22. PDF COMPLETO — inclui Proficiência
    ===================================================================== */
 async function downloadFullPdf(){
-  const allTabs=['resumo','comparativo','params','confiab','cci','cii','cit','abilities','paramz'];
+  const allTabs=['resumo','comparativo','params','confiab','cci','cii','cit','abilities','proficiencia'];
   for(const t of allTabs){
     if(!state.renderedTabs.has(t)){
       switchTab(t); state.renderedTabs.add(t);
@@ -1469,12 +1571,9 @@ async function downloadFullPdf(){
   }
   const {jsPDF}=window.jspdf;
   const doc=new jsPDF('l','mm','a4');
-  const W=doc.internal.pageSize.getWidth();
-  const H=doc.internal.pageSize.getHeight();
-  const M=10;
-  const cW=W-2*M;
-  const cH=H-2*M;
-  const e=state.estimate, idx=state.indices;
+  const W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight();
+  const M=10, cW=W-2*M, cH=H-2*M;
+  const e=state.estimate, idx=state.indices, cfg=state.proficiencyCfg;
 
   // CAPA
   doc.setFillColor(79,70,229);
@@ -1483,29 +1582,29 @@ async function downloadFullPdf(){
   doc.setFontSize(24); doc.setFont(undefined,'bold');
   doc.text('Relatório de Análise TRI', W/2, 22, {align:'center'});
   doc.setFontSize(12); doc.setFont(undefined,'normal');
-  const scopeLabel = state.scope==='geral' ? 'ANÁLISE GERAL (agregada)' : 'ANÁLISE FILTRADA';
+  const scopeLabel = state.scope==='geral' ? 'ANÁLISE GERAL' : 'ANÁLISE FILTRADA';
   doc.text(`${scopeLabel} · ${state.scopeDetails}`, W/2, 32, {align:'center'});
   doc.setFontSize(10);
   doc.text(`Modelo ${e.model.toUpperCase()} · ${e.J} itens · ${e.N} estudantes · ${new Date().toLocaleString('pt-BR')}`, W/2, 43, {align:'center'});
   doc.setTextColor(0,0,0);
 
   // KPIs
-  const kpiY=62;
-  const kpiW=(cW-3*4)/4;
+  const kpiY=62, kpiW=(cW-4*4)/5;
+  const profM = state.proficiencyData.reduce((s,d)=>s+d.proficiency,0)/state.proficiencyData.length;
   const kpis=[
     ['Estudantes', String(e.N)],
     ['Itens', String(e.J)],
     ['α Cronbach', fmt(idx.alpha,3)],
-    ['ρ TRI marginal', fmt(idx.triRel,3)]
+    ['ρ TRI', fmt(idx.triRel,3)],
+    ['Média Prof.', fmt(profM,1)]
   ];
   kpis.forEach(([l,v],i)=>{
     const x=M+i*(kpiW+4);
-    doc.setDrawColor(229,233,240);
-    doc.setFillColor(248,250,252);
+    doc.setDrawColor(229,233,240); doc.setFillColor(248,250,252);
     doc.roundedRect(x, kpiY, kpiW, 24, 3, 3, 'FD');
-    doc.setFontSize(8); doc.setTextColor(100,116,139);
+    doc.setFontSize(7); doc.setTextColor(100,116,139);
     doc.text(l.toUpperCase(), x+kpiW/2, kpiY+7, {align:'center'});
-    doc.setFontSize(15); doc.setTextColor(79,70,229); doc.setFont(undefined,'bold');
+    doc.setFontSize(14); doc.setTextColor(79,70,229); doc.setFont(undefined,'bold');
     doc.text(v, x+kpiW/2, kpiY+18, {align:'center'});
     doc.setFont(undefined,'normal'); doc.setTextColor(0,0,0);
   });
@@ -1515,62 +1614,30 @@ async function downloadFullPdf(){
   doc.setFontSize(9); doc.setTextColor(71,85,105);
   const lines=[
     `Escopo: ${scopeLabel} — ${state.scopeDetails}`,
-    'Modelo logístico de 3 parâmetros (3PL) estimado por MML com algoritmo EM e quadratura de Gauss-Hermite (61 nós).',
-    'Habilidades estimadas por EAP; confiabilidade TRI marginal = 1 − média(SE²)/variância(θ).',
-    'Parâmetros MAP com priors fracos: a~N(1,1.5), b~N(0,2.5), c~N(0.2,0.1).'
+    `Modelo 3PL via MML+EM. Escala de proficiência: ${cfg.label} · ${cfg.formula}.`,
+    'Habilidades por EAP. Confiabilidade TRI = 1 − média(SE²)/variância(θ). Prior MAP fraco.',
+    `Níveis de proficiência: Crítico < ${cfg.thresholds[0]} · Básico ${cfg.thresholds[0]}–${cfg.thresholds[1]} · Proficiente ${cfg.thresholds[1]}–${cfg.thresholds[2]} · Avançado ≥ ${cfg.thresholds[2]}.`
   ];
   lines.forEach((l,i)=>{
     const parts=doc.splitTextToSize(l, cW);
-    doc.text(parts, M, 108+i*8);
+    doc.text(parts, M, 108+i*7);
   });
 
-  // COMPARATIVO (só se >1 grupo)
+  // COMPARATIVO (se >1 grupo)
   if(state.groups && (Object.keys(state.groups.byEscola).length>1 || Object.keys(state.groups.byTurma).length>1)){
     doc.addPage();
     doc.setFontSize(14); doc.setTextColor(79,70,229); doc.setFont(undefined,'bold');
     doc.text('Comparativo por Escola e Turma', M, M+6);
     doc.setFont(undefined,'normal');
-    const chartW=(cW-4)/2;
-    const chartH=90;
+    const chartW=(cW-4)/2, chartH=90;
     if(Object.keys(state.groups.byEscola).length>1){
       const be=await toImageSafe('boxEscola', 1400, 800, 'png');
-      if(be){ doc.setFontSize(10); doc.text('Distribuição de θ por Escola', M, M+14); doc.addImage(be, 'PNG', M, M+17, chartW, chartH); }
+      if(be){ doc.setFontSize(10); doc.text('θ por Escola', M, M+14); doc.addImage(be,'PNG',M,M+17,chartW,chartH); }
     }
     if(Object.keys(state.groups.byTurma).length>1){
       const bt=await toImageSafe('boxTurma', 1400, 800, 'png');
-      if(bt){ doc.setFontSize(10); doc.text('Distribuição de θ por Turma', M+chartW+4, M+14); doc.addImage(bt, 'PNG', M+chartW+4, M+17, chartW, chartH); }
+      if(bt){ doc.setFontSize(10); doc.text('θ por Turma', M+chartW+4, M+14); doc.addImage(bt,'PNG',M+chartW+4,M+17,chartW,chartH); }
     }
-    // Tabelas
-    const escNames=Object.keys(state.groups.byEscola).sort();
-    const turNames=Object.keys(state.groups.byTurma).sort();
-    const escBody=escNames.map(name=>{
-      const g=state.groups.byEscola[name];
-      const mT=g.theta.reduce((a,b)=>a+b,0)/g.n;
-      const sT=Math.sqrt(g.theta.reduce((a,b)=>a+(b-mT)**2,0)/g.n);
-      return [name, g.n, fmt(mT,2), fmt(sT,2), fmt(Math.min(...g.theta),2), fmt(Math.max(...g.theta),2)];
-    });
-    const turBody=turNames.map(name=>{
-      const g=state.groups.byTurma[name];
-      const mT=g.theta.reduce((a,b)=>a+b,0)/g.n;
-      const sT=Math.sqrt(g.theta.reduce((a,b)=>a+(b-mT)**2,0)/g.n);
-      return [name, g.n, fmt(mT,2), fmt(sT,2), fmt(Math.min(...g.theta),2), fmt(Math.max(...g.theta),2)];
-    });
-    doc.autoTable({
-      head:[['Escola','N','Média θ','DP θ','θ mín','θ máx']],
-      body:escBody, startY:M+chartH+22,
-      styles:{fontSize:8,halign:'center'},
-      headStyles:{fillColor:[79,70,229]},
-      margin:{left:M,right:M},
-      tableWidth:(cW-4)/2
-    });
-    doc.autoTable({
-      head:[['Turma','N','Média θ','DP θ','θ mín','θ máx']],
-      body:turBody, startY:M+chartH+22,
-      styles:{fontSize:8,halign:'center'},
-      headStyles:{fillColor:[16,185,129]},
-      margin:{left:M+(cW-4)/2+4,right:M},
-      tableWidth:(cW-4)/2
-    });
   }
 
   // PARÂMETROS
@@ -1585,8 +1652,7 @@ async function downloadFullPdf(){
       fmt(e.a[j],3), classifyA(e.a[j]).t,
       fmt(e.b[j],3), classifyB(e.b[j]).t,
       fmt(e.c[j],3), classifyC(e.c[j]).t,
-      fmt(idx.rit[j],3),
-      fmt(idx.alphaDel[j],3)
+      fmt(idx.rit[j],3), fmt(idx.alphaDel[j],3)
     ]);
   }
   doc.autoTable({
@@ -1594,29 +1660,23 @@ async function downloadFullPdf(){
     body:pBody, startY:M+12,
     styles:{fontSize:8,halign:'center',cellPadding:2},
     headStyles:{fillColor:[79,70,229],fontSize:8},
-    margin:{left:M,right:M},
-    alternateRowStyles:{fillColor:[248,250,252]}
+    margin:{left:M,right:M}, alternateRowStyles:{fillColor:[248,250,252]}
   });
 
-  // CCI — 3×3 por página
+  // CCI — 3×3
   const cols=3, rowsN=3, cellGap=3;
-  const chartW=(cW-(cols-1)*cellGap)/cols;
-  const chartH=chartW*0.58;
-  const perPage=cols*rowsN;
-
+  const chartW=(cW-(cols-1)*cellGap)/cols, chartH=chartW*0.58, perPage=cols*rowsN;
   let pageStart=true;
   for(let j=0;j<e.J;j++){
     const pos=j%perPage;
     if(pos===0){
-      if(!pageStart) doc.addPage();
-      pageStart=false;
+      if(!pageStart) doc.addPage(); pageStart=false;
       doc.setFontSize(12); doc.setTextColor(79,70,229); doc.setFont(undefined,'bold');
-      doc.text(`CCI — Curvas características (${j+1}–${Math.min(j+perPage,e.J)} de ${e.J})`, M, M+6);
+      doc.text(`CCI — (${j+1}–${Math.min(j+perPage,e.J)} de ${e.J})`, M, M+6);
       doc.setFont(undefined,'normal'); doc.setTextColor(0,0,0);
     }
     const col=pos%cols, row=Math.floor(pos/cols);
-    const x=M+col*(chartW+cellGap);
-    const y=M+12+row*(chartH+6);
+    const x=M+col*(chartW+cellGap), y=M+12+row*(chartH+6);
     doc.setFontSize(8); doc.setTextColor(30,41,59);
     doc.text(`${state.itemNames[j]} · a=${fmt(e.a[j],2)} b=${fmt(e.b[j],2)} c=${fmt(e.c[j],2)}`, x, y-1);
     const img=await toImageSafe(`cci-${j}`, 800, 500, 'png');
@@ -1628,15 +1688,13 @@ async function downloadFullPdf(){
   for(let j=0;j<e.J;j++){
     const pos=j%perPage;
     if(pos===0){
-      if(!pageStart) doc.addPage();
-      pageStart=false;
+      if(!pageStart) doc.addPage(); pageStart=false;
       doc.setFontSize(12); doc.setTextColor(16,185,129); doc.setFont(undefined,'bold');
-      doc.text(`CII — Curvas de informação (${j+1}–${Math.min(j+perPage,e.J)} de ${e.J})`, M, M+6);
+      doc.text(`CII — (${j+1}–${Math.min(j+perPage,e.J)} de ${e.J})`, M, M+6);
       doc.setFont(undefined,'normal'); doc.setTextColor(0,0,0);
     }
     const col=pos%cols, row=Math.floor(pos/cols);
-    const x=M+col*(chartW+cellGap);
-    const y=M+12+row*(chartH+6);
+    const x=M+col*(chartW+cellGap), y=M+12+row*(chartH+6);
     doc.setFontSize(8); doc.setTextColor(30,41,59);
     doc.text(`${state.itemNames[j]}`, x, y-1);
     const img=await toImageSafe(`cii-${j}`, 800, 500, 'png');
@@ -1650,6 +1708,45 @@ async function downloadFullPdf(){
   doc.setFont(undefined,'normal');
   const citImg=await toImageSafe('citChart', 1600, 900, 'png');
   if(citImg) doc.addImage(citImg, 'PNG', M, M+12, cW, Math.min(cH-20, 130));
+
+  // PROFICIÊNCIA
+  doc.addPage();
+  doc.setFontSize(14); doc.setTextColor(79,70,229); doc.setFont(undefined,'bold');
+  doc.text(`Proficiência — ${cfg.label}`, M, M+6);
+  doc.setFont(undefined,'normal');
+  doc.setFontSize(9); doc.setTextColor(71,85,105);
+  doc.text(cfg.formula, M, M+12);
+  const profMean = state.proficiencyData.reduce((s,d)=>s+d.proficiency,0)/state.proficiencyData.length;
+  doc.text(`Média: ${fmt(profMean,1)} · N = ${state.proficiencyData.length}`, M, M+18);
+  doc.setTextColor(0,0,0);
+
+  const pw=(cW-4)/2, ph=100;
+  const ph1=await toImageSafe('profHist', 1400, 800, 'png');
+  if(ph1){ doc.setFontSize(10); doc.text('Distribuição de proficiência', M, M+26); doc.addImage(ph1,'PNG',M,M+29,pw,ph); }
+  const pl1=await toImageSafe('profLevels', 1200, 800, 'png');
+  if(pl1){ doc.setFontSize(10); doc.text('Níveis de proficiência', M+pw+4, M+26); doc.addImage(pl1,'PNG',M+pw+4,M+29,pw,ph); }
+
+  // Tabela de proficiência (paginada)
+  doc.addPage();
+  doc.setFontSize(14); doc.setTextColor(79,70,229); doc.setFont(undefined,'bold');
+  doc.text('Proficiência por estudante', M, M+6);
+  doc.setFont(undefined,'normal');
+  const profBody = [...state.proficiencyData]
+    .sort((a,b)=>b.proficiency-a.proficiency)
+    .map((d,i)=>[
+      i+1, d.estudante, d.escola, d.turma,
+      `${d.rawScore}/${d.maxScore}`,
+      fmt(d.theta,2), fmt(d.proficiency,1), fmt(d.seProficiency,1),
+      `${fmt(d.ci95Low,0)}–${fmt(d.ci95High,0)}`,
+      d.level.t
+    ]);
+  doc.autoTable({
+    head:[['#','Estudante','Escola','Turma','Escore','θ','Prof.','SE','IC 95%','Nível']],
+    body:profBody, startY:M+12,
+    styles:{fontSize:7.5,halign:'center',cellPadding:1.4},
+    headStyles:{fillColor:[79,70,229],fontSize:7.5},
+    margin:{left:M,right:M}, alternateRowStyles:{fillColor:[248,250,252]}
+  });
 
   // HABILIDADES
   doc.addPage();
@@ -1665,35 +1762,39 @@ async function downloadFullPdf(){
     body:abilBody, startY:M+12,
     styles:{fontSize:8,halign:'center',cellPadding:1.5},
     headStyles:{fillColor:[79,70,229],fontSize:8},
-    margin:{left:M,right:M},
-    alternateRowStyles:{fillColor:[248,250,252]}
+    margin:{left:M,right:M}, alternateRowStyles:{fillColor:[248,250,252]}
   });
 
   doc.save(`relatorio_TRI_${state.currentSheet.replace(/\s+/g,'_')}_${state.scope}.pdf`);
 }
 
 /* =====================================================================
-   22. DICIONÁRIO
+   23. DICIONÁRIO
    ===================================================================== */
 const DICT=[
   {t:'a — Discriminação', d:'Inclinação da curva logística; mede o quão bem o item diferencia estudantes com habilidades próximas. <em>Faixa usual:</em> 0.5 a 2.5.'},
   {t:'b — Dificuldade', d:'Ponto em θ onde a probabilidade de acerto é 50%. Negativo = fácil; positivo = difícil. <em>Faixa usual:</em> −3 a +3.'},
   {t:'c — Acerto casual', d:'Probabilidade de acerto por adivinhação (assíntota inferior). <em>Faixa usual:</em> 0 a 0.35 (0.25 em 4 alternativas).'},
-  {t:'θ (teta) — Habilidade', d:'Traço latente estimado por estudante (aqui via EAP). Escala padronizada com média 0 e desvio 1 na população de referência.'},
+  {t:'θ (teta) — Habilidade', d:'Traço latente estimado por estudante (aqui via EAP). Escala padronizada com média 0 e desvio 1.'},
   {t:'SE(θ) — Erro-padrão da habilidade', d:'Incerteza da estimativa de θ (raiz da variância posterior). Menor = mais preciso.'},
-  {t:'CCI — Curva Característica do Item', d:'Probabilidade de acerto em função de θ. Reflete visualmente a, b e c.'},
-  {t:'CII — Curva de Informação do Item', d:'Quantidade de informação que o item entrega em cada θ; máximo próximo de b.'},
+  {t:'CCI — Curva Característica do Item', d:'Probabilidade de acerto em função de θ. Reflete a, b e c.'},
+  {t:'CII — Curva de Informação do Item', d:'Informação que o item entrega em cada θ; máximo próximo de b.'},
   {t:'CIT — Curva de Informação do Teste', d:'Soma das informações dos itens; precisão do teste em cada θ.'},
   {t:'SEM — Erro Padrão de Medida', d:'SEM(θ) = 1/√I(θ). Valores menores indicam maior precisão.'},
-  {t:'α de Cronbach', d:'Consistência interna clássica. Faixas: ≥0.90 excelente · 0.80-0.90 boa · 0.70-0.80 aceitável · 0.60-0.70 questionável · &lt;0.60 revisar.'},
-  {t:'ρ TRI marginal', d:'Confiabilidade TRI: ρ = 1 − média(SE²)/variância(θ). Incorpora a precisão individual de cada estudante.'},
-  {t:'r item-total (corrigida)', d:'Correlação do item com o escore total sem ele mesmo. Valores &lt;0.30 sugerem revisão.'},
+  {t:'α de Cronbach', d:'Consistência interna clássica. ≥0.90 excelente · 0.80-0.90 boa · 0.70-0.80 aceitável · &lt;0.60 revisar.'},
+  {t:'ρ TRI marginal', d:'Confiabilidade TRI: ρ = 1 − média(SE²)/variância(θ). Incorpora precisão individual.'},
+  {t:'r item-total (corrigida)', d:'Correlação do item com o escore total sem ele mesmo. &lt;0.30 sugere revisão.'},
   {t:'α se item removido', d:'α recalculado sem o item. Se sobe, o item está prejudicando a consistência.'},
-  {t:'EAP — Expected A Posteriori', d:'Método bayesiano de estimação: média da distribuição posterior de θ. Robusto para N pequeno.'},
+  {t:'EAP — Expected A Posteriori', d:'Método bayesiano: média da distribuição posterior de θ. Robusto para N pequeno.'},
   {t:'EM — Expectation-Maximization', d:'Algoritmo iterativo alternando E-step (estimar θ) e M-step (estimar a, b, c).'},
-  {t:'MML — Maximum Marginal Likelihood', d:'Método de estimação que integra sobre a distribuição de θ. Base do algoritmo EM.'},
-  {t:'Análise Geral (agregada)', d:'Modo do dashboard em que <strong>nenhuma escola/turma é filtrada</strong> — todos os estudantes da aba (opcionalmente do componente curricular) são analisados juntos. Ideal para visão global.'},
-  {t:'Comparativo por grupo', d:'Desagrega a análise geral por escola/turma, mostrando distribuição de θ (boxplot) e estatísticas descritivas por subgrupo.'}
+  {t:'MML — Maximum Marginal Likelihood', d:'Método que integra sobre a distribuição de θ. Base do EM.'},
+  {t:'Análise Geral (agregada)', d:'Nenhuma escola/turma filtrada — todos os estudantes da aba (opcionalmente do componente) analisados juntos.'},
+  {t:'Comparativo por grupo', d:'Desagrega a análise geral por escola/turma, mostrando boxplots de θ e estatísticas por subgrupo.'},
+  {t:'🎯 Proficiência', d:'<strong>Valor em escala pedagógica</strong> derivado do θ. Combina acertos brutos (via θ) e coeficientes latentes (a, b, c) dos itens. <br>• <strong>4º / 8º ano:</strong> 0–500 · Prof = 250 + 62,5 × θ <br>• <strong>1º ano (EM):</strong> 0–1000 · Prof = 500 + 125 × θ <br>São transformações lineares — preservam a ordenação e as distâncias relativas entre estudantes.'},
+  {t:'Escala 0–500 (4º/8º ano)', d:'Escala pedagógica análoga à do SAEB para Ensino Fundamental. Centro em 250 (θ=0). Níveis: <strong>Crítico</strong> &lt;125 · <strong>Básico</strong> 125-250 · <strong>Proficiente</strong> 250-375 · <strong>Avançado</strong> ≥375.'},
+  {t:'Escala 0–1000 (1º ano EM)', d:'Escala pedagógica análoga ao ENEM. Centro em 500 (θ=0). Níveis: <strong>Crítico</strong> &lt;250 · <strong>Básico</strong> 250-500 · <strong>Proficiente</strong> 500-750 · <strong>Avançado</strong> ≥750.'},
+  {t:'IC 95% de proficiência', d:'Intervalo de confiança de 95%: Proficiência ± 1,96 × SE(prof). Reflete a incerteza da medida — quanto menor o IC, mais precisa é a estimativa do estudante.'},
+  {t:'SE(prof) — Erro-padrão da proficiência', d:'SE(prof) = escala × SE(θ). Para 0–500: 62,5 × SE(θ). Para 0–1000: 125 × SE(θ).'}
 ];
 document.getElementById('dictBtn').addEventListener('click', ()=>{
   document.getElementById('dictBody').innerHTML=DICT.map(t=>
@@ -1703,7 +1804,7 @@ document.getElementById('dictBtn').addEventListener('click', ()=>{
 });
 
 /* =====================================================================
-   23. WIRING
+   24. WIRING
    ===================================================================== */
 document.getElementById('hamburger').addEventListener('click', ()=>{
   document.body.classList.toggle('sidebar-collapsed');
@@ -1711,12 +1812,9 @@ document.getElementById('hamburger').addEventListener('click', ()=>{
 document.getElementById('sheetSelect').addEventListener('change', e=>loadSheet(e.target.value));
 document.getElementById('runBtn').addEventListener('click', ()=>runEstimation(false));
 document.getElementById('generalBtn').addEventListener('click', async ()=>{
-  // Limpa filtros de Escola/Turma e roda em modo geral
   document.getElementById('escolaSelect').value='';
   document.getElementById('turmaSelect').value='';
-  if(!state.rawData.length || !state.itemCols.length){
-    setStatus('Carregue uma planilha primeiro.','error'); return;
-  }
+  if(!state.rawData.length || !state.itemCols.length){ setStatus('Carregue uma planilha primeiro.','error'); return; }
   await runEstimation(true);
 });
 document.getElementById('uploadBtn').addEventListener('click', ()=>document.getElementById('fileInput').click());
@@ -1735,14 +1833,11 @@ document.querySelectorAll('[data-acc]').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     const mode=btn.dataset.acc;
     if(mode==='contrast'){
-      document.body.classList.toggle('hc');
-      btn.classList.toggle('active');
+      document.body.classList.toggle('hc'); btn.classList.toggle('active');
     } else {
       document.body.classList.remove('font-sm','font-md','font-lg','font-xl');
       document.body.classList.add(mode);
-      document.querySelectorAll('[data-acc]').forEach(b=>{
-        if(b.dataset.acc!=='contrast') b.classList.remove('active');
-      });
+      document.querySelectorAll('[data-acc]').forEach(b=>{ if(b.dataset.acc!=='contrast') b.classList.remove('active'); });
       btn.classList.add('active');
     }
   });
