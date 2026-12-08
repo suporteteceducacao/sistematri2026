@@ -20,15 +20,13 @@
     --radius:14px; --radius-sm:10px;
     --shadow-sm:0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.06);
     --shadow-md:0 4px 12px rgba(15,23,42,.06), 0 2px 4px rgba(15,23,42,.04);
-    --shadow-lg:0 10px 30px rgba(15,23,42,.08), 0 4px 8px rgba(15,23,42,.04);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{font-size:15px;scroll-behavior:smooth}
   body{
     font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     background:var(--bg); color:var(--text); line-height:1.55;
-    -webkit-font-smoothing:antialiased; min-height:100vh;
-    transition:font-size .15s;
+    -webkit-font-smoothing:antialiased; min-height:100vh; transition:font-size .15s;
   }
   body.font-sm{font-size:13px}
   body.font-md{font-size:15px}
@@ -41,138 +39,78 @@
   }
   body.hc .sidebar{background:#000;border-right-color:#333}
 
-  /* ================= HAMBURGER ================= */
   .hamburger{
     position:fixed; top:16px; left:16px; z-index:100;
     width:44px; height:44px; border:none; border-radius:12px;
     background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%);
     color:#fff; cursor:pointer; font-size:22px;
     box-shadow:0 6px 18px rgba(79,70,229,.35);
-    display:flex; align-items:center; justify-content:center;
-    transition:all .2s;
+    display:flex; align-items:center; justify-content:center; transition:all .2s;
   }
-  .hamburger:hover{transform:translateY(-1px) scale(1.04);box-shadow:0 10px 24px rgba(79,70,229,.5)}
+  .hamburger:hover{transform:translateY(-1px) scale(1.04)}
   .hamburger:active{transform:scale(.97)}
 
-  /* ================= SIDEBAR ================= */
   .sidebar{
     position:fixed; left:0; top:0; bottom:0; width:310px;
     background:linear-gradient(180deg,#0b1220 0%,#0f1730 100%);
-    color:#cbd5e1; padding:70px 20px 20px;
-    overflow-y:auto; z-index:50;
+    color:#cbd5e1; padding:70px 20px 20px; overflow-y:auto; z-index:50;
     display:flex; flex-direction:column; gap:18px;
-    transition:transform .3s ease;
-    border-right:1px solid #1e293b;
+    transition:transform .3s ease; border-right:1px solid #1e293b;
   }
   body.sidebar-collapsed .sidebar{transform:translateX(-100%)}
   .sidebar::-webkit-scrollbar{width:6px}
   .sidebar::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
 
-  .brand h1{
-    color:#fff;font-size:1.18rem;font-weight:800;letter-spacing:-.4px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .brand .dot{
-    width:9px;height:9px;background:linear-gradient(135deg,#60a5fa,#a78bfa);
-    border-radius:50%;box-shadow:0 0 10px #6366f1;
-    display:inline-block;animation:pulse 2s infinite;
-  }
+  .brand h1{color:#fff;font-size:1.18rem;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}
+  .brand .dot{width:9px;height:9px;background:linear-gradient(135deg,#60a5fa,#a78bfa);border-radius:50%;box-shadow:0 0 10px #6366f1;display:inline-block;animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
   .brand p{font-size:.66rem;color:#64748b;text-transform:uppercase;letter-spacing:1.4px;margin-top:3px;font-weight:600}
 
-  .section-title{
-    font-size:.66rem; color:#64748b; text-transform:uppercase;
-    letter-spacing:1.4px; font-weight:700; margin-bottom:10px;
-  }
+  .section-title{font-size:.66rem; color:#64748b; text-transform:uppercase;letter-spacing:1.4px; font-weight:700; margin-bottom:10px}
   .field{margin-bottom:11px}
   .field label{display:block;font-size:.74rem;color:#94a3b8;margin-bottom:5px;font-weight:500}
-  .field select{
-    width:100%; padding:9px 11px; border-radius:9px;
-    border:1px solid #293a55; background:#131c2e; color:#e2e8f0;
-    font-size:.82rem; font-family:inherit; cursor:pointer; transition:all .15s;
-  }
+  .field select{width:100%; padding:9px 11px; border-radius:9px; border:1px solid #293a55; background:#131c2e; color:#e2e8f0; font-size:.82rem; font-family:inherit; cursor:pointer; transition:all .15s}
   .field select:hover{border-color:#3b4a68;background:#182338}
   .field select:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:transparent}
 
-  .btn{
-    width:100%; padding:11px 14px; border:none; border-radius:10px;
-    font-size:.83rem; font-weight:600; cursor:pointer; font-family:inherit;
-    transition:all .15s; display:flex; align-items:center; justify-content:center; gap:8px;
-  }
+  .btn{width:100%; padding:11px 14px; border:none; border-radius:10px; font-size:.83rem; font-weight:600; cursor:pointer; font-family:inherit; transition:all .15s; display:flex; align-items:center; justify-content:center; gap:8px}
   .btn-primary{background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.3)}
   .btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 18px rgba(79,70,229,.45)}
   .btn-secondary{background:transparent;color:#cbd5e1;border:1px solid #293a55}
   .btn-secondary:hover:not(:disabled){background:#131c2e;border-color:#3b4a68}
+  .btn-accent{background:linear-gradient(135deg,#0ea5e9 0%,#0284c7 100%);color:#fff;box-shadow:0 4px 12px rgba(14,165,233,.3)}
+  .btn-accent:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 18px rgba(14,165,233,.45)}
   .btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
 
-  .info-box{
-    font-size:.72rem;color:#94a3b8;padding:12px;background:#131c2e;
-    border-radius:9px;line-height:1.6;border-left:3px solid #334155;
-  }
+  .info-box{font-size:.72rem;color:#94a3b8;padding:12px;background:#131c2e;border-radius:9px;line-height:1.6;border-left:3px solid #334155}
   .info-box strong{color:#e2e8f0;font-weight:600}
 
-  .accessibility{
-    background:#131c2e;border-radius:9px;padding:12px;border:1px solid #293a55;
-  }
+  .accessibility{background:#131c2e;border-radius:9px;padding:12px;border:1px solid #293a55}
   .accessibility h4{font-size:.66rem;color:#64748b;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;font-weight:700}
   .acc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .acc-grid button{
-    padding:8px 4px;background:#0b1220;color:#cbd5e1;border:1px solid #293a55;
-    border-radius:7px;cursor:pointer;font-size:.78rem;font-weight:600;
-    font-family:inherit;transition:all .15s;
-  }
+  .acc-grid button{padding:8px 4px;background:#0b1220;color:#cbd5e1;border:1px solid #293a55;border-radius:7px;cursor:pointer;font-size:.78rem;font-weight:600;font-family:inherit;transition:all .15s}
   .acc-grid button:hover{background:#182338;color:#fff;border-color:#4f46e5}
   .acc-grid button.active{background:#4f46e5;color:#fff;border-color:#4f46e5}
 
   .spacer{flex:1}
 
-  /* ================= MAIN ================= */
-  .main{
-    margin-left:310px; padding:24px 32px 40px; min-height:100vh;
-    transition:margin-left .3s ease;
-  }
+  .main{margin-left:310px; padding:24px 32px 40px; min-height:100vh; transition:margin-left .3s ease}
   body.sidebar-collapsed .main{margin-left:0}
   body.sidebar-collapsed .page-footer{margin-left:0}
 
-  .topbar{
-    display:flex; justify-content:space-between; align-items:flex-start;
-    gap:16px; flex-wrap:wrap; margin-bottom:20px;
-  }
-  .topbar h1{
-    font-size:1.5rem; color:#0f172a; font-weight:800; letter-spacing:-.5px;
-    display:flex; align-items:center; gap:10px;
-  }
-  .topbar h1 .accent{
-    background:linear-gradient(135deg,#6366f1,#a855f7);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
+  .topbar{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:20px}
+  .topbar h1{font-size:1.5rem; color:#0f172a; font-weight:800; letter-spacing:-.5px; display:flex; align-items:center; gap:10px}
+  .topbar h1 .accent{background:linear-gradient(135deg,#6366f1,#a855f7);-webkit-background-clip:text; background-clip:text; color:transparent}
   .topbar p{font-size:.82rem;color:var(--mute);margin-top:3px}
 
   .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .actions button{
-    padding:9px 15px; background:var(--card); border:1px solid var(--border);
-    border-radius:10px; cursor:pointer; font-size:.8rem; color:#334155;
-    font-weight:600; font-family:inherit; transition:all .15s;
-    display:flex; align-items:center; gap:6px;
-  }
-  .actions button:hover:not(:disabled){
-    background:#f8fafc; border-color:#cbd5e1;
-    transform:translateY(-1px); box-shadow:var(--shadow-sm);
-  }
+  .actions button{padding:9px 15px; background:var(--card); border:1px solid var(--border); border-radius:10px; cursor:pointer; font-size:.8rem; color:#334155; font-weight:600; font-family:inherit; transition:all .15s; display:flex; align-items:center; gap:6px}
+  .actions button:hover:not(:disabled){background:#f8fafc; border-color:#cbd5e1; transform:translateY(-1px); box-shadow:var(--shadow-sm)}
   .actions button:disabled{opacity:.4;cursor:not-allowed}
-  .actions button.primary{
-    background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%);
-    color:#fff; border-color:transparent;
-  }
-  .actions button.primary:hover:not(:disabled){
-    box-shadow:0 6px 18px rgba(79,70,229,.4);
-  }
+  .actions button.primary{background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%); color:#fff; border-color:transparent}
+  .actions button.primary:hover:not(:disabled){box-shadow:0 6px 18px rgba(79,70,229,.4)}
 
-  /* ================= STATUS ================= */
-  #status{
-    padding:13px 18px; border-radius:11px; margin-bottom:20px;
-    display:none; font-size:.85rem; font-weight:500; align-items:center; gap:10px;
-  }
+  #status{padding:13px 18px; border-radius:11px; margin-bottom:20px; display:none; font-size:.85rem; font-weight:500; align-items:center; gap:10px}
   #status::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%}
   #status.success{display:flex;background:var(--success-soft);color:#065f46;border-left:4px solid var(--success)}
   #status.success::before{background:var(--success)}
@@ -181,197 +119,116 @@
   #status.loading{display:flex;background:var(--info-soft);color:#075985;border-left:4px solid var(--info)}
   #status.loading::before{background:var(--info);animation:pulse 1s infinite}
 
-  /* ================= WELCOME ================= */
-  .welcome{
-    background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%);
-    border-radius:var(--radius); padding:70px 40px; text-align:center;
-    border:1px solid var(--border); box-shadow:var(--shadow-md);
+  /* ========= SCOPE BANNER ========= */
+  .scope-banner{
+    display:none; align-items:center; gap:12px;
+    padding:14px 20px; border-radius:12px; margin-bottom:18px;
+    font-size:.88rem; font-weight:600;
+    border:1px solid; box-shadow:var(--shadow-sm);
+    animation:fadeIn .25s ease;
   }
+  .scope-banner.geral{
+    background:linear-gradient(135deg,#eef2ff 0%,#f5f3ff 100%);
+    color:#4338ca; border-color:#c7d2fe;
+  }
+  .scope-banner.filtrado{
+    background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);
+    color:#166534; border-color:#bbf7d0;
+  }
+  .scope-banner .icon{font-size:20px;line-height:1}
+  .scope-banner strong{font-weight:800}
+  .scope-banner .tag{
+    display:inline-block; padding:3px 11px; border-radius:20px;
+    background:rgba(255,255,255,.7); font-size:.72rem; font-weight:700;
+    margin-left:8px; color:inherit;
+  }
+  .scope-banner .meta{
+    margin-left:auto; font-size:.78rem; font-weight:500; opacity:.8;
+    display:flex; gap:14px; align-items:center;
+  }
+  .scope-banner .meta span{display:inline-flex;align-items:center;gap:4px}
+  @media(max-width:700px){
+    .scope-banner{flex-direction:column;align-items:flex-start;gap:6px}
+    .scope-banner .meta{margin-left:0;flex-wrap:wrap}
+  }
+
+  .welcome{background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%); border-radius:var(--radius); padding:70px 40px; text-align:center; border:1px solid var(--border); box-shadow:var(--shadow-md)}
   .welcome .icon{font-size:52px;margin-bottom:14px}
   .welcome h2{color:#0f172a;font-size:1.35rem;margin-bottom:10px;font-weight:800;letter-spacing:-.4px}
-  .welcome p{color:var(--mute);font-size:.92rem;max-width:540px;margin:0 auto;line-height:1.7}
-  .welcome code{
-    background:#eef2ff; color:#4338ca; padding:2px 7px; border-radius:5px;
-    font-family:'SF Mono','Monaco',monospace; font-size:.86em; font-weight:600;
-  }
+  .welcome p{color:var(--mute);font-size:.92rem;max-width:560px;margin:0 auto;line-height:1.7}
+  .welcome code{background:#eef2ff; color:#4338ca; padding:2px 7px; border-radius:5px; font-family:'SF Mono','Monaco',monospace; font-size:.86em; font-weight:600}
 
-  /* ================= KPIs ================= */
-  .kpis{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
-    gap:12px; margin-bottom:22px;
-  }
-  .kpi{
-    background:var(--card); padding:18px 20px; border-radius:var(--radius);
-    border:1px solid var(--border); box-shadow:var(--shadow-sm);
-    transition:all .2s; position:relative; overflow:hidden;
-  }
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px; margin-bottom:22px}
+  .kpi{background:var(--card); padding:18px 20px; border-radius:var(--radius); border:1px solid var(--border); box-shadow:var(--shadow-sm); transition:all .2s; position:relative; overflow:hidden}
   .kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
-  .kpi::before{
-    content:''; position:absolute; top:0; left:0; right:0; height:3px;
-    background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);
-    opacity:0; transition:opacity .2s;
-  }
+  .kpi::before{content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899); opacity:0; transition:opacity .2s}
   .kpi:hover::before{opacity:1}
-  .kpi .label{
-    font-size:.68rem; color:var(--mute); text-transform:uppercase;
-    letter-spacing:.9px; font-weight:700;
-  }
-  .kpi .value{
-    font-size:1.65rem; font-weight:800; color:var(--primary);
-    margin-top:6px; letter-spacing:-.8px; line-height:1.1;
-  }
+  .kpi .label{font-size:.68rem; color:var(--mute); text-transform:uppercase; letter-spacing:.9px; font-weight:700}
+  .kpi .value{font-size:1.65rem; font-weight:800; color:var(--primary); margin-top:6px; letter-spacing:-.8px; line-height:1.1}
   .kpi .hint{font-size:.72rem;color:#94a3b8;margin-top:4px}
 
-  /* ================= TABS ================= */
-  .tabs{
-    display:flex; gap:4px; background:var(--card); border-radius:var(--radius) var(--radius) 0 0;
-    padding:8px 8px 0; border-bottom:2px solid var(--border); overflow-x:auto;
-  }
+  .tabs{display:flex; gap:4px; background:var(--card); border-radius:var(--radius) var(--radius) 0 0; padding:8px 8px 0; border-bottom:2px solid var(--border); overflow-x:auto}
   .tabs::-webkit-scrollbar{height:4px}
   .tabs::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:2px}
-  .tab-btn{
-    padding:11px 18px; background:transparent; border:none;
-    border-radius:9px 9px 0 0; cursor:pointer; font-size:.85rem;
-    color:var(--mute); font-weight:600; white-space:nowrap;
-    transition:all .15s; border-bottom:3px solid transparent; margin-bottom:-2px;
-    font-family:inherit;
-  }
+  .tab-btn{padding:11px 18px; background:transparent; border:none; border-radius:9px 9px 0 0; cursor:pointer; font-size:.85rem; color:var(--mute); font-weight:600; white-space:nowrap; transition:all .15s; border-bottom:3px solid transparent; margin-bottom:-2px; font-family:inherit}
   .tab-btn:hover{background:#f1f5f9;color:#334155}
   .tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);background:var(--primary-soft)}
-  .tab-content{
-    display:none; background:var(--card); padding:26px;
-    border-radius:0 0 var(--radius) var(--radius);
-    border:1px solid var(--border); border-top:none;
-    box-shadow:var(--shadow-sm); min-height:400px;
-  }
+  .tab-content{display:none; background:var(--card); padding:26px; border-radius:0 0 var(--radius) var(--radius); border:1px solid var(--border); border-top:none; box-shadow:var(--shadow-sm); min-height:400px}
   .tab-content.active{display:block;animation:fadeIn .25s ease}
   @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 
-  /* ================= CHARTS ================= */
-  .chart-grid{
-    display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
-    gap:14px; margin-top:18px;
-  }
-  .chart-cell{
-    border:1px solid var(--border); border-radius:var(--radius-sm);
-    padding:12px; background:linear-gradient(180deg,#ffffff 0%,#fafbfd 100%);
-    transition:all .2s;
-  }
+  .chart-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; margin-top:18px}
+  .chart-cell{border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; background:linear-gradient(180deg,#ffffff 0%,#fafbfd 100%); transition:all .2s}
   .chart-cell:hover{box-shadow:var(--shadow-md);border-color:#cbd5e1}
-  .chart-cell h4{
-    font-size:.78rem; color:#0f172a; margin-bottom:2px;
-    font-weight:700; display:flex; justify-content:space-between; align-items:center;
-  }
+  .chart-cell h4{font-size:.78rem; color:#0f172a; margin-bottom:2px; font-weight:700; display:flex; justify-content:space-between; align-items:center}
   .chart-cell .meta{font-size:.68rem;color:#94a3b8;font-weight:400;margin-top:2px;font-family:'SF Mono','Monaco',monospace}
-  .chart-cell .chart-actions{
-    display:flex; gap:4px; margin-top:6px; justify-content:flex-end;
-  }
-  .chart-cell .chart-actions button{
-    padding:4px 8px; border-radius:6px; border:1px solid var(--border);
-    background:#fff; cursor:pointer; font-size:.66rem; font-weight:700;
-    color:var(--mute); font-family:inherit; transition:all .15s;
-  }
+  .chart-cell .chart-actions{display:flex; gap:4px; margin-top:6px; justify-content:flex-end}
+  .chart-cell .chart-actions button{padding:4px 8px; border-radius:6px; border:1px solid var(--border); background:#fff; cursor:pointer; font-size:.66rem; font-weight:700; color:var(--mute); font-family:inherit; transition:all .15s}
   .chart-cell .chart-actions button:hover{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
 
   .chart-row{margin-top:20px}
   .chart-row h3{font-size:.92rem;color:#0f172a;margin-bottom:10px;font-weight:700}
-  .chart-row .chart-wrap{
-    background:linear-gradient(180deg,#ffffff,#fafbfd); border:1px solid var(--border);
-    border-radius:var(--radius-sm); padding:12px;
-  }
+  .chart-row .chart-wrap{background:linear-gradient(180deg,#ffffff,#fafbfd); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px}
   .chart-row .chart-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
-  .chart-row .chart-actions button{
-    padding:6px 12px; border-radius:7px; border:1px solid var(--border);
-    background:#fff; cursor:pointer; font-size:.72rem; font-weight:600;
-    color:#475569; font-family:inherit; transition:all .15s;
-  }
+  .chart-row .chart-actions button{padding:6px 12px; border-radius:7px; border:1px solid var(--border); background:#fff; cursor:pointer; font-size:.72rem; font-weight:600; color:#475569; font-family:inherit; transition:all .15s}
   .chart-row .chart-actions button:hover{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
 
-  /* ================= TABLES ================= */
-  .table-wrap{
-    overflow-x:auto; border-radius:var(--radius-sm); border:1px solid var(--border);
-    margin-top:14px; background:#fff;
-  }
+  .table-wrap{overflow-x:auto; border-radius:var(--radius-sm); border:1px solid var(--border); margin-top:14px; background:#fff}
   table{width:100%;border-collapse:collapse;font-size:.82rem}
-  th{
-    background:#f8fafc; padding:12px 14px; text-align:center;
-    font-weight:700; color:#475569; border-bottom:2px solid var(--border);
-    position:sticky; top:0; font-size:.74rem; text-transform:uppercase;
-    letter-spacing:.5px;
-  }
+  th{background:#f8fafc; padding:12px 14px; text-align:center; font-weight:700; color:#475569; border-bottom:2px solid var(--border); position:sticky; top:0; font-size:.74rem; text-transform:uppercase; letter-spacing:.5px}
   th small{display:block;font-size:.66rem;color:#94a3b8;text-transform:none;letter-spacing:0;font-weight:500;margin-top:2px}
-  td{
-    padding:11px 14px; border-bottom:1px solid var(--border-soft);
-    text-align:center; font-variant-numeric:tabular-nums;
-  }
+  td{padding:11px 14px; border-bottom:1px solid var(--border-soft); text-align:center; font-variant-numeric:tabular-nums}
   td:first-child{text-align:left;font-weight:700;color:#0f172a}
   tr:hover td{background:#f8fafc}
   tr:last-child td{border-bottom:none}
 
-  .badge{
-    display:inline-block; padding:3px 9px; border-radius:20px;
-    font-size:.72rem; font-weight:700; white-space:nowrap;
-  }
+  .badge{display:inline-block; padding:3px 9px; border-radius:20px; font-size:.72rem; font-weight:700; white-space:nowrap}
   .badge.good{background:var(--success-soft);color:#065f46}
   .badge.mid{background:var(--warn-soft);color:#92400e}
   .badge.low{background:var(--error-soft);color:#991b1b}
   .badge.info{background:var(--info-soft);color:#075985}
 
-  .section-h{
-    font-size:.92rem; font-weight:800; color:#0f172a;
-    margin:22px 0 10px; padding-bottom:8px;
-    border-bottom:2px solid var(--border-soft);
-    display:flex; align-items:center; gap:8px;
-  }
+  .section-h{font-size:.92rem; font-weight:800; color:#0f172a; margin:22px 0 10px; padding-bottom:8px; border-bottom:2px solid var(--border-soft); display:flex; align-items:center; gap:8px}
   .section-h:first-child{margin-top:0}
 
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   @media(max-width:900px){.grid-2{grid-template-columns:1fr}}
 
-  /* ================= FOOTER ================= */
-  .page-footer{
-    margin-left:310px;
-    padding:24px 32px;
-    text-align:center;
-    font-size:.76rem;
-    color:#94a3b8;
-    border-top:1px solid var(--border);
-    background:var(--card);
-    transition:margin-left .3s ease;
-  }
+  .page-footer{margin-left:310px; padding:24px 32px; text-align:center; font-size:.76rem; color:#94a3b8; border-top:1px solid var(--border); background:var(--card); transition:margin-left .3s ease}
   .page-footer strong{color:var(--primary);font-weight:700}
 
-  /* ================= DIALOG / MODAL ================= */
-  dialog{
-    border:none; border-radius:var(--radius); padding:0;
-    max-width:760px; width:90vw; max-height:85vh;
-    box-shadow:0 20px 60px rgba(15,23,42,.3);
-    font-family:inherit;
-  }
+  dialog{border:none; border-radius:var(--radius); padding:0; max-width:760px; width:90vw; max-height:85vh; box-shadow:0 20px 60px rgba(15,23,42,.3); font-family:inherit}
   dialog::backdrop{background:rgba(15,23,42,.5);backdrop-filter:blur(4px)}
-  .modal-header{
-    display:flex; justify-content:space-between; align-items:center;
-    padding:20px 24px; border-bottom:1px solid var(--border);
-    position:sticky; top:0; background:#fff; z-index:1;
-  }
+  .modal-header{display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid var(--border); position:sticky; top:0; background:#fff; z-index:1}
   .modal-header h2{font-size:1.1rem;font-weight:800;color:#0f172a}
-  .modal-close{
-    width:36px;height:36px;border:none;border-radius:9px;background:#f1f5f9;
-    cursor:pointer;font-size:22px;color:#64748b;font-family:inherit;
-    display:flex;align-items:center;justify-content:center;transition:all .15s;
-  }
+  .modal-close{width:36px;height:36px;border:none;border-radius:9px;background:#f1f5f9;cursor:pointer;font-size:22px;color:#64748b;font-family:inherit;display:flex;align-items:center;justify-content:center;transition:all .15s}
   .modal-close:hover{background:#fee2e2;color:#dc2626}
   .modal-body{padding:24px;overflow-y:auto;max-height:calc(85vh - 70px)}
-  .dict-term{
-    padding:16px 0; border-bottom:1px solid var(--border-soft);
-  }
+  .dict-term{padding:16px 0; border-bottom:1px solid var(--border-soft)}
   .dict-term:last-child{border-bottom:none}
   .dict-term h4{font-size:.92rem;color:var(--primary);margin-bottom:6px;font-weight:800}
   .dict-term p{font-size:.84rem;color:#475569;line-height:1.65}
-  .dict-term ul{margin:6px 0 0 20px;font-size:.82rem;color:#475569}
-  .dict-term li{margin:3px 0}
 
-  /* ================= MISC ================= */
   .data-preview{font-size:.78rem;max-height:300px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius-sm)}
   .data-preview th{font-size:.68rem}
   .data-preview td{font-size:.76rem;padding:8px 10px}
@@ -394,7 +251,6 @@
 
 <button class="hamburger" id="hamburger" aria-label="Alternar menu lateral" title="Menu">☰</button>
 
-<!-- ============ SIDEBAR ============ -->
 <aside class="sidebar" id="sidebar">
   <div class="brand">
     <h1><span class="dot"></span>TRI Analytics</h1>
@@ -408,16 +264,16 @@
       <select id="sheetSelect"><option>Carregando…</option></select>
     </div>
     <div class="field">
-      <label for="escolaSelect">Escola</label>
+      <label for="discSelect">Componente curricular</label>
+      <select id="discSelect"><option value="">Todas</option></select>
+    </div>
+    <div class="field">
+      <label for="escolaSelect">Escola <small style="color:#475569">(opcional)</small></label>
       <select id="escolaSelect"><option value="">Todas</option></select>
     </div>
     <div class="field">
-      <label for="turmaSelect">Turma</label>
+      <label for="turmaSelect">Turma <small style="color:#475569">(opcional)</small></label>
       <select id="turmaSelect"><option value="">Todas</option></select>
-    </div>
-    <div class="field">
-      <label for="discSelect">Disciplina</label>
-      <select id="discSelect"><option value="">Todas</option></select>
     </div>
   </div>
 
@@ -434,6 +290,7 @@
   </div>
 
   <button id="runBtn" class="btn btn-primary" disabled>▶ Estimar TRI</button>
+  <button id="generalBtn" class="btn btn-accent" disabled title="Limpa Escola/Turma e roda análise agregada">🌐 Análise Geral (agregada)</button>
   <button id="uploadBtn" class="btn btn-secondary">📁 Carregar outro arquivo</button>
   <input type="file" id="fileInput" hidden accept=".xlsx,.xls,.csv">
 
@@ -452,7 +309,6 @@
   </div>
 </aside>
 
-<!-- ============ MAIN ============ -->
 <main class="main" id="main">
   <div class="topbar">
     <div>
@@ -469,10 +325,12 @@
 
   <div id="status"></div>
 
+  <div id="scopeBanner" class="scope-banner"></div>
+
   <div id="welcome" class="welcome">
     <div class="icon">📊</div>
     <h2>Bem-vindo ao TRI Analytics</h2>
-    <p>O arquivo <code>matriz_resposta_binaria.xlsx</code> é carregado automaticamente da mesma pasta. Selecione uma etapa no painel lateral e clique em <strong>Estimar TRI</strong> para visualizar curvas, parâmetros e habilidades.</p>
+    <p>O arquivo <code>matriz_resposta_binaria.xlsx</code> é carregado automaticamente da mesma pasta. Selecione a etapa e o componente curricular — ou use <strong>“Análise Geral”</strong> para agregar todos os estudantes da aba. Depois clique em <strong>Estimar TRI</strong>.</p>
   </div>
 
   <div id="resultsArea" style="display:none">
@@ -480,6 +338,7 @@
 
     <nav class="tabs" id="tabsNav" role="tablist">
       <button class="tab-btn active" data-tab="resumo">📊 Resumo</button>
+      <button class="tab-btn" data-tab="comparativo">🌐 Comparativo</button>
       <button class="tab-btn" data-tab="params">📋 Parâmetros</button>
       <button class="tab-btn" data-tab="confiab">🔍 Confiabilidade</button>
       <button class="tab-btn" data-tab="cci">📈 CCI</button>
@@ -490,6 +349,7 @@
     </nav>
 
     <div class="tab-content active" id="tab-resumo"></div>
+    <div class="tab-content" id="tab-comparativo"></div>
     <div class="tab-content" id="tab-params"></div>
     <div class="tab-content" id="tab-confiab"></div>
     <div class="tab-content" id="tab-cci"></div>
@@ -504,7 +364,6 @@
   © 2025 <strong>TRI Analytics</strong> · Teoria de Resposta ao Item · Todos os direitos reservados.
 </footer>
 
-<!-- ============ DICIONÁRIO MODAL ============ -->
 <dialog id="dictModal">
   <div class="modal-header">
     <h2>📖 Dicionário de Termos</h2>
@@ -540,15 +399,11 @@ function getQuadrature(n=61){
   return { nodes, weights:w };
 }
 
-/* =====================================================================
-   2. OTIMIZADOR POR ITEM
-   ===================================================================== */
 function optimizeItem(W,R,nodes,init,model,maxIter=280){
   let a=init[0], b=init[1], c=init[2];
   const bnd={a:[.15,4], b:[-4,4], c:[.01,.35]};
   const m=[0,0,0], v=[0,0,0];
   const lr=.02, b1=.9, b2=.999, eps=1e-8, K=nodes.length;
-
   for(let t=1;t<=maxIter;t++){
     let gA=0,gB=0,gC=0;
     for(let k=0;k<K;k++){
@@ -570,7 +425,6 @@ function optimizeItem(W,R,nodes,init,model,maxIter=280){
       gB+=-(b-PRIOR.b.mu)/(PRIOR.b.sd**2);
       gC=0;
     } else { gA=0; gB+=-(b-PRIOR.b.mu)/(PRIOR.b.sd**2); gC=0; }
-
     const grad=[gA,gB,gC], p=[a,b,c];
     for(let d=0;d<3;d++){
       if(d===0 && model==='1pl') continue;
@@ -589,14 +443,10 @@ function optimizeItem(W,R,nodes,init,model,maxIter=280){
   return [a,b,c];
 }
 
-/* =====================================================================
-   3. ESTIMAÇÃO TRI
-   ===================================================================== */
 function estimateTRI(X, model){
   const N=X.length, J=X[0].length;
   const { nodes, weights } = getQuadrature(61);
   const K=nodes.length;
-
   let a=new Float64Array(J), b=new Float64Array(J), c=new Float64Array(J);
   for(let j=0;j<J;j++){
     a[j]=1; c[j]= model==='3pl'?.2:0;
@@ -605,9 +455,7 @@ function estimateTRI(X, model){
     const p=tot>0?Math.max(.03,Math.min(.97,cor/tot)):.5;
     b[j]=-Math.log(p/(1-p));
   }
-
   let prevLL=-Infinity, logLik=-Infinity, postFinal=null;
-
   for(let it=0; it<55; it++){
     const post=new Array(N); let totalLL=0;
     for(let i=0;i<N;i++){
@@ -630,7 +478,6 @@ function estimateTRI(X, model){
     logLik=totalLL;
     if(it>0 && Math.abs(logLik-prevLL)<1e-3){ postFinal=post; break; }
     prevLL=logLik;
-
     for(let j=0;j<J;j++){
       const W=new Float64Array(K), R=new Float64Array(K);
       for(let i=0;i<N;i++){
@@ -643,7 +490,6 @@ function estimateTRI(X, model){
     }
     postFinal=post;
   }
-
   const thetaHat=new Float64Array(N), thetaVar=new Float64Array(N);
   for(let i=0;i<N;i++){
     let m=0, m2=0;
@@ -651,7 +497,6 @@ function estimateTRI(X, model){
     for(let k=0;k<K;k++) m2+=(nodes[k]-m)**2*postFinal[i][k];
     thetaHat[i]=m; thetaVar[i]=m2;
   }
-
   return {
     a:Array.from(a), b:Array.from(b), c:Array.from(c),
     thetaHat:Array.from(thetaHat), thetaVar:Array.from(thetaVar),
@@ -660,7 +505,7 @@ function estimateTRI(X, model){
 }
 
 /* =====================================================================
-   4. ÍNDICES: Alpha de Cronbach, TRI Marginal, item-total
+   2. ÍNDICES DE CONFIABILIDADE
    ===================================================================== */
 function cronbachAlpha(X){
   const N=X.length, J=X[0].length;
@@ -672,14 +517,12 @@ function cronbachAlpha(X){
   for(let j=0;j<J;j++){
     let sum=0, n=0;
     for(let i=0;i<N;i++) if(X[i][j]!=null){sum+=X[i][j]; n++;}
-    const m=sum/n;
-    let v=0;
+    const m=sum/n; let v=0;
     for(let i=0;i<N;i++) if(X[i][j]!=null) v+=(X[i][j]-m)**2;
     sumVarI += n>1? v/(n-1) : 0;
   }
   return varT>0 ? (J/(J-1))*(1-sumVarI/varT) : 0;
 }
-
 function triMarginalReliability(thetaHat, thetaVar){
   const n=thetaHat.length;
   const mean=thetaHat.reduce((a,b)=>a+b,0)/n;
@@ -687,7 +530,6 @@ function triMarginalReliability(thetaHat, thetaVar){
   const meanVar=thetaVar.reduce((a,b)=>a+b,0)/n;
   return varTheta>0 ? 1-meanVar/varTheta : 0;
 }
-
 function itemTotalCorrelations(X){
   const N=X.length, J=X[0].length;
   const totals=X.map(row=>row.reduce((a,v)=>a+(v||0),0));
@@ -697,8 +539,7 @@ function itemTotalCorrelations(X){
   for(let j=0;j<J;j++){
     let s=0,n=0;
     for(let i=0;i<N;i++) if(X[i][j]!=null){s+=X[i][j];n++;}
-    const meanI=s/n;
-    let cov=0, varI=0;
+    const meanI=s/n; let cov=0, varI=0;
     for(let i=0;i<N;i++) if(X[i][j]!=null){
       cov+=(X[i][j]-meanI)*(totals[i]-X[i][j]-(meanT-meanI));
       varI+=(X[i][j]-meanI)**2;
@@ -708,7 +549,6 @@ function itemTotalCorrelations(X){
   }
   return out;
 }
-
 function alphaIfDeleted(X){
   const N=X.length, J=X[0].length;
   const out=[];
@@ -721,7 +561,7 @@ function alphaIfDeleted(X){
 }
 
 /* =====================================================================
-   5. CLASSIFICAÇÕES (literatura)
+   3. CLASSIFICAÇÕES
    ===================================================================== */
 function classifyA(a){
   if(a<0.35) return {t:'Muito baixa', c:'low'};
@@ -745,16 +585,17 @@ function classifyC(c){
 }
 
 /* =====================================================================
-   6. ESTADO
+   4. ESTADO
    ===================================================================== */
 const state = {
   workbook:null, sheetNames:[], currentSheet:null,
   rawData:[], itemCols:[], estimate:null, itemNames:[],
-  indices:null, renderedTabs:new Set()
+  filteredStudents:[], indices:null, renderedTabs:new Set(),
+  scope:null, scopeDetails:null, groups:null
 };
 
 /* =====================================================================
-   7. HELPERS
+   5. HELPERS
    ===================================================================== */
 function setStatus(msg, cls=''){
   const el=document.getElementById('status'); el.className=cls; el.textContent=msg;
@@ -772,7 +613,7 @@ function fmt(x, d=3){ return (x==null||isNaN(x))?'—':Number(x).toFixed(d); }
 function badge(txt, cls){ return `<span class="badge ${cls}">${txt}</span>`; }
 
 /* =====================================================================
-   8. CARREGAMENTO VIA FETCH
+   6. CARREGAMENTO
    ===================================================================== */
 async function tryFetchDefault(){
   document.getElementById('sidebarInfo').innerHTML='🔄 Carregando <strong>matriz_resposta_binaria.xlsx</strong>…';
@@ -788,7 +629,6 @@ async function tryFetchDefault(){
     setStatus('Arquivo padrão não encontrado.','error');
   }
 }
-
 function setWorkbook(wb){
   state.workbook=wb; state.sheetNames=wb.SheetNames;
   const sel=document.getElementById('sheetSelect'); sel.innerHTML='';
@@ -799,43 +639,40 @@ function setWorkbook(wb){
   document.getElementById('sidebarInfo').innerHTML=
     `<strong>✅ Planilha carregada</strong><br>${wb.SheetNames.length} aba(s) encontrada(s)`;
 }
-
 function loadSheet(name){
   const sh=state.workbook.Sheets[name];
   if(!sh){ setStatus('Aba inválida.','error'); return; }
   const data=XLSX.utils.sheet_to_json(sh,{defval:null});
   if(!data.length){ setStatus(`A aba "${name}" está vazia.`,'error'); return; }
-
   state.currentSheet=name; state.rawData=data;
   const headers=Object.keys(data[0]);
   state.itemCols=headers.filter(h=>/^Q\d+$/i.test(String(h).trim()))
     .sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1)));
-
   fillSelect('escolaSelect', data.map(r=>r.Escola));
   fillSelect('turmaSelect',  data.map(r=>r.Turma));
   fillSelect('discSelect',   data.map(r=>r.Disciplina));
-
   resetResults(); clearStatus();
   document.getElementById('pageSubtitle').textContent=
     `Aba: ${name} · ${data.length} registros · ${state.itemCols.length} itens (${state.itemCols[0]||'—'} a ${state.itemCols.slice(-1)[0]||'—'})`;
-
   document.getElementById('sidebarInfo').innerHTML=
     `<strong>Aba:</strong> ${name}<br>
      <strong>Registros:</strong> ${data.length}<br>
      <strong>Itens:</strong> ${state.itemCols.length}`;
-
-  document.getElementById('runBtn').disabled=state.itemCols.length===0;
+  const hasItems=state.itemCols.length>0;
+  document.getElementById('runBtn').disabled=!hasItems;
+  document.getElementById('generalBtn').disabled=!hasItems;
   document.getElementById('welcome').style.display='block';
   document.getElementById('resultsArea').style.display='none';
+  document.getElementById('scopeBanner').style.display='none';
 }
-
 function resetResults(){
-  state.estimate=null; state.renderedTabs=new Set();
+  state.estimate=null; state.renderedTabs=new Set(); state.groups=null; state.scope=null;
   document.getElementById('kpis').innerHTML='';
+  document.getElementById('scopeBanner').style.display='none';
   document.getElementById('dlPdfBtn').disabled=true;
   document.getElementById('dlCsvBtn').disabled=true;
   document.getElementById('dlZipBtn').disabled=true;
-  ['resumo','params','confiab','cci','cii','cit','abilities','paramz'].forEach(t=>{
+  ['resumo','comparativo','params','confiab','cci','cii','cit','abilities','paramz'].forEach(t=>{
     document.getElementById('tab-'+t).innerHTML='';
   });
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab==='resumo'));
@@ -843,22 +680,20 @@ function resetResults(){
 }
 
 /* =====================================================================
-   9. ESTIMAÇÃO
+   7. ESTIMAÇÃO + DETECÇÃO DE ESCOPO
    ===================================================================== */
-async function runEstimation(){
+async function runEstimation(forceGeneral=false){
   if(!state.rawData.length){ setStatus('Carregue uma planilha primeiro.','error'); return; }
-
-  const escola=document.getElementById('escolaSelect').value;
-  const turma=document.getElementById('turmaSelect').value;
-  const disc=document.getElementById('discSelect').value;
-  const model=document.getElementById('modelSelect').value;
+  const escola = forceGeneral ? '' : document.getElementById('escolaSelect').value;
+  const turma  = forceGeneral ? '' : document.getElementById('turmaSelect').value;
+  const disc   = document.getElementById('discSelect').value;
+  const model  = document.getElementById('modelSelect').value;
 
   const filtered=state.rawData.filter(r=>
     (!escola||r.Escola===escola) &&
     (!turma ||r.Turma===turma)   &&
     (!disc  ||r.Disciplina===disc)
   );
-
   if(filtered.length<10){ setStatus('Amostra insuficiente (mínimo 10 estudantes).','error'); return; }
 
   const fullX=filtered.map(r=>state.itemCols.map(col=>{
@@ -866,7 +701,6 @@ async function runEstimation(){
     if(v==null||v==='') return null;
     return Number(v)?1:0;
   }));
-
   const validIdx=[];
   for(let j=0;j<state.itemCols.length;j++){
     let cor=0,tot=0;
@@ -874,17 +708,16 @@ async function runEstimation(){
     if(cor>0 && cor<tot) validIdx.push(j);
   }
   if(validIdx.length<2){ setStatus('Itens com variabilidade insuficiente.','error'); return; }
-
   const X=fullX.map(row=>validIdx.map(j=>row[j]));
   const names=validIdx.map(j=>state.itemCols[j]);
 
   setStatus(`⏳ Estimando ${model.toUpperCase()} com ${filtered.length} estudantes e ${X[0].length} itens…`,'loading');
   document.getElementById('runBtn').disabled=true;
+  document.getElementById('generalBtn').disabled=true;
   await new Promise(r=>setTimeout(r,30));
 
   try{
     const est=estimateTRI(X,model);
-    // Índices
     const alpha=cronbachAlpha(X);
     const triRel=triMarginalReliability(est.thetaHat, est.thetaVar);
     const rit=itemTotalCorrelations(X);
@@ -895,6 +728,23 @@ async function runEstimation(){
     state.filteredStudents=filtered;
     state.indices={alpha,triRel,rit,alphaDel};
 
+    // --- Escopo
+    if(!escola && !turma){
+      state.scope='geral';
+      state.scopeDetails = `Aba ${state.currentSheet}${disc?' · '+disc:''} · todos os estudantes`;
+    } else {
+      state.scope='filtrado';
+      const parts=[];
+      if(escola) parts.push(`Escola: ${escola}`);
+      if(turma)  parts.push(`Turma: ${turma}`);
+      if(disc)   parts.push(`Disc.: ${disc}`);
+      state.scopeDetails = parts.join(' · ');
+    }
+
+    // --- Breakdown por grupo (para tab Comparativo)
+    state.groups = buildGroups(filtered, est);
+
+    // --- Render
     state.renderedTabs=new Set();
     document.getElementById('welcome').style.display='none';
     document.getElementById('resultsArea').style.display='block';
@@ -902,26 +752,80 @@ async function runEstimation(){
     document.getElementById('dlCsvBtn').disabled=false;
     document.getElementById('dlZipBtn').disabled=false;
 
+    renderScopeBanner();
     renderKpis(est);
     switchTab('resumo');
-    setStatus(`✅ Estimação concluída · ${est.N} estudantes · ${est.J} itens · modelo ${est.model.toUpperCase()}`,'success');
+    setStatus(`✅ Estimação concluída · ${est.N} estudantes · ${est.J} itens · modelo ${est.model.toUpperCase()} · ${state.scope==='geral'?'ANÁLISE GERAL':'ANÁLISE FILTRADA'}`,'success');
   }catch(err){
     console.error(err);
     setStatus('Erro: '+err.message,'error');
   }finally{
     document.getElementById('runBtn').disabled=false;
+    document.getElementById('generalBtn').disabled=false;
+  }
+}
+
+function buildGroups(filtered, est){
+  const rawScores = filtered.map(r=>{
+    let s=0;
+    for(const col of state.itemNames){
+      const v=r[col]; if(v!=null && Number(v)===1) s++;
+    }
+    return s;
+  });
+  const byEscola={}, byTurma={};
+  filtered.forEach((r,i)=>{
+    const esc=r.Escola||'—';
+    const tur=r.Turma||'—';
+    if(!byEscola[esc]) byEscola[esc]={theta:[],raw:[],n:0};
+    if(!byTurma[tur])  byTurma[tur] ={theta:[],raw:[],n:0};
+    byEscola[esc].theta.push(est.thetaHat[i]); byEscola[esc].raw.push(rawScores[i]); byEscola[esc].n++;
+    byTurma[tur].theta.push(est.thetaHat[i]);  byTurma[tur].raw.push(rawScores[i]);  byTurma[tur].n++;
+  });
+  return {byEscola, byTurma, rawScores};
+}
+
+function renderScopeBanner(){
+  const e=state.estimate;
+  const banner=document.getElementById('scopeBanner');
+  banner.style.display='flex';
+  if(state.scope==='geral'){
+    banner.className='scope-banner geral';
+    banner.innerHTML=`
+      <span class="icon">🌐</span>
+      <div>
+        <strong>Análise GERAL (agregada)</strong>
+        <span class="tag">${state.scopeDetails}</span>
+      </div>
+      <div class="meta">
+        <span>👥 ${e.N} estudantes</span>
+        <span>📋 ${e.J} itens</span>
+        <span>📐 ${e.model.toUpperCase()}</span>
+      </div>`;
+  } else {
+    banner.className='scope-banner filtrado';
+    banner.innerHTML=`
+      <span class="icon">📍</span>
+      <div>
+        <strong>Análise filtrada</strong>
+        <span class="tag">${state.scopeDetails}</span>
+      </div>
+      <div class="meta">
+        <span>👥 ${e.N} estudantes</span>
+        <span>📋 ${e.J} itens</span>
+        <span>📐 ${e.model.toUpperCase()}</span>
+      </div>`;
   }
 }
 
 /* =====================================================================
-   10. KPIs
+   8. KPIs
    ===================================================================== */
 function renderKpis(e){
   const idx=state.indices;
   const m=e.thetaHat.reduce((s,v)=>s+v,0)/e.N;
   const sd=Math.sqrt(e.thetaHat.reduce((s,v)=>s+(v-m)**2,0)/e.N);
   const sem=Math.sqrt(e.thetaVar.reduce((s,v)=>s+v,0)/e.N);
-
   const kpis=[
     ['Estudantes', e.N, ''],
     ['Itens', e.J, ''],
@@ -938,7 +842,7 @@ function renderKpis(e){
 }
 
 /* =====================================================================
-   11. TABS
+   9. TABS
    ===================================================================== */
 function switchTab(name){
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
@@ -949,19 +853,20 @@ function switchTab(name){
 }
 function renderTab(name){
   switch(name){
-    case 'resumo':    return renderResumo();
-    case 'params':    return renderParams();
-    case 'confiab':   return renderConfiabilidade();
-    case 'cci':       return renderCCI();
-    case 'cii':       return renderCII();
-    case 'cit':       return renderCIT();
-    case 'abilities': return renderAbilities();
-    case 'paramz':    return renderParamz();
+    case 'resumo':      return renderResumo();
+    case 'comparativo': return renderComparativo();
+    case 'params':      return renderParams();
+    case 'confiab':     return renderConfiabilidade();
+    case 'cci':         return renderCCI();
+    case 'cii':         return renderCII();
+    case 'cit':         return renderCIT();
+    case 'abilities':   return renderAbilities();
+    case 'paramz':      return renderParamz();
   }
 }
 
 /* =====================================================================
-   12. LAYOUT PLOTLY
+   10. LAYOUT PLOTLY
    ===================================================================== */
 const layoutBase=(title, xt='θ', yt='P(θ)')=>({
   title:{text:title,font:{size:13,color:'#0f172a',family:'Inter'}},
@@ -973,7 +878,7 @@ const layoutBase=(title, xt='θ', yt='P(θ)')=>({
 });
 
 /* =====================================================================
-   13. RESUMO
+   11. RESUMO
    ===================================================================== */
 function renderResumo(){
   const e=state.estimate, idx=state.indices;
@@ -989,19 +894,24 @@ function renderResumo(){
   const xs=Object.keys(rawDist).map(Number).sort((a,b)=>a-b);
   const ys=xs.map(x=>rawDist[x]);
 
+  const nEscolas = Object.keys(state.groups.byEscola).length;
+  const nTurmas  = Object.keys(state.groups.byTurma).length;
+
   document.getElementById('tab-resumo').innerHTML=`
     <div class="section-h">📌 Visão geral da análise</div>
     <div class="table-wrap">
       <table>
         <tr><th>Indicador</th><th>Valor</th><th>Indicador</th><th>Valor</th></tr>
-        <tr><td>Aba utilizada</td><td>${state.currentSheet}</td>
+        <tr><td>Escopo</td><td>${state.scope==='geral'?'🌐 Geral (agregada)':'📍 Filtrado'}</td>
             <td>Log-verossimilhança</td><td>${fmt(e.logLik,2)}</td></tr>
-        <tr><td>Modelo TRI</td><td>${e.model.toUpperCase()}</td>
+        <tr><td>Aba utilizada</td><td>${state.currentSheet}</td>
             <td>Confiabilidade TRI (ρ)</td><td>${fmt(idx.triRel,3)}</td></tr>
-        <tr><td>Estudantes</td><td>${e.N}</td>
+        <tr><td>Modelo TRI</td><td>${e.model.toUpperCase()}</td>
             <td>Alpha de Cronbach</td><td>${fmt(idx.alpha,3)}</td></tr>
-        <tr><td>Itens válidos</td><td>${e.J}</td>
+        <tr><td>Estudantes</td><td>${e.N}</td>
             <td>SEM marginal</td><td>${fmt(Math.sqrt(e.thetaVar.reduce((a,b)=>a+b,0)/e.N),3)}</td></tr>
+        <tr><td>Itens válidos</td><td>${e.J}</td>
+            <td>Escolas / Turmas</td><td>${nEscolas} / ${nTurmas}</td></tr>
       </table>
     </div>
 
@@ -1011,7 +921,7 @@ function renderResumo(){
     <div class="section-h">👀 Prévia dos dados utilizados</div>
     <div class="table-wrap data-preview">
       <table>
-        <thead><tr><th>Estudante</th><th>Turma</th><th>Disc.</th>
+        <thead><tr><th>Estudante</th><th>Escola</th><th>Turma</th><th>Disc.</th>
           ${state.itemNames.map(n=>`<th>${n}</th>`).join('')}
           <th>Escore</th></tr></thead>
         <tbody>
@@ -1022,7 +932,7 @@ function renderResumo(){
               const style=(v==null||v==='')?'style="color:#cbd5e1"':'';
               return `<td ${style}>${v==null||v===''?'—':v}</td>`;
             }).join('');
-            return `<tr><td>${r.Estudante||'—'}</td><td>${r.Turma||'—'}</td><td>${r.Disciplina||'—'}</td>${cells}<td><strong>${sc}</strong></td></tr>`;
+            return `<tr><td>${r.Estudante||'—'}</td><td>${r.Escola||'—'}</td><td>${r.Turma||'—'}</td><td>${r.Disciplina||'—'}</td>${cells}<td><strong>${sc}</strong></td></tr>`;
           }).join('')}
         </tbody>
       </table>
@@ -1039,7 +949,131 @@ function renderResumo(){
 }
 
 /* =====================================================================
-   14. PARÂMETROS (apenas a, b, c + classificação)
+   12. COMPARATIVO (por Escola / Turma)
+   ===================================================================== */
+function renderComparativo(){
+  const g=state.groups;
+  if(!g){ document.getElementById('tab-comparativo').innerHTML='<p>Execute uma estimação primeiro.</p>'; return; }
+  const escNames=Object.keys(g.byEscola).sort();
+  const turNames=Object.keys(g.byTurma).sort();
+  const singleGroup = escNames.length===1 && turNames.length===1;
+
+  // Tabelas
+  const buildRows=(obj,names)=>{
+    let rows='';
+    names.forEach(name=>{
+      const gr=obj[name];
+      const meanT=gr.theta.reduce((a,b)=>a+b,0)/gr.n;
+      const sdT=Math.sqrt(gr.theta.reduce((a,b)=>a+(b-meanT)**2,0)/gr.n);
+      const minT=Math.min(...gr.theta);
+      const maxT=Math.max(...gr.theta);
+      const meanR=gr.raw.reduce((a,b)=>a+b,0)/gr.n;
+      const cls = meanT>=0.5?'good':meanT>=0?'info':meanT>=-0.5?'mid':'low';
+      rows+=`<tr>
+        <td>${name}</td>
+        <td>${gr.n}</td>
+        <td>${fmt(meanT,2)} ${badge(meanT>=0?'Positiva':'Negativa', cls)}</td>
+        <td>${fmt(sdT,2)}</td>
+        <td>${fmt(minT,2)}</td>
+        <td>${fmt(maxT,2)}</td>
+        <td>${fmt(meanR,1)}</td>
+      </tr>`;
+    });
+    return rows;
+  };
+
+  const boxEscola = escNames.map(name=>({
+    type:'box', name, y:g.byEscola[name].theta,
+    boxpoints:'all', jitter:0.3, pointpos:-1.8,
+    marker:{size:4, opacity:0.5, color:'#6366f1'},
+    line:{width:1.8, color:'#4f46e5'},
+    fillcolor:'rgba(99,102,241,.18)'
+  }));
+  const boxTurma = turNames.map(name=>({
+    type:'box', name, y:g.byTurma[name].theta,
+    boxpoints:'all', jitter:0.3, pointpos:-1.8,
+    marker:{size:4, opacity:0.5, color:'#10b981'},
+    line:{width:1.8, color:'#059669'},
+    fillcolor:'rgba(16,185,129,.18)'
+  }));
+
+  document.getElementById('tab-comparativo').innerHTML=`
+    <div class="section-h">🌐 Comparativo entre grupos</div>
+    ${state.scope==='geral'
+      ? `<p style="font-size:.84rem;color:#64748b;margin-bottom:16px">
+          <strong>Esta é a análise GERAL</strong> — todos os estudantes da etapa são incluídos na estimação.
+          Abaixo, o desempenho é desagregado por escola e turma para leitura comparativa.</p>`
+      : `<p style="font-size:.84rem;color:#64748b;margin-bottom:16px">
+          Análise filtrada. O comparativo mostra a distribuição interna de θ nos grupos presentes na amostra.</p>`
+    }
+    ${singleGroup?`<div class="info-box" style="background:var(--info-soft);color:#075985;border-left-color:var(--info);font-size:.82rem;margin-bottom:16px">
+      ℹ️ A amostra contém apenas <strong>1 escola e 1 turma</strong>. Nada a comparar — use "Análise Geral" para agregar mais grupos.
+    </div>`:''}
+
+    <div class="grid-2">
+      <div>
+        <div class="section-h" style="font-size:.86rem">🏫 Distribuição de θ por Escola</div>
+        <div class="chart-wrap">
+          <div id="boxEscola" style="height:320px"></div>
+          <div class="chart-actions">
+            <button onclick="downloadChart('boxEscola','Comparativo_Escola','png')">⬇ PNG</button>
+            <button onclick="downloadChart('boxEscola','Comparativo_Escola','jpg')">⬇ JPG</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-h" style="font-size:.86rem">👥 Distribuição de θ por Turma</div>
+        <div class="chart-wrap">
+          <div id="boxTurma" style="height:320px"></div>
+          <div class="chart-actions">
+            <button onclick="downloadChart('boxTurma','Comparativo_Turma','png')">⬇ PNG</button>
+            <button onclick="downloadChart('boxTurma','Comparativo_Turma','jpg')">⬇ JPG</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-h">📊 Resumo por Escola</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Escola</th><th>N</th><th>Média θ</th><th>DP θ</th>
+          <th>θ mín</th><th>θ máx</th><th>Média esc. bruto</th>
+        </tr></thead>
+        <tbody>${buildRows(g.byEscola, escNames)}</tbody>
+      </table>
+    </div>
+
+    <div class="section-h">📊 Resumo por Turma</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Turma</th><th>N</th><th>Média θ</th><th>DP θ</th>
+          <th>θ mín</th><th>θ máx</th><th>Média esc. bruto</th>
+        </tr></thead>
+        <tbody>${buildRows(g.byTurma, turNames)}</tbody>
+      </table>
+    </div>
+  `;
+
+  const baseLayoutEscola = {
+    ...layoutBase('θ por Escola','Escola','θ'),
+    showlegend:false, margin:{l:45,r:15,t:20,b:70},
+    yaxis:{title:'θ',zeroline:true,gridcolor:'#e5e9f0'},
+    xaxis:{title:'',tickangle:-25,gridcolor:'#e5e9f0'}
+  };
+  const baseLayoutTurma = {
+    ...layoutBase('θ por Turma','Turma','θ'),
+    showlegend:false, margin:{l:45,r:15,t:20,b:70},
+    yaxis:{title:'θ',zeroline:true,gridcolor:'#e5e9f0'},
+    xaxis:{title:'',tickangle:-25,gridcolor:'#e5e9f0'}
+  };
+  Plotly.newPlot('boxEscola', boxEscola, baseLayoutEscola, {responsive:true, displayModeBar:false});
+  Plotly.newPlot('boxTurma', boxTurma, baseLayoutTurma, {responsive:true, displayModeBar:false});
+}
+
+/* =====================================================================
+   13. PARÂMETROS
    ===================================================================== */
 function renderParams(){
   const e=state.estimate;
@@ -1068,13 +1102,12 @@ function renderParams(){
     </div>
     <p style="font-size:.78rem;color:#64748b;margin-top:14px;line-height:1.7">
       <strong>a</strong> discriminação · <strong>b</strong> dificuldade (θ onde P=50%) ·
-      <strong>c</strong> acerto casual (assíntota inferior).<br>
-      Consulte a aba <strong>📚 Parametrização</strong> para interpretação dos intervalos.
+      <strong>c</strong> acerto casual. Consulte a aba <strong>📚 Parametrização</strong> para os intervalos de referência.
     </p>`;
 }
 
 /* =====================================================================
-   15. CONFIABILIDADE (alpha, TRI marginal, item-total)
+   14. CONFIABILIDADE
    ===================================================================== */
 function renderConfiabilidade(){
   const e=state.estimate, idx=state.indices;
@@ -1092,7 +1125,6 @@ function renderConfiabilidade(){
   }
   const alphaCls=idx.alpha>=0.9?'good':idx.alpha>=0.8?'info':idx.alpha>=0.7?'good':idx.alpha>=0.6?'mid':'low';
   const triCls=idx.triRel>=0.9?'good':idx.triRel>=0.8?'info':idx.triRel>=0.7?'good':idx.triRel>=0.5?'mid':'low';
-
   document.getElementById('tab-confiab').innerHTML=`
     <div class="section-h">🎯 Índices globais de confiabilidade</div>
     <div class="grid-2">
@@ -1122,15 +1154,13 @@ function renderConfiabilidade(){
       </table>
     </div>
     <p style="font-size:.78rem;color:#64748b;margin-top:14px;line-height:1.7">
-      <strong>α (Cronbach)</strong> mede consistência interna pela variância (abordagem clássica).<br>
-      <strong>ρ TRI marginal</strong> = 1 − média(SE²)/variância(θ), derivada do modelo TRI.<br>
-      <strong>r<sub>item-total</sub></strong> corrigida: correlação do item com o total sem ele.
-      Valores &lt; 0.30 sugerem revisão.
+      <strong>α (Cronbach)</strong> consistência interna clássica. <strong>ρ TRI</strong> = 1 − média(SE²)/variância(θ).
+      <strong>r<sub>item-total</sub></strong> corrigida: correlação do item com o total sem ele (valores &lt;0.30 sugerem revisão).
     </p>`;
 }
 
 /* =====================================================================
-   16. CCI
+   15. CCI
    ===================================================================== */
 function renderCCI(){
   const e=state.estimate;
@@ -1156,7 +1186,6 @@ function renderCCI(){
     showlegend:true, legend:{orientation:'h',y:-0.2,font:{size:10}},
     yaxis:{title:'P(θ)',range:[0,1],gridcolor:'#e5e9f0'}
   },{responsive:true,displayModeBar:true,displaylogo:false});
-
   const grid=document.getElementById('cciGrid');
   for(let j=0;j<e.J;j++){
     const cell=document.createElement('div');
@@ -1184,7 +1213,7 @@ function renderCCI(){
 }
 
 /* =====================================================================
-   17. CII
+   16. CII
    ===================================================================== */
 function renderCII(){
   const e=state.estimate;
@@ -1209,7 +1238,6 @@ function renderCII(){
     ...layoutBase('CII — Todos os itens','θ','I(θ)'),
     showlegend:true, legend:{orientation:'h',y:-0.2,font:{size:10}}
   },{responsive:true,displayModeBar:true,displaylogo:false});
-
   const grid=document.getElementById('ciiGrid');
   for(let j=0;j<e.J;j++){
     const cell=document.createElement('div');
@@ -1236,7 +1264,7 @@ function renderCII(){
 }
 
 /* =====================================================================
-   18. CIT
+   17. CIT
    ===================================================================== */
 function renderCIT(){
   const e=state.estimate;
@@ -1255,11 +1283,7 @@ function renderCIT(){
           <button onclick="downloadChart('citChart','CIT_SEM','jpg')">⬇ JPG</button>
         </div>
       </div>
-    </div>
-    <p style="font-size:.8rem;color:#64748b;margin-top:16px;line-height:1.7">
-      <strong>I(θ)</strong> é a informação total do teste em cada nível de habilidade.<br>
-      <strong>SEM(θ) = 1/√I(θ)</strong> indica a precisão da medida — menor é melhor.
-    </p>`;
+    </div>`;
   Plotly.newPlot('citChart',[
     {x:e.nodes,y:I,mode:'lines',name:'I(θ)',line:{color:'#6366f1',width:2.6}},
     {x:e.nodes,y:sem,mode:'lines',name:'SEM(θ)',line:{color:'#ef4444',width:2.4,dash:'dot'},yaxis:'y2'}
@@ -1271,15 +1295,15 @@ function renderCIT(){
 }
 
 /* =====================================================================
-   19. HABILIDADES
+   18. HABILIDADES
    ===================================================================== */
 function renderAbilities(){
   const e=state.estimate;
   const rows=state.filteredStudents.map((r,i)=>`<tr>
     <td>${i+1}</td>
     <td>${r.Estudante||'—'}</td>
+    <td>${r.Escola||'—'}</td>
     <td>${r.Turma||'—'}</td>
-    <td>${r.Disciplina||'—'}</td>
     <td>${fmt(e.thetaHat[i],3)}</td>
     <td>${fmt(Math.sqrt(e.thetaVar[i]),3)}</td>
   </tr>`).join('');
@@ -1287,7 +1311,7 @@ function renderAbilities(){
     <div class="section-h">👥 Habilidades estimadas (θ EAP) por estudante</div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>#</th><th>Estudante</th><th>Turma</th><th>Disc.</th>
+        <thead><tr><th>#</th><th>Estudante</th><th>Escola</th><th>Turma</th>
           <th>θ (EAP)</th><th>SE(θ)</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
@@ -1295,88 +1319,61 @@ function renderAbilities(){
 }
 
 /* =====================================================================
-   20. PARAMETRIZAÇÃO (literatura)
+   19. PARAMETRIZAÇÃO
    ===================================================================== */
 function renderParamz(){
   document.getElementById('tab-paramz').innerHTML=`
     <div class="section-h">📚 Referências de parametrização TRI</div>
     <p style="font-size:.84rem;color:#64748b;margin-bottom:14px">
-      Faixas de interpretação baseadas em <strong>Baker (2001)</strong>, <strong>Ebel & Frisbie (1991)</strong> e <strong>Pasquali (2017)</strong>.
+      Faixas baseadas em <strong>Baker (2001)</strong>, <strong>Ebel & Frisbie (1991)</strong> e <strong>Pasquali (2017)</strong>.
     </p>
-
     <div class="section-h">🔷 Discriminação (a)</div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Intervalo</th><th>Classificação</th><th>Interpretação</th></tr></thead>
-        <tbody>
-          <tr><td>a &lt; 0.35</td><td>${badge('Muito baixa','low')}</td><td>Item não diferencia bem; revisar ou descartar</td></tr>
-          <tr><td>0.35 ≤ a &lt; 0.65</td><td>${badge('Baixa','mid')}</td><td>Diferencia pouco entre habilidades</td></tr>
-          <tr><td>0.65 ≤ a &lt; 1.35</td><td>${badge('Moderada','good')}</td><td>Faixa ideal para a maioria dos itens</td></tr>
-          <tr><td>1.35 ≤ a &lt; 1.70</td><td>${badge('Alta','good')}</td><td>Boa discriminação</td></tr>
-          <tr><td>a ≥ 1.70</td><td>${badge('Muito alta','info')}</td><td>Excelente discriminação (verificar redundância)</td></tr>
-        </tbody>
-      </table>
-    </div>
-
+    <div class="table-wrap"><table>
+      <thead><tr><th>Intervalo</th><th>Classificação</th><th>Interpretação</th></tr></thead>
+      <tbody>
+        <tr><td>a &lt; 0.35</td><td>${badge('Muito baixa','low')}</td><td>Item não diferencia bem; revisar ou descartar</td></tr>
+        <tr><td>0.35 ≤ a &lt; 0.65</td><td>${badge('Baixa','mid')}</td><td>Diferencia pouco entre habilidades</td></tr>
+        <tr><td>0.65 ≤ a &lt; 1.35</td><td>${badge('Moderada','good')}</td><td>Faixa ideal para a maioria dos itens</td></tr>
+        <tr><td>1.35 ≤ a &lt; 1.70</td><td>${badge('Alta','good')}</td><td>Boa discriminação</td></tr>
+        <tr><td>a ≥ 1.70</td><td>${badge('Muito alta','info')}</td><td>Excelente discriminação</td></tr>
+      </tbody>
+    </table></div>
     <div class="section-h">🔶 Dificuldade (b)</div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Intervalo</th><th>Classificação</th><th>Interpretação</th></tr></thead>
-        <tbody>
-          <tr><td>b &lt; −2.0</td><td>${badge('Muito fácil','info')}</td><td>Quase todos acertam</td></tr>
-          <tr><td>−2.0 ≤ b &lt; −1.0</td><td>${badge('Fácil','good')}</td><td>Maioria acerta</td></tr>
-          <tr><td>−1.0 ≤ b &lt; 1.0</td><td>${badge('Moderado','good')}</td><td>Faixa ideal</td></tr>
-          <tr><td>1.0 ≤ b &lt; 2.0</td><td>${badge('Difícil','mid')}</td><td>Poucos acertam</td></tr>
-          <tr><td>b ≥ 2.0</td><td>${badge('Muito difícil','low')}</td><td>Quase todos erram; revisar</td></tr>
-        </tbody>
-      </table>
-    </div>
-
+    <div class="table-wrap"><table>
+      <thead><tr><th>Intervalo</th><th>Classificação</th><th>Interpretação</th></tr></thead>
+      <tbody>
+        <tr><td>b &lt; −2.0</td><td>${badge('Muito fácil','info')}</td><td>Quase todos acertam</td></tr>
+        <tr><td>−2.0 ≤ b &lt; −1.0</td><td>${badge('Fácil','good')}</td><td>Maioria acerta</td></tr>
+        <tr><td>−1.0 ≤ b &lt; 1.0</td><td>${badge('Moderado','good')}</td><td>Faixa ideal</td></tr>
+        <tr><td>1.0 ≤ b &lt; 2.0</td><td>${badge('Difícil','mid')}</td><td>Poucos acertam</td></tr>
+        <tr><td>b ≥ 2.0</td><td>${badge('Muito difícil','low')}</td><td>Quase todos erram</td></tr>
+      </tbody>
+    </table></div>
     <div class="section-h">🔹 Acerto casual (c)</div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Intervalo</th><th>Classificação</th><th>Interpretação</th></tr></thead>
-        <tbody>
-          <tr><td>c &lt; 0.15</td><td>${badge('Baixo (bom)','good')}</td><td>Pouca chance de acerto ao acaso</td></tr>
-          <tr><td>0.15 ≤ c &lt; 0.25</td><td>${badge('Aceitável','info')}</td><td>Esperado para múltipla escolha com 4 alternativas</td></tr>
-          <tr><td>0.25 ≤ c &lt; 0.35</td><td>${badge('Alto','mid')}</td><td>Atenção — pode indicar item fácil demais</td></tr>
-          <tr><td>c ≥ 0.35</td><td>${badge('Muito alto','low')}</td><td>Revisar alternativas/distratores</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="section-h">🔸 Habilidade (θ)</div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Intervalo</th><th>Classificação</th></tr></thead>
-        <tbody>
-          <tr><td>θ &lt; −2.0</td><td>${badge('Muito baixa','low')}</td></tr>
-          <tr><td>−2.0 ≤ θ &lt; −1.0</td><td>${badge('Baixa','mid')}</td></tr>
-          <tr><td>−1.0 ≤ θ &lt; 1.0</td><td>${badge('Média','good')}</td></tr>
-          <tr><td>1.0 ≤ θ &lt; 2.0</td><td>${badge('Alta','good')}</td></tr>
-          <tr><td>θ ≥ 2.0</td><td>${badge('Muito alta','info')}</td></tr>
-        </tbody>
-      </table>
-    </div>
-
+    <div class="table-wrap"><table>
+      <thead><tr><th>Intervalo</th><th>Classificação</th><th>Interpretação</th></tr></thead>
+      <tbody>
+        <tr><td>c &lt; 0.15</td><td>${badge('Baixo (bom)','good')}</td><td>Pouca chance de acerto ao acaso</td></tr>
+        <tr><td>0.15 ≤ c &lt; 0.25</td><td>${badge('Aceitável','info')}</td><td>Esperado para 4 alternativas</td></tr>
+        <tr><td>0.25 ≤ c &lt; 0.35</td><td>${badge('Alto','mid')}</td><td>Atenção</td></tr>
+        <tr><td>c ≥ 0.35</td><td>${badge('Muito alto','low')}</td><td>Revisar distratores</td></tr>
+      </tbody>
+    </table></div>
     <div class="section-h">📏 Confiabilidade</div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Indicador</th><th>Intervalo</th><th>Classificação</th></tr></thead>
-        <tbody>
-          <tr><td rowspan="5">α Cronbach</td><td>α ≥ 0.90</td><td>${badge('Excelente','good')}</td></tr>
-          <tr><td>0.80 ≤ α &lt; 0.90</td><td>${badge('Boa','info')}</td></tr>
-          <tr><td>0.70 ≤ α &lt; 0.80</td><td>${badge('Aceitável','good')}</td></tr>
-          <tr><td>0.60 ≤ α &lt; 0.70</td><td>${badge('Questionável','mid')}</td></tr>
-          <tr><td>α &lt; 0.60</td><td>${badge('Revisar','low')}</td></tr>
-          <tr><td rowspan="4">ρ TRI marginal</td><td>ρ ≥ 0.90</td><td>${badge('Excelente','good')}</td></tr>
-          <tr><td>0.70 ≤ ρ &lt; 0.90</td><td>${badge('Boa','info')}</td></tr>
-          <tr><td>0.50 ≤ ρ &lt; 0.70</td><td>${badge('Baixa','mid')}</td></tr>
-          <tr><td>ρ &lt; 0.50</td><td>${badge('Inaceitável','low')}</td></tr>
-        </tbody>
-      </table>
-    </div>
-
+    <div class="table-wrap"><table>
+      <thead><tr><th>Indicador</th><th>Intervalo</th><th>Classificação</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="5">α Cronbach</td><td>α ≥ 0.90</td><td>${badge('Excelente','good')}</td></tr>
+        <tr><td>0.80 ≤ α &lt; 0.90</td><td>${badge('Boa','info')}</td></tr>
+        <tr><td>0.70 ≤ α &lt; 0.80</td><td>${badge('Aceitável','good')}</td></tr>
+        <tr><td>0.60 ≤ α &lt; 0.70</td><td>${badge('Questionável','mid')}</td></tr>
+        <tr><td>α &lt; 0.60</td><td>${badge('Revisar','low')}</td></tr>
+        <tr><td rowspan="4">ρ TRI marginal</td><td>ρ ≥ 0.90</td><td>${badge('Excelente','good')}</td></tr>
+        <tr><td>0.70 ≤ ρ &lt; 0.90</td><td>${badge('Boa','info')}</td></tr>
+        <tr><td>0.50 ≤ ρ &lt; 0.70</td><td>${badge('Baixa','mid')}</td></tr>
+        <tr><td>ρ &lt; 0.50</td><td>${badge('Inaceitável','low')}</td></tr>
+      </tbody>
+    </table></div>
     <p style="font-size:.76rem;color:#94a3b8;margin-top:20px;line-height:1.7">
       <strong>Referências:</strong> Baker, F.B. (2001). <em>The Basics of Item Response Theory</em>.
       Ebel, R.L. & Frisbie, D.A. (1991). <em>Essentials of Educational Measurement</em>.
@@ -1385,24 +1382,17 @@ function renderParamz(){
 }
 
 /* =====================================================================
-   21. DOWNLOADS
+   20. DOWNLOADS
    ===================================================================== */
 async function toImageSafe(divId, w=1000, h=520, fmt='png'){
-  try{
-    return await Plotly.toImage(divId,{format:fmt,width:w,height:h,scale:2});
-  }catch(err){
-    console.warn('Captura falhou:',divId,err);
-    return null;
-  }
+  try{ return await Plotly.toImage(divId,{format:fmt,width:w,height:h,scale:2}); }
+  catch(err){ console.warn('Captura falhou:',divId,err); return null; }
 }
-
 async function downloadChart(divId, filename, fmt='png'){
   const img=await toImageSafe(divId, 1400, 800, fmt);
   if(!img) return;
-  const a=document.createElement('a');
-  a.href=img; a.download=`${filename}.${fmt}`; a.click();
+  const a=document.createElement('a'); a.href=img; a.download=`${filename}.${fmt}`; a.click();
 }
-
 function downloadCsv(){
   const e=state.estimate;
   const rows=[['Item','a','Classif_a','b','Classif_b','c','Classif_c','r_item_total','alpha_se_removido']];
@@ -1420,38 +1410,44 @@ function downloadCsv(){
   const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download=`parametros_tri_${state.currentSheet.replace(/\s+/g,'_')}.csv`;
+  a.download=`parametros_tri_${state.currentSheet.replace(/\s+/g,'_')}_${state.scope}.csv`;
   a.click();
 }
-
 async function downloadAllChartsZip(){
   const e=state.estimate;
-  // Garante que todas as abas estão renderizadas
-  for(const t of ['cci','cii','cit']){
+  for(const t of ['comparativo','cci','cii','cit']){
     if(!state.renderedTabs.has(t)){
       switchTab(t); state.renderedTabs.add(t);
       await new Promise(r=>setTimeout(r,120));
     }
   }
   const zip=new JSZip();
-  const prefix=state.currentSheet.replace(/\s+/g,'_');
+  const prefix=state.currentSheet.replace(/\s+/g,'_')+'_'+state.scope;
+
+  // Comparativo (se houver)
+  if(state.groups && Object.keys(state.groups.byEscola).length>1){
+    const be=await toImageSafe('boxEscola', 1400, 800, 'png');
+    if(be) zip.file('Comparativo_Escola.png', be.split(',')[1], {base64:true});
+  }
+  if(state.groups && Object.keys(state.groups.byTurma).length>1){
+    const bt=await toImageSafe('boxTurma', 1400, 800, 'png');
+    if(bt) zip.file('Comparativo_Turma.png', bt.split(',')[1], {base64:true});
+  }
 
   const combCci=await toImageSafe('combinedCci', 1400, 800, 'png');
-  if(combCci) zip.file(`CCI_combinado.png`, combCci.split(',')[1], {base64:true});
-
+  if(combCci) zip.file('CCI_combinado.png', combCci.split(',')[1], {base64:true});
   for(let j=0;j<e.J;j++){
     const img=await toImageSafe(`cci-${j}`, 800, 500, 'png');
     if(img) zip.file(`CCI_${state.itemNames[j]}.png`, img.split(',')[1], {base64:true});
   }
   const combCii=await toImageSafe('combinedCii', 1400, 800, 'png');
-  if(combCii) zip.file(`CII_combinado.png`, combCii.split(',')[1], {base64:true});
-
+  if(combCii) zip.file('CII_combinado.png', combCii.split(',')[1], {base64:true});
   for(let j=0;j<e.J;j++){
     const img=await toImageSafe(`cii-${j}`, 800, 500, 'png');
     if(img) zip.file(`CII_${state.itemNames[j]}.png`, img.split(',')[1], {base64:true});
   }
   const citImg=await toImageSafe('citChart', 1400, 800, 'png');
-  if(citImg) zip.file(`CIT_SEM.png`, citImg.split(',')[1], {base64:true});
+  if(citImg) zip.file('CIT_SEM.png', citImg.split(',')[1], {base64:true});
 
   const blob=await zip.generateAsync({type:'blob'});
   const a=document.createElement('a');
@@ -1461,39 +1457,39 @@ async function downloadAllChartsZip(){
 }
 
 /* =====================================================================
-   22. PDF COMPLETO — horizontal compacto
+   21. PDF COMPLETO (landscape) — inclui Comparativo quando aplicável
    ===================================================================== */
 async function downloadFullPdf(){
-  // Garante renderização de todas as abas
-  for(const t of ['resumo','params','confiab','cci','cii','cit','abilities','paramz']){
+  const allTabs=['resumo','comparativo','params','confiab','cci','cii','cit','abilities','paramz'];
+  for(const t of allTabs){
     if(!state.renderedTabs.has(t)){
       switchTab(t); state.renderedTabs.add(t);
       await new Promise(r=>setTimeout(r,80));
     }
   }
-
   const {jsPDF}=window.jspdf;
-  const doc=new jsPDF('l','mm','a4'); // LANDSCAPE
-  const W=doc.internal.pageSize.getWidth(); // 297
-  const H=doc.internal.pageSize.getHeight(); // 210
-  const M=10; // margem
+  const doc=new jsPDF('l','mm','a4');
+  const W=doc.internal.pageSize.getWidth();
+  const H=doc.internal.pageSize.getHeight();
+  const M=10;
   const cW=W-2*M;
   const cH=H-2*M;
   const e=state.estimate, idx=state.indices;
 
-  // ---- CAPA
+  // CAPA
   doc.setFillColor(79,70,229);
   doc.rect(0,0,W,50,'F');
   doc.setTextColor(255,255,255);
   doc.setFontSize(24); doc.setFont(undefined,'bold');
   doc.text('Relatório de Análise TRI', W/2, 22, {align:'center'});
   doc.setFontSize(12); doc.setFont(undefined,'normal');
-  doc.text(`Aba: ${state.currentSheet}  ·  Modelo ${e.model.toUpperCase()}  ·  ${e.J} itens  ·  ${e.N} estudantes`, W/2, 34, {align:'center'});
-  doc.setFontSize(9);
-  doc.text(`Gerado em ${new Date().toLocaleString('pt-BR')}`, W/2, 43, {align:'center'});
+  const scopeLabel = state.scope==='geral' ? 'ANÁLISE GERAL (agregada)' : 'ANÁLISE FILTRADA';
+  doc.text(`${scopeLabel} · ${state.scopeDetails}`, W/2, 32, {align:'center'});
+  doc.setFontSize(10);
+  doc.text(`Modelo ${e.model.toUpperCase()} · ${e.J} itens · ${e.N} estudantes · ${new Date().toLocaleString('pt-BR')}`, W/2, 43, {align:'center'});
   doc.setTextColor(0,0,0);
 
-  // KPIs em 4 colunas
+  // KPIs
   const kpiY=62;
   const kpiW=(cW-3*4)/4;
   const kpis=[
@@ -1518,9 +1514,9 @@ async function downloadFullPdf(){
   doc.text('Resumo metodológico', M, 100);
   doc.setFontSize(9); doc.setTextColor(71,85,105);
   const lines=[
-    'Modelo logístico de 3 parâmetros (3PL) estimado por máxima verossimilhança marginal (MML) com algoritmo EM e quadratura de Gauss-Hermite (61 nós).',
-    'Habilidades estimadas por EAP (Expected A Posteriori) usando a distribuição posterior marginal de cada estudante.',
-    'Confiança TRI marginal calculada como 1 − média(SE²)/variância(θ); α Cronbach pela abordagem clássica de consistência interna.',
+    `Escopo: ${scopeLabel} — ${state.scopeDetails}`,
+    'Modelo logístico de 3 parâmetros (3PL) estimado por MML com algoritmo EM e quadratura de Gauss-Hermite (61 nós).',
+    'Habilidades estimadas por EAP; confiabilidade TRI marginal = 1 − média(SE²)/variância(θ).',
     'Parâmetros MAP com priors fracos: a~N(1,1.5), b~N(0,2.5), c~N(0.2,0.1).'
   ];
   lines.forEach((l,i)=>{
@@ -1528,14 +1524,63 @@ async function downloadFullPdf(){
     doc.text(parts, M, 108+i*8);
   });
 
-  // ---- TABELA DE PARÂMETROS
+  // COMPARATIVO (só se >1 grupo)
+  if(state.groups && (Object.keys(state.groups.byEscola).length>1 || Object.keys(state.groups.byTurma).length>1)){
+    doc.addPage();
+    doc.setFontSize(14); doc.setTextColor(79,70,229); doc.setFont(undefined,'bold');
+    doc.text('Comparativo por Escola e Turma', M, M+6);
+    doc.setFont(undefined,'normal');
+    const chartW=(cW-4)/2;
+    const chartH=90;
+    if(Object.keys(state.groups.byEscola).length>1){
+      const be=await toImageSafe('boxEscola', 1400, 800, 'png');
+      if(be){ doc.setFontSize(10); doc.text('Distribuição de θ por Escola', M, M+14); doc.addImage(be, 'PNG', M, M+17, chartW, chartH); }
+    }
+    if(Object.keys(state.groups.byTurma).length>1){
+      const bt=await toImageSafe('boxTurma', 1400, 800, 'png');
+      if(bt){ doc.setFontSize(10); doc.text('Distribuição de θ por Turma', M+chartW+4, M+14); doc.addImage(bt, 'PNG', M+chartW+4, M+17, chartW, chartH); }
+    }
+    // Tabelas
+    const escNames=Object.keys(state.groups.byEscola).sort();
+    const turNames=Object.keys(state.groups.byTurma).sort();
+    const escBody=escNames.map(name=>{
+      const g=state.groups.byEscola[name];
+      const mT=g.theta.reduce((a,b)=>a+b,0)/g.n;
+      const sT=Math.sqrt(g.theta.reduce((a,b)=>a+(b-mT)**2,0)/g.n);
+      return [name, g.n, fmt(mT,2), fmt(sT,2), fmt(Math.min(...g.theta),2), fmt(Math.max(...g.theta),2)];
+    });
+    const turBody=turNames.map(name=>{
+      const g=state.groups.byTurma[name];
+      const mT=g.theta.reduce((a,b)=>a+b,0)/g.n;
+      const sT=Math.sqrt(g.theta.reduce((a,b)=>a+(b-mT)**2,0)/g.n);
+      return [name, g.n, fmt(mT,2), fmt(sT,2), fmt(Math.min(...g.theta),2), fmt(Math.max(...g.theta),2)];
+    });
+    doc.autoTable({
+      head:[['Escola','N','Média θ','DP θ','θ mín','θ máx']],
+      body:escBody, startY:M+chartH+22,
+      styles:{fontSize:8,halign:'center'},
+      headStyles:{fillColor:[79,70,229]},
+      margin:{left:M,right:M},
+      tableWidth:(cW-4)/2
+    });
+    doc.autoTable({
+      head:[['Turma','N','Média θ','DP θ','θ mín','θ máx']],
+      body:turBody, startY:M+chartH+22,
+      styles:{fontSize:8,halign:'center'},
+      headStyles:{fillColor:[16,185,129]},
+      margin:{left:M+(cW-4)/2+4,right:M},
+      tableWidth:(cW-4)/2
+    });
+  }
+
+  // PARÂMETROS
   doc.addPage();
   doc.setFontSize(14); doc.setTextColor(79,70,229); doc.setFont(undefined,'bold');
   doc.text('Parâmetros dos itens', M, M+6);
   doc.setFont(undefined,'normal');
-  const body=[];
+  const pBody=[];
   for(let j=0;j<e.J;j++){
-    body.push([
+    pBody.push([
       state.itemNames[j],
       fmt(e.a[j],3), classifyA(e.a[j]).t,
       fmt(e.b[j],3), classifyB(e.b[j]).t,
@@ -1546,32 +1591,30 @@ async function downloadFullPdf(){
   }
   doc.autoTable({
     head:[['Item','a','Classif. a','b','Classif. b','c','Classif. c','r it-total','α (s/ item)']],
-    body, startY:M+12,
+    body:pBody, startY:M+12,
     styles:{fontSize:8,halign:'center',cellPadding:2},
     headStyles:{fillColor:[79,70,229],fontSize:8},
     margin:{left:M,right:M},
     alternateRowStyles:{fillColor:[248,250,252]}
   });
 
-  // ---- CCI: 3 colunas × 3 linhas = 9 por página
-  const cols=3, rows=3;
-  const cellGap=3;
+  // CCI — 3×3 por página
+  const cols=3, rowsN=3, cellGap=3;
   const chartW=(cW-(cols-1)*cellGap)/cols;
   const chartH=chartW*0.58;
-  const perPage=cols*rows;
+  const perPage=cols*rowsN;
 
   let pageStart=true;
   for(let j=0;j<e.J;j++){
-    const posOnPage=j%perPage;
-    if(posOnPage===0){
+    const pos=j%perPage;
+    if(pos===0){
       if(!pageStart) doc.addPage();
       pageStart=false;
       doc.setFontSize(12); doc.setTextColor(79,70,229); doc.setFont(undefined,'bold');
-      doc.text(`CCI — Curvas características dos itens (${j+1}–${Math.min(j+perPage,e.J)} de ${e.J})`, M, M+6);
+      doc.text(`CCI — Curvas características (${j+1}–${Math.min(j+perPage,e.J)} de ${e.J})`, M, M+6);
       doc.setFont(undefined,'normal'); doc.setTextColor(0,0,0);
     }
-    const col=posOnPage%cols;
-    const row=Math.floor(posOnPage/cols);
+    const col=pos%cols, row=Math.floor(pos/cols);
     const x=M+col*(chartW+cellGap);
     const y=M+12+row*(chartH+6);
     doc.setFontSize(8); doc.setTextColor(30,41,59);
@@ -1580,19 +1623,18 @@ async function downloadFullPdf(){
     if(img) doc.addImage(img, 'PNG', x, y, chartW, chartH);
   }
 
-  // ---- CII: 3×3
+  // CII — 3×3
   pageStart=true;
   for(let j=0;j<e.J;j++){
-    const posOnPage=j%perPage;
-    if(posOnPage===0){
+    const pos=j%perPage;
+    if(pos===0){
       if(!pageStart) doc.addPage();
       pageStart=false;
       doc.setFontSize(12); doc.setTextColor(16,185,129); doc.setFont(undefined,'bold');
-      doc.text(`CII — Curvas de informação dos itens (${j+1}–${Math.min(j+perPage,e.J)} de ${e.J})`, M, M+6);
+      doc.text(`CII — Curvas de informação (${j+1}–${Math.min(j+perPage,e.J)} de ${e.J})`, M, M+6);
       doc.setFont(undefined,'normal'); doc.setTextColor(0,0,0);
     }
-    const col=posOnPage%cols;
-    const row=Math.floor(posOnPage/cols);
+    const col=pos%cols, row=Math.floor(pos/cols);
     const x=M+col*(chartW+cellGap);
     const y=M+12+row*(chartH+6);
     doc.setFontSize(8); doc.setTextColor(30,41,59);
@@ -1601,25 +1643,25 @@ async function downloadFullPdf(){
     if(img) doc.addImage(img, 'PNG', x, y, chartW, chartH);
   }
 
-  // ---- CIT em página própria
+  // CIT
   doc.addPage();
   doc.setFontSize(14); doc.setTextColor(79,70,229); doc.setFont(undefined,'bold');
-  doc.text('CIT — Curva de informação do teste & SEM', M, M+6);
+  doc.text('CIT & SEM', M, M+6);
   doc.setFont(undefined,'normal');
   const citImg=await toImageSafe('citChart', 1600, 900, 'png');
   if(citImg) doc.addImage(citImg, 'PNG', M, M+12, cW, Math.min(cH-20, 130));
 
-  // ---- HABILIDADES
+  // HABILIDADES
   doc.addPage();
   doc.setFontSize(14); doc.setTextColor(79,70,229); doc.setFont(undefined,'bold');
-  doc.text('Habilidades estimadas por estudante (θ EAP)', M, M+6);
+  doc.text('Habilidades estimadas (θ EAP)', M, M+6);
   doc.setFont(undefined,'normal');
   const abilBody=state.filteredStudents.map((r,i)=>[
-    i+1, r.Estudante||'—', r.Turma||'—', r.Disciplina||'—',
+    i+1, r.Estudante||'—', r.Escola||'—', r.Turma||'—',
     fmt(e.thetaHat[i],3), fmt(Math.sqrt(e.thetaVar[i]),3)
   ]);
   doc.autoTable({
-    head:[['#','Estudante','Turma','Disc.','θ (EAP)','SE(θ)']],
+    head:[['#','Estudante','Escola','Turma','θ (EAP)','SE(θ)']],
     body:abilBody, startY:M+12,
     styles:{fontSize:8,halign:'center',cellPadding:1.5},
     headStyles:{fillColor:[79,70,229],fontSize:8},
@@ -1627,31 +1669,32 @@ async function downloadFullPdf(){
     alternateRowStyles:{fillColor:[248,250,252]}
   });
 
-  doc.save(`relatorio_TRI_${state.currentSheet.replace(/\s+/g,'_')}.pdf`);
+  doc.save(`relatorio_TRI_${state.currentSheet.replace(/\s+/g,'_')}_${state.scope}.pdf`);
 }
 
 /* =====================================================================
-   23. DICIONÁRIO
+   22. DICIONÁRIO
    ===================================================================== */
 const DICT=[
-  {t:'a — Discriminação', d:'Parâmetro de inclinação da curva logística. Indica o quão bem o item diferencia estudantes com habilidades próximas. Valores maiores = maior poder discriminativo. <br><em>Faixa usual:</em> 0.5 a 2.5.'},
-  {t:'b — Dificuldade', d:'Ponto na escala θ onde a probabilidade de acerto é 50% (quando c=0). Itens com b negativo são fáceis, com b positivo são difíceis. <br><em>Faixa usual:</em> −3 a +3.'},
-  {t:'c — Acerto casual (chute)', d:'Probabilidade de um estudante de habilidade muito baixa acertar por adivinhação. Corresponde à assíntota inferior da CCI. <br><em>Faixa usual:</em> 0 a 0.35 (0.25 para múltipla escolha com 4 opções).'},
-  {t:'θ (teta) — Habilidade', d:'Traço latente estimado para cada estudante. Neste sistema usa-se EAP (Expected A Posteriori) — média da distribuição posterior. A escala é padronizada com média 0 e desvio 1 na população de referência.'},
-  {t:'SE(θ) — Erro-padrão da habilidade', d:'Incerteza da estimativa de θ para um estudante. Calculado como raiz da variância posterior. Quanto menor, mais precisa é a medida.'},
-  {t:'CCI — Curva Característica do Item', d:'Gráfico que mostra a probabilidade de acerto do item em função de θ. Reflete visualmente a, b e c.'},
-  {t:'CII — Curva de Informação do Item', d:'Quantidade de informação que o item fornece em cada nível de θ. Máximo ocorre próximo de b. Itens mais discriminativos têm picos mais altos.'},
-  {t:'CIT — Curva de Informação do Teste', d:'Soma das informações de todos os itens. Indica a precisão do teste como um todo em cada nível de θ.'},
-  {t:'SEM — Erro Padrão de Medida', d:'Erro-padrão de medida em função de θ: SEM(θ) = 1/√I(θ). Valores menores indicam maior precisão.'},
-  {t:'α de Cronbach', d:'Índice clássico de consistência interna: mede a correlação média entre itens. <em>Faixas:</em> ≥0.90 excelente, 0.80-0.90 boa, 0.70-0.80 aceitável, 0.60-0.70 questionável, &lt;0.60 revisar.'},
-  {t:'ρ TRI marginal', d:'Confiabilidade derivada do modelo TRI: ρ = 1 − média(SE²)/variância(θ). Complementa o α de Cronbach ao incorporar a precisão individual de cada estudante.'},
-  {t:'r item-total (corrigida)', d:'Correlação entre o escore do item e o escore total do teste SEM o próprio item. Valores &lt;0.30 sugerem que o item pouco contribui para a medida global.'},
-  {t:'α se item removido', d:'Alpha de Cronbach recalculado removendo o item. Se o valor SOBE ao remover, significa que o item está reduzindo a consistência interna do teste.'},
-  {t:'EAP — Expected A Posteriori', d:'Método de estimação bayesiana da habilidade. Usa a média da distribuição posterior como estimativa pontual e a variância como medida de incerteza. Robusto para amostras pequenas.'},
-  {t:'EM — Expectation-Maximization', d:'Algoritmo iterativo para estimar parâmetros quando há variáveis latentes (θ). Alterna entre E-step (estimar θ) e M-step (estimar a, b, c).'},
-  {t:'MML — Maximum Marginal Likelihood', d:'Método de estimação que integra sobre a distribuição de θ. Base do algoritmo EM utilizado neste sistema.'}
+  {t:'a — Discriminação', d:'Inclinação da curva logística; mede o quão bem o item diferencia estudantes com habilidades próximas. <em>Faixa usual:</em> 0.5 a 2.5.'},
+  {t:'b — Dificuldade', d:'Ponto em θ onde a probabilidade de acerto é 50%. Negativo = fácil; positivo = difícil. <em>Faixa usual:</em> −3 a +3.'},
+  {t:'c — Acerto casual', d:'Probabilidade de acerto por adivinhação (assíntota inferior). <em>Faixa usual:</em> 0 a 0.35 (0.25 em 4 alternativas).'},
+  {t:'θ (teta) — Habilidade', d:'Traço latente estimado por estudante (aqui via EAP). Escala padronizada com média 0 e desvio 1 na população de referência.'},
+  {t:'SE(θ) — Erro-padrão da habilidade', d:'Incerteza da estimativa de θ (raiz da variância posterior). Menor = mais preciso.'},
+  {t:'CCI — Curva Característica do Item', d:'Probabilidade de acerto em função de θ. Reflete visualmente a, b e c.'},
+  {t:'CII — Curva de Informação do Item', d:'Quantidade de informação que o item entrega em cada θ; máximo próximo de b.'},
+  {t:'CIT — Curva de Informação do Teste', d:'Soma das informações dos itens; precisão do teste em cada θ.'},
+  {t:'SEM — Erro Padrão de Medida', d:'SEM(θ) = 1/√I(θ). Valores menores indicam maior precisão.'},
+  {t:'α de Cronbach', d:'Consistência interna clássica. Faixas: ≥0.90 excelente · 0.80-0.90 boa · 0.70-0.80 aceitável · 0.60-0.70 questionável · &lt;0.60 revisar.'},
+  {t:'ρ TRI marginal', d:'Confiabilidade TRI: ρ = 1 − média(SE²)/variância(θ). Incorpora a precisão individual de cada estudante.'},
+  {t:'r item-total (corrigida)', d:'Correlação do item com o escore total sem ele mesmo. Valores &lt;0.30 sugerem revisão.'},
+  {t:'α se item removido', d:'α recalculado sem o item. Se sobe, o item está prejudicando a consistência.'},
+  {t:'EAP — Expected A Posteriori', d:'Método bayesiano de estimação: média da distribuição posterior de θ. Robusto para N pequeno.'},
+  {t:'EM — Expectation-Maximization', d:'Algoritmo iterativo alternando E-step (estimar θ) e M-step (estimar a, b, c).'},
+  {t:'MML — Maximum Marginal Likelihood', d:'Método de estimação que integra sobre a distribuição de θ. Base do algoritmo EM.'},
+  {t:'Análise Geral (agregada)', d:'Modo do dashboard em que <strong>nenhuma escola/turma é filtrada</strong> — todos os estudantes da aba (opcionalmente do componente curricular) são analisados juntos. Ideal para visão global.'},
+  {t:'Comparativo por grupo', d:'Desagrega a análise geral por escola/turma, mostrando distribuição de θ (boxplot) e estatísticas descritivas por subgrupo.'}
 ];
-
 document.getElementById('dictBtn').addEventListener('click', ()=>{
   document.getElementById('dictBody').innerHTML=DICT.map(t=>
     `<div class="dict-term"><h4>${t.t}</h4><p>${t.d}</p></div>`
@@ -1660,16 +1703,22 @@ document.getElementById('dictBtn').addEventListener('click', ()=>{
 });
 
 /* =====================================================================
-   24. WIRING / INICIALIZAÇÃO
+   23. WIRING
    ===================================================================== */
-// Hamburger
 document.getElementById('hamburger').addEventListener('click', ()=>{
   document.body.classList.toggle('sidebar-collapsed');
 });
-
-// Filtros
 document.getElementById('sheetSelect').addEventListener('change', e=>loadSheet(e.target.value));
-document.getElementById('runBtn').addEventListener('click', runEstimation);
+document.getElementById('runBtn').addEventListener('click', ()=>runEstimation(false));
+document.getElementById('generalBtn').addEventListener('click', async ()=>{
+  // Limpa filtros de Escola/Turma e roda em modo geral
+  document.getElementById('escolaSelect').value='';
+  document.getElementById('turmaSelect').value='';
+  if(!state.rawData.length || !state.itemCols.length){
+    setStatus('Carregue uma planilha primeiro.','error'); return;
+  }
+  await runEstimation(true);
+});
 document.getElementById('uploadBtn').addEventListener('click', ()=>document.getElementById('fileInput').click());
 document.getElementById('fileInput').addEventListener('change', async ev=>{
   const f=ev.target.files[0]; if(!f) return;
@@ -1679,12 +1728,9 @@ document.getElementById('fileInput').addEventListener('change', async ev=>{
 document.getElementById('dlCsvBtn').addEventListener('click', downloadCsv);
 document.getElementById('dlPdfBtn').addEventListener('click', downloadFullPdf);
 document.getElementById('dlZipBtn').addEventListener('click', downloadAllChartsZip);
-
 document.querySelectorAll('.tab-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>switchTab(btn.dataset.tab));
 });
-
-// Acessibilidade
 document.querySelectorAll('[data-acc]').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     const mode=btn.dataset.acc;
@@ -1702,7 +1748,6 @@ document.querySelectorAll('[data-acc]').forEach(btn=>{
   });
 });
 
-// Inicialização
 tryFetchDefault();
 </script>
 </body>
